@@ -3,8 +3,11 @@ import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
+import { GlobalPillarBackground } from '@/components/GlobalPillarBackground'
+import { LightPillarSettingsProvider } from '@/components/LightPillarSettings'
 import { BackToTopButton } from '@/components/BackToTopButton'
 import { AudienceMeasurement } from '@/components/AudienceMeasurement'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -27,58 +30,47 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.nrgtrw.com'),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'NRG — Business automation for restaurants and growing businesses',
-    template: '%s | NRG',
+    default: 'NRG Portfolio — Modern Web Development',
+    template: '%s | NRG Portfolio',
   },
   description:
-    'AI-powered customer communication, CRM, and automation for restaurants and growing businesses. Book a consultation with Nikolay Goranov.',
-  keywords: [
-    'NRG',
-    'business automation',
-    'restaurant CRM',
-    'customer communication',
-    'hospitality software',
-    'Nikolay Goranov',
-  ],
-  authors: [{ name: 'Nikolay Goranov', url: 'https://www.nrgtrw.com/about' }],
+    'Portfolio of Nikolay Goranov: web development projects built with Next.js, TypeScript, and related tools.',
+  keywords: ['portfolio', 'web development', 'Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Nikolay Goranov'],
+  authors: [{ name: 'Nikolay Goranov', url: `${SITE_URL}/about` }],
   creator: 'Nikolay Goranov',
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
     ],
-    apple: [
-      { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-    ],
-    other: [
-      { rel: 'icon', url: '/favicon.ico' },
-    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    other: [{ rel: 'icon', url: '/favicon.ico' }],
   },
   manifest: '/site.webmanifest',
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://www.nrgtrw.com',
-    title: 'NRG — Business automation for restaurants and growing businesses',
+    url: SITE_URL,
+    title: 'NRG Portfolio — Modern Web Development',
     description:
-      'AI-powered customer communication, CRM, and automation for restaurants and growing businesses.',
-    siteName: 'NRG',
+      'Portfolio of Nikolay Goranov: web development projects built with Next.js, TypeScript, and related tools.',
+    siteName: 'NRG Portfolio',
     images: [
       {
         url: '/og-image',
         width: 1200,
         height: 630,
-        alt: 'NRG — business automation for restaurants and growing businesses',
+        alt: 'NRG Portfolio — Nikolay Goranov, full-stack developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'NRG — Business automation for restaurants and growing businesses',
+    title: 'NRG Portfolio — Modern Web Development',
     description:
-      'AI-powered customer communication, CRM, and automation for restaurants and growing businesses.',
+      'Portfolio of Nikolay Goranov: web development projects built with Next.js, TypeScript, and related tools.',
     images: ['/og-image'],
   },
   robots: {
@@ -92,6 +84,7 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  // Google Search Console: add verification.google after you paste the token.
 }
 
 export default function RootLayout({
@@ -122,14 +115,17 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main id="content" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <BackToTopButton />
+          <LightPillarSettingsProvider>
+            <div className="relative flex min-h-screen flex-col">
+              <GlobalPillarBackground />
+              <Header />
+              <main id="content" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <Footer />
+            </div>
+            <BackToTopButton />
+          </LightPillarSettingsProvider>
           <AudienceMeasurement />
         </ThemeProvider>
       </body>

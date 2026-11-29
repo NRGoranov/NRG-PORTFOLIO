@@ -1,13 +1,18 @@
 'use client'
 
-import LightPillar from '@/components/LightPillar'
+import dynamic from 'next/dynamic'
 import { useLightPillarSettings } from '@/components/LightPillarSettings'
+
+const LightPillar = dynamic(() => import('@/components/LightPillar'), {
+  ssr: false,
+  loading: () => null,
+})
 
 export function GlobalPillarBackground() {
   const { topColor, bottomColor, backgroundQuality } = useLightPillarSettings()
 
   return (
-    <div className="pointer-events-none fixed inset-0 -z-10">
+    <div className="pointer-events-none fixed inset-0 -z-10" aria-hidden="true">
       <LightPillar
         topColor={topColor}
         bottomColor={bottomColor}

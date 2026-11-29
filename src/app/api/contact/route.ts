@@ -1,93 +1,67 @@
-import { NextResponse } from 'next/server'
-import { consultationSchema } from '@/lib/consultation'
-import { saveConsultation } from '@/lib/consultation-store'
-import { isSmtpConfigured, sendContactMail } from '@/lib/mail'
-import { isRateLimited } from '@/lib/rate-limit'
-import { person } from '@/lib/site'
-
-export const runtime = 'nodejs'
-
-const STORED_MESSAGE =
-  'Your request was saved on this server. Email delivery is not configured, so it has not been sent to an inbox.'
-
-const SENT_MESSAGE = 'Your consultation request was sent by email.'
-
-const UNAVAILABLE_MESSAGE = `This form cannot deliver or store requests right now. Email ${person.email} directly.`
+import { NextResponse } from "next/server";
+import { isSmtpConfigured, sendContactMail } from "@/lib/mail";
 
 export async function POST(req: Request) {
-  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local'
-  if (isRateLimited(`contact:${ip}`)) {
-    return NextResponse.json(
-      { ok: false, message: 'Too many requests. Please wait a few minutes and try again.' },
-      { status: 429 },
-    )
-  }
-
-  const contentLength = Number(req.headers.get('content-length') || 0)
-  if (Number.isFinite(contentLength) && contentLength > 20_000) {
-    return NextResponse.json({ ok: false, message: 'Request is too large.' }, { status: 413 })
-  }
-
-  let body: unknown
   try {
-    const raw = await req.text()
-    if (raw.length > 20_000) {
-      return NextResponse.json({ ok: false, message: 'Request is too large.' }, { status: 413 })
+    const body = (await req.json()) as Partial<{
+      name: string;
+      email: string;
+      subject: string;
+      message: string;
+      website?: string;
+    }>;
+
+    if (body.website) {
+      return NextResponse.json({ ok: false, message: "Invalid submission." }, { status: 400 });
     }
-    body = JSON.parse(raw)
-  } catch {
-    return NextResponse.json({ ok: false, message: 'Invalid request.' }, { status: 400 })
-  }
 
-  if (!body || typeof body !== 'object') {
-    return NextResponse.json({ ok: false, message: 'Invalid request.' }, { status: 400 })
-  }
+    if (!isSmtpConfigured()) {
+      return NextResponse.json(
+        { ok: false, message: "Contact email is not configured yet. Please use the direct email link." },
+        { status: 503 }
+      );
+    }
 
-  const record = body as Record<string, unknown>
-  if (typeof record.website === 'string' && record.website.trim()) {
-    return NextResponse.json({ ok: false, message: 'Invalid submission.' }, { status: 400 })
-  }
+    const validated = validatePayload(body);
 
-  const parsed = consultationSchema.safeParse(record)
-  if (!parsed.success) {
-    return NextResponse.json(
-      { ok: false, message: parsed.error.issues[0]?.message || 'Check the form and try again.' },
-      { status: 400 },
-    )
-  }
+    await sendContactMail(validated);
 
-  let delivered = false
-  if (isSmtpConfigured()) {
-    try {
-      await sendContactMail(parsed.data)
-      delivered = true
-    } catch (error) {
-      const detail = error instanceof Error ? error.message : 'unknown error'
-      console.error(`Consultation email failed: ${detail}`)
+    return NextResponse.json({ ok: true, message: "Message sent successfully." });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    const isInput =
+      message.startsWith("Invalid") || message.toLowerCase().includes("not configured");
+    if (!isInput) {
+      console.error("Contact form failed");
+      return NextResponse.json({ ok: false, message: "The message could not be sent." }, { status: 500 });
+    }
+    return NextResponse.json({ ok: false, message }, { status: 400 });
+  }
+}
+
+function validatePayload(payload: Partial<{
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}>) {
+  const fields = ["name", "email", "subject", "message"] as const;
+
+  for (const field of fields) {
+    const value = payload[field];
+    if (typeof value !== "string" || !value.trim()) {
+      throw new Error(`Invalid or missing field: ${field}`);
     }
   }
 
-  if (delivered) {
-    return NextResponse.json({
-      ok: true,
-      delivered: true,
-      stored: false,
-      message: SENT_MESSAGE,
-    })
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email!.trim())) {
+    throw new Error("Invalid email format");
   }
 
-  const stored = await saveConsultation(parsed.data)
-  if (stored) {
-    return NextResponse.json({
-      ok: true,
-      delivered: false,
-      stored: true,
-      message: STORED_MESSAGE,
-    })
-  }
-
-  return NextResponse.json(
-    { ok: false, delivered: false, stored: false, message: UNAVAILABLE_MESSAGE },
-    { status: 503 },
-  )
+  return {
+    name: payload.name!.trim(),
+    email: payload.email!.trim(),
+    subject: payload.subject!.trim(),
+    message: payload.message!.trim()
+  };
 }

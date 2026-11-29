@@ -16,7 +16,7 @@ interface ProjectCardProps {
   index: number
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const [imageLoaded, setImageLoaded] = useState(false)
   const router = useRouter()
 
@@ -42,7 +42,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4 }}
       className="group"
     >
@@ -52,7 +52,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         aria-label={`Open ${project.title} project details`}
         onClick={handleCardClick}
         onKeyDown={handleCardKeyDown}
-        className="cursor-pointer overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-all duration-300 hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="cursor-pointer overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="relative aspect-[4/3] overflow-hidden">
           {!imageLoaded && (
@@ -60,13 +60,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           )}
           <Image
             src={project.coverImage}
-            alt={project.title}
+            alt={`Cover for ${project.title}`}
             fill
-            className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+            className={`object-cover transition-transform duration-200 ease-out group-hover:scale-105 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => setImageLoaded(true)}
-            onError={() => setImageLoaded(true)}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           {project.featured && (

@@ -1,12 +1,13 @@
 import { Suspense } from 'react'
-import type { Metadata } from 'next'
 import ClothingWishlistPage from './WishlistPageClient'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Wishlist subscribers',
   description: 'Admin view of clothing wishlist sign-ups.',
-  robots: { index: false, follow: false },
-}
+  path: '/clothing/wishlist',
+  index: false,
+})
 
 export default function WishlistPage() {
   return (

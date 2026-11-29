@@ -8,6 +8,7 @@ import { projects } from '@/data/projects'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { pageMetadata } from '@/lib/seo'
 
 interface ProjectPageProps {
   params: {
@@ -30,22 +31,12 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     }
   }
 
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.shortDescription,
-    openGraph: {
-      title: project.title,
-      description: project.shortDescription,
-      url: `/projects/${project.slug}`,
-      images: [{ url: project.coverImage }],
-    },
-    twitter: {
-      card: 'summary_large_image' as const,
-      title: project.title,
-      description: project.shortDescription,
-      images: [project.coverImage],
-    },
-  }
+    path: `/projects/${project.slug}`,
+    image: project.coverImage,
+  })
 }
 
 export default function ProjectPage({ params }: ProjectPageProps) {
@@ -77,7 +68,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden mb-8">
             <Image
               src={project.coverImage}
-              alt={project.title}
+              alt={`Cover for ${project.title}`}
               fill
               className="object-cover"
               priority

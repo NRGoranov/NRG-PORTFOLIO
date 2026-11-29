@@ -59,31 +59,31 @@ export async function GET() {
                 color: 'white',
               }}
             >
-              NRG
+              Portfolio
             </div>
           </div>
 
           {/* Name */}
           <div
             style={{
-              fontSize: '56px',
+              fontSize: '64px',
               fontWeight: 'bold',
               color: 'white',
               marginBottom: '10px',
             }}
           >
-            Automate the busywork.
+            Nikolay Goranov
           </div>
 
           {/* Title */}
           <div
             style={{
-              fontSize: '28px',
+              fontSize: '32px',
               color: '#3b82f6',
               marginBottom: '30px',
             }}
           >
-            Restaurants and growing businesses
+            Full-Stack Developer
           </div>
 
           {/* Description */}
@@ -96,7 +96,7 @@ export async function GET() {
               marginBottom: '40px',
             }}
           >
-            Customer communication, CRM, and websites. Book a consultation.
+            Crafting exceptional digital experiences with modern technologies
           </div>
 
           {/* Tech Stack */}

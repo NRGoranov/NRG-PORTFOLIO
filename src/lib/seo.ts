@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site'
 
-const ogImage = {
-  url: '/og-image',
-  width: 1200,
-  height: 630,
-  alt: 'NRG — business automation for restaurants and growing businesses',
+type PageMetadataInput = {
+  title: string
+  description: string
+  path: string
+  absolute?: boolean
+  index?: boolean
+  image?: string
 }
 
 export function pageMetadata({
@@ -13,31 +15,37 @@ export function pageMetadata({
   description,
   path,
   absolute = false,
-}: {
-  title: string
-  description: string
-  path: string
-  absolute?: boolean
-}): Metadata {
+  index = true,
+  image,
+}: PageMetadataInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+  const ogImage = image
+    ? image.startsWith('http')
+      ? image
+      : `${SITE_URL}${image}`
+    : `${SITE_URL}/og-image`
 
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: url },
+    robots: index
+      ? { index: true, follow: true }
+      : { index: false, follow: false },
     openGraph: {
       title,
       description,
       url,
+      siteName: 'NRG Portfolio',
       type: 'website',
-      siteName: 'NRG',
-      images: [ogImage],
+      locale: 'en_US',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [ogImage.url],
+      images: [ogImage],
     },
   }
 }

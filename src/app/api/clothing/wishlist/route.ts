@@ -8,15 +8,8 @@ import {
   verifyClothingAdminPassword,
 } from '@/lib/clothing/wishlist-store'
 import { getClothingItem } from '@/data/clothing'
-import { isClothingPublic } from '@/lib/clothing/visibility'
-
-function hidden() {
-  return NextResponse.json({ ok: false, message: 'Not found.' }, { status: 404 })
-}
 
 export async function GET(req: Request) {
-  if (!isClothingPublic()) return hidden()
-
   try {
     const { searchParams } = new URL(req.url)
     const slug = searchParams.get('slug')?.trim()
@@ -46,14 +39,12 @@ export async function GET(req: Request) {
       count,
     })
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unable to load wishlist.'
-    return NextResponse.json({ ok: false, message }, { status: 500 })
+    console.error('Wishlist read failed', error instanceof Error ? error.message : 'unknown error')
+    return NextResponse.json({ ok: false, message: 'Unable to load the wishlist.' }, { status: 500 })
   }
 }
 
 export async function POST(req: Request) {
-  if (!isClothingPublic()) return hidden()
-
   try {
     const body = (await req.json()) as {
       intent?: string
@@ -125,7 +116,7 @@ export async function POST(req: Request) {
       message,
     })
   } catch (error) {
-    const message = error instanceof Error ? error.message : 'Unable to join wishlist.'
-    return NextResponse.json({ ok: false, message }, { status: 500 })
+    console.error('Wishlist write failed', error instanceof Error ? error.message : 'unknown error')
+    return NextResponse.json({ ok: false, message: 'Unable to update the wishlist.' }, { status: 500 })
   }
 }

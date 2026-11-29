@@ -58,7 +58,7 @@ export function SearchInput({
           variant="ghost"
           size="icon"
           onClick={handleClear}
-          className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 hover:bg-muted"
+          className="absolute right-1 top-1/2 h-11 w-11 -translate-y-1/2 hover:bg-muted"
         >
           <X className="h-4 w-4" />
           <span className="sr-only">Clear search</span>

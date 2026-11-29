@@ -1,32 +1,33 @@
 import { MetadataRoute } from 'next'
+import { clothingItems } from '@/data/clothing'
 import { projects } from '@/data/projects'
+import { SITE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.nrgtrw.com'
-
-  const staticPages = [
-    { path: '', priority: 1, changeFrequency: 'monthly' as const },
-    { path: '/solutions', priority: 0.9, changeFrequency: 'monthly' as const },
-    { path: '/about', priority: 0.7, changeFrequency: 'monthly' as const },
-    { path: '/contact', priority: 0.8, changeFrequency: 'monthly' as const },
-    { path: '/projects', priority: 0.5, changeFrequency: 'monthly' as const },
-    { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' as const },
-    { path: '/legal', priority: 0.3, changeFrequency: 'yearly' as const },
+  const staticPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL, lastModified: new Date(), changeFrequency: 'monthly', priority: 1 },
+    { url: `${SITE_URL}/projects`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${SITE_URL}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${SITE_URL}/clothing`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${SITE_URL}/privacy`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${SITE_URL}/legal`, lastModified: new Date(), changeFrequency: 'yearly', priority: 0.3 },
   ]
 
-  const pages = staticPages.map((page) => ({
-    url: `${baseUrl}${page.path}`,
-    lastModified: new Date(),
-    changeFrequency: page.changeFrequency,
-    priority: page.priority,
-  }))
-
   const projectPages = projects.map((project) => ({
-    url: `${baseUrl}/projects/${project.slug}`,
+    url: `${SITE_URL}/projects/${project.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
-    priority: 0.4,
+    priority: 0.7,
   }))
 
-  return [...pages, ...projectPages]
+  const clothingPages = clothingItems.map((item) => ({
+    url: `${SITE_URL}/clothing/${item.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: 0.5,
+  }))
+
+  // /clothing/wishlist is an admin view and stays out of the sitemap.
+  return [...staticPages, ...projectPages, ...clothingPages]
 }
