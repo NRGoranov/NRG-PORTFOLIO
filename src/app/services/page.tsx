@@ -5,14 +5,15 @@ import { JsonLd } from '@/components/site/JsonLd'
 import { FaqList } from '@/components/services/FaqList'
 import { PriceTag } from '@/components/services/PriceTag'
 import { faqs } from '@/config/faq'
-import { crmOffer, fixes, services } from '@/config/services'
+import { crmOffer, fixes, maintenance, services } from '@/config/services'
+import { MaintenancePlans } from '@/components/services/MaintenancePlans'
 import { pageMetadata } from '@/lib/seo'
 import { person, SITE_URL } from '@/lib/site'
 
 export const metadata = pageMetadata({
   title: 'Services and pricing',
   description:
-    'Websites, online stores, web apps and redesigns by Nikolay Goranov in Sofia, plus fixes for slow pages, broken contact forms, poor Google visibility and bad link previews.',
+    'Landing pages from €2,000, business websites €2,000–€3,500+, online stores from €3,500, web apps by inquiry, and monthly maintenance from €349. By Nikolay Goranov in Sofia.',
   path: '/services',
   image: '/og-image?page=services',
 })
@@ -31,19 +32,42 @@ const serviceJsonLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Web development services',
-    itemListElement: services.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
-      ...(s.priceFrom != null
-        ? {
-            priceSpecification: {
-              '@type': 'PriceSpecification',
-              minPrice: s.priceFrom,
-              priceCurrency: 'EUR',
-            },
-          }
-        : {}),
-    })),
+    itemListElement: [
+      ...services.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
+        priceCurrency: 'EUR',
+        ...(s.price.from != null
+          ? {
+              priceSpecification: {
+                '@type': 'PriceSpecification',
+                minPrice: s.price.from,
+                priceCurrency: 'EUR',
+              },
+            }
+          : { description: 'Priced by inquiry' }),
+      })),
+      ...maintenance.tiers.map((t) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: `${t.name} maintenance`,
+          description: `${t.summary} Monthly maintenance for business websites, online stores and web apps.`,
+        },
+        priceCurrency: 'EUR',
+        ...(t.priceFrom != null
+          ? {
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                minPrice: t.priceFrom,
+                priceCurrency: 'EUR',
+                unitCode: 'MON',
+                unitText: 'month',
+              },
+            }
+          : { description: 'Priced by project size' }),
+      })),
+    ],
   },
 }
 
@@ -72,7 +96,7 @@ export default function ServicesPage() {
               .
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Pricing follows the scope: a landing page starts at €2,000, and everything else is priced by complexity. You get a written quote before work starts.
+              Pricing follows the scope: landing pages start at €2,000, business websites run €2,000–€3,500+, online stores start at €3,500, and web apps are quoted on request. You get a written quote before work starts.
             </p>
           </div>
 
@@ -87,8 +111,13 @@ export default function ServicesPage() {
                   <h2 className="mt-6 text-2xl font-bold">{s.name}</h2>
                   <p className="mt-2 text-muted-foreground">{s.summary}</p>
                   <div className="mt-5">
-                    <PriceTag value={s.priceFrom} unit={s.unit} note={s.priceNote} />
+                    <PriceTag price={s.price} unit={s.unit} />
                   </div>
+                  {s.maintained ? (
+                    <a href="#maintenance" className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/20">
+                      Maintenance plans available
+                    </a>
+                  ) : null}
                   <ul className="mt-6 flex-1 space-y-3 text-sm">
                     {s.includes.map((item) => (
                       <li key={item} className="flex gap-3">
@@ -110,6 +139,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <MaintenancePlans />
+
       <section className="py-16 lg:py-24" aria-labelledby="fixes-heading">
         <div className="container">
           <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
@@ -123,7 +154,7 @@ export default function ServicesPage() {
                   Already have a site? Fix what is costing you clients.
                 </h2>
               </div>
-              <PriceTag value={fixes.priceFrom} unit={fixes.unit} note={fixes.priceNote} />
+              <PriceTag price={fixes.price} />
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {fixes.items.map((f) => (

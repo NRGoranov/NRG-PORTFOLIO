@@ -16,8 +16,8 @@ const PAGES = {
   services: {
     eyebrow: 'Services & pricing',
     title: 'What I build, what I fix.',
-    subtitle: 'Landing pages from €2,000. Websites, stores, web apps and redesigns priced by complexity.',
-    chips: ['From €2,000', 'Written quote first'],
+    subtitle: 'Landing pages from €2,000. Business websites €2,000–€3,500+. Online stores from €3,500. Web apps by inquiry.',
+    chips: ['From €2,000', 'Maintenance from €349/mo', 'Written quote first'],
   },
   faq: {
     eyebrow: 'FAQ',

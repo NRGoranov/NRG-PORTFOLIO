@@ -12,7 +12,12 @@ export const faqs: FaqItem[] = [
   {
     question: 'How much does a website cost?',
     answer:
-      'Pricing is based on the task. A landing page with no backend starts at €2,000. Business websites with a backend, online stores, web apps and redesigns are priced by complexity, and fixes to an existing site are quoted by scope. You get a written quote before any work starts.',
+      'Pricing follows the scope. A landing page starts at €2,000. A business website is €2,000–€3,500+, depending on pages and features. Online stores start at €3,500. Web apps and CRMs are priced by inquiry, and a redesign starts at €2,000, depending on complexity and the number of pages. Fixes to an existing site are quoted by scope. You get a written quote before any work starts.',
+  },
+  {
+    question: 'Do you offer maintenance after launch?',
+    answer:
+      'Yes, for business websites, online stores and web apps. There are three monthly plans: Essential from €349 a month, then Business and Business Plus, priced by the size of the project. Every plan covers technical maintenance, uptime monitoring, security and dependency updates, backups where applicable and monthly functional checks. Higher plans add content updates, faster support, routine improvements and monthly reports.',
   },
   {
     question: 'Can you fix or improve the website I already have?',
