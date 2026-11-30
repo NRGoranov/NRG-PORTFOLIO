@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ChevronRight, Menu, Sparkles, X } from 'lucide-react'
+import { Menu, Sparkles, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
@@ -17,6 +17,7 @@ import {
 import { Button } from '@/components/ui/button'
 import { BackgroundSettingsPanel } from '@/components/BackgroundSettingsPanel'
 import { useLightPillarSettings } from '@/components/LightPillarSettings'
+import { MobileNavWheel } from '@/components/MobileNavWheel'
 import type { LightPillarQuality } from '@/types/light-pillar'
 import { cn } from '@/lib/utils'
 
@@ -217,47 +218,6 @@ function BackgroundSettingsTrigger({
   )
 }
 
-function MobileNavLink({
-  item,
-  index,
-  isActive,
-  onNavigate,
-}: {
-  item: (typeof navigation)[number]
-  index: number
-  isActive: boolean
-  onNavigate: () => void
-}) {
-  return (
-    <Link
-      href={item.href}
-      onClick={onNavigate}
-      className={cn(
-        'group flex min-h-12 items-center justify-between rounded-2xl border px-4 py-3.5 transition-[color,background-color,border-color] duration-200 ease-out',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-        isActive
-          ? 'border-primary/25 bg-primary/[0.07] text-primary'
-          : 'border-transparent text-foreground/90 hover:border-white/10 hover:bg-white/[0.03]',
-      )}
-    >
-      <span className="flex items-baseline gap-3">
-        <span className="font-mono text-[10px] tabular-nums text-muted-foreground/50">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <span className="font-display text-xl font-medium tracking-tight">{item.name}</span>
-      </span>
-      <ChevronRight
-        className={cn(
-          'h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
-          isActive
-            ? 'text-primary/80'
-            : 'text-muted-foreground/40 group-hover:translate-x-0.5 group-hover:text-muted-foreground',
-        )}
-      />
-    </Link>
-  )
-}
-
 export function Header() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
@@ -328,6 +288,10 @@ export function Header() {
       document.body.style.overflow = ''
     }
   }, [mobileMenuOpen])
+
+  useEffect(() => {
+    setMobileMenuOpen(false)
+  }, [pathname])
 
   const updateHeaderGlow = useCallback((clientX: number, clientY: number) => {
     const el = headerRef.current
@@ -452,25 +416,12 @@ export function Header() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-[1] overflow-hidden border-t border-white/10 md:hidden"
             >
-              <div className="container space-y-6 py-5">
-                <nav className="flex flex-col gap-1.5">
-                  {navigation.map((item, index) => (
-                    <motion.div
-                      key={item.name}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -6 }}
-                      transition={{ duration: 0.22, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-                    >
-                      <MobileNavLink
-                        item={item}
-                        index={index}
-                        isActive={isNavActive(pathname, item.href)}
-                        onNavigate={closeMobileMenu}
-                      />
-                    </motion.div>
-                  ))}
-                </nav>
+              <div className="container space-y-5 py-4">
+                <MobileNavWheel
+                  items={navigation}
+                  activeHref={pathname}
+                  onNavigate={closeMobileMenu}
+                />
 
                 <div className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
@@ -478,7 +429,7 @@ export function Header() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.24, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.24, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="glass-panel rounded-2xl p-4"
                 >
                   <div className="mb-3 flex items-center gap-2">

@@ -112,6 +112,16 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Page-transition feedback while Next.js loads the next route */
+html[data-nav-loading] {
+  cursor: progress;
+}
+
+html[data-nav-loading] a,
+html[data-nav-loading] button {
+  cursor: progress;
+}
+
 /* Focus styles */
 .focus-visible {
   @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;

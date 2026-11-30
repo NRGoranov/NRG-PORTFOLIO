@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
+import { Suspense } from 'react'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
@@ -7,6 +8,7 @@ import { GlobalPillarBackground } from '@/components/GlobalPillarBackground'
 import { LightPillarSettingsProvider } from '@/components/LightPillarSettings'
 import { BackToTopButton } from '@/components/BackToTopButton'
 import { AudienceMeasurement } from '@/components/AudienceMeasurement'
+import { NavigationProgress } from '@/components/NavigationProgress'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -115,6 +117,9 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
           <LightPillarSettingsProvider>
             <div className="relative flex min-h-screen flex-col">
               <GlobalPillarBackground />
