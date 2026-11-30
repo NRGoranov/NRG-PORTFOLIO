@@ -112,6 +112,33 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Mobile nav: always-visible site-styled scrollbar (html/body scrollbars stay hidden) */
+.mobile-nav-scroll {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary) / 0.55) hsl(var(--foreground) / 0.08);
+}
+
+.mobile-nav-scroll::-webkit-scrollbar {
+  width: 5px;
+  display: block;
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-track {
+  margin-block: 4px;
+  border-radius: 999px;
+  background: hsl(var(--foreground) / 0.08);
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: hsl(var(--primary) / 0.55);
+}
+
+.mobile-nav-scroll::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary) / 0.75);
+}
+
 /* Page-transition feedback while Next.js loads the next route */
 html[data-nav-loading] {
   cursor: progress;

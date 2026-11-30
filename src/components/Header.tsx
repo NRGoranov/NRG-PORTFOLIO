@@ -416,21 +416,23 @@ export function Header() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-[1] overflow-hidden border-t border-white/10 md:hidden"
             >
-              <div className="container space-y-6 py-5">
-                <MobileNavWheel
-                  items={navigation}
-                  activeHref={pathname}
-                  onNavigate={closeMobileMenu}
-                />
+              <div className="container flex flex-col gap-4 pb-4 pt-3">
+                <div className="shrink-0">
+                  <MobileNavWheel
+                    items={navigation}
+                    activeHref={pathname}
+                    onNavigate={closeMobileMenu}
+                  />
+                </div>
 
-                <div className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
+                <div className="h-px shrink-0 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.24, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                  className="glass-panel rounded-2xl p-4"
+                  transition={{ duration: 0.24, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                  className="glass-panel shrink-0 rounded-2xl p-4"
                 >
                   <div className="mb-3 flex items-center gap-2">
                     <Sparkles className="h-3.5 w-3.5 text-primary" />
