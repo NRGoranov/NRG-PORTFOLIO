@@ -42,7 +42,6 @@ const serviceJsonLd = {
               priceSpecification: {
                 '@type': 'PriceSpecification',
                 minPrice: s.price.from,
-                ...(s.price.to != null ? { maxPrice: s.price.to } : {}),
                 priceCurrency: 'EUR',
               },
             }
