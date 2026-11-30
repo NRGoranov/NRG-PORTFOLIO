@@ -8,8 +8,6 @@ import {
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useTransform,
-  type MotionValue,
   type PanInfo,
 } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
@@ -17,10 +15,9 @@ import { cn } from '@/lib/utils'
 
 type NavItem = { name: string; href: string }
 
-const ITEM_HEIGHT = 64
-const VISIBLE_ROWS = 3
-const VIEWPORT_HEIGHT = ITEM_HEIGHT * VISIBLE_ROWS
-const OVERSCROLL = 36
+/** Row height including the 6px gap between items (matches previous stacked menu). */
+const ITEM_HEIGHT = 62
+const OVERSCROLL = 40
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))
@@ -53,6 +50,7 @@ export function MobileNavWheel({
   const y = useMotionValue(offsetForIndex(initialIndex))
   const minY = offsetForIndex(items.length - 1)
   const maxY = offsetForIndex(0)
+  const viewportHeight = ITEM_HEIGHT * Math.min(items.length, 5)
 
   useEffect(() => {
     setCenteredIndex(initialIndex)
@@ -74,8 +72,9 @@ export function MobileNavWheel({
   })
 
   const snapTo = (index: number, velocity = 0) => {
-    const target = offsetForIndex(clamp(index, 0, items.length - 1))
-    setCenteredIndex(clamp(index, 0, items.length - 1))
+    const next = clamp(index, 0, items.length - 1)
+    const target = offsetForIndex(next)
+    setCenteredIndex(next)
     if (reduceMotion) {
       y.set(target)
       return
@@ -91,106 +90,70 @@ export function MobileNavWheel({
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     const projected = y.get() + info.velocity.y * 0.18
-    const rawIndex = -projected / ITEM_HEIGHT
-    const nextIndex = clamp(Math.round(rawIndex), 0, items.length - 1)
+    const nextIndex = clamp(Math.round(-projected / ITEM_HEIGHT), 0, items.length - 1)
     snapTo(nextIndex, info.velocity.y)
   }
 
   return (
-    <div className="relative">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-10 bg-gradient-to-b from-background via-background/70 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-10 bg-gradient-to-t from-background via-background/70 to-transparent"
-        aria-hidden
-      />
-      <div
-        className="pointer-events-none absolute inset-x-3 top-1/2 z-[1] h-16 -translate-y-1/2 rounded-2xl border border-primary/20 bg-primary/[0.04]"
-        aria-hidden
-      />
-
-      <div
-        className="relative overflow-hidden touch-none"
-        style={{ height: VIEWPORT_HEIGHT }}
-        aria-label="Site navigation"
+    <nav
+      className="relative overflow-hidden touch-none"
+      style={{ height: viewportHeight }}
+      aria-label="Site navigation"
+    >
+      <motion.div
+        className="flex flex-col will-change-transform"
+        style={{
+          y,
+          paddingTop: (viewportHeight - ITEM_HEIGHT) / 2,
+          paddingBottom: (viewportHeight - ITEM_HEIGHT) / 2,
+        }}
+        drag={reduceMotion ? false : 'y'}
+        dragConstraints={{ top: minY - OVERSCROLL, bottom: maxY + OVERSCROLL }}
+        dragElastic={0.22}
+        dragMomentum={false}
+        onDragEnd={onDragEnd}
       >
-        <motion.div
-          className="flex flex-col will-change-transform"
-          style={{
-            y,
-            paddingTop: (VIEWPORT_HEIGHT - ITEM_HEIGHT) / 2,
-            paddingBottom: (VIEWPORT_HEIGHT - ITEM_HEIGHT) / 2,
-          }}
-          drag={reduceMotion ? false : 'y'}
-          dragConstraints={{ top: minY - OVERSCROLL, bottom: maxY + OVERSCROLL }}
-          dragElastic={0.22}
-          dragMomentum={false}
-          onDragEnd={onDragEnd}
-        >
-          {items.map((item, index) => (
-            <WheelItem
+        {items.map((item, index) => {
+          const selected = centeredIndex === index
+          return (
+            <motion.div
               key={item.href}
-              item={item}
-              index={index}
-              centered={centeredIndex === index}
-              y={y}
-              onNavigate={onNavigate}
-            />
-          ))}
-        </motion.div>
-      </div>
-    </div>
-  )
-}
-
-function WheelItem({
-  item,
-  index,
-  centered,
-  y,
-  onNavigate,
-}: {
-  item: NavItem
-  index: number
-  centered: boolean
-  y: MotionValue<number>
-  onNavigate: () => void
-}) {
-  const distance = useTransform(y, (latest) => {
-    const centerOffset = -latest / ITEM_HEIGHT
-    return Math.abs(centerOffset - index)
-  })
-  const opacity = useTransform(distance, [0, 1, 2], [1, 0.55, 0.28])
-  const scale = useTransform(distance, [0, 1, 2], [1, 0.96, 0.9])
-
-  return (
-    <motion.div style={{ opacity, scale, height: ITEM_HEIGHT }} className="flex items-center px-1">
-      <Link
-        href={item.href}
-        onClick={onNavigate}
-        className={cn(
-          'group flex h-14 w-full items-center justify-between rounded-2xl border px-4 transition-[color,background-color,border-color] duration-200 ease-out',
-          'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-          centered
-            ? 'border-primary/25 bg-primary/[0.07] text-primary'
-            : 'border-transparent text-foreground/80',
-        )}
-      >
-        <span className="flex items-baseline gap-3">
-          <span className="font-mono text-[10px] tabular-nums text-muted-foreground/50">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <span className="font-display text-xl font-medium tracking-tight">{item.name}</span>
-        </span>
-        <ChevronRight
-          className={cn(
-            'h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
-            centered ? 'text-primary/80' : 'text-muted-foreground/35',
-          )}
-        />
-      </Link>
-    </motion.div>
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.22, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-start"
+              style={{ height: ITEM_HEIGHT }}
+            >
+              <Link
+                href={item.href}
+                onClick={onNavigate}
+                className={cn(
+                  'group flex min-h-12 w-full items-center justify-between rounded-2xl border px-4 py-3.5 transition-[color,background-color,border-color] duration-200 ease-out',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
+                  selected
+                    ? 'border-primary/25 bg-primary/[0.07] text-primary'
+                    : 'border-transparent text-foreground/90 hover:border-white/10 hover:bg-white/[0.03]',
+                )}
+              >
+                <span className="flex items-baseline gap-3">
+                  <span className="font-mono text-[10px] tabular-nums text-muted-foreground/50">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="font-display text-xl font-medium tracking-tight">{item.name}</span>
+                </span>
+                <ChevronRight
+                  className={cn(
+                    'h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
+                    selected
+                      ? 'text-primary/80'
+                      : 'text-muted-foreground/40 group-hover:translate-x-0.5 group-hover:text-muted-foreground',
+                  )}
+                />
+              </Link>
+            </motion.div>
+          )
+        })}
+      </motion.div>
+    </nav>
   )
 }

@@ -416,7 +416,7 @@ export function Header() {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-[1] overflow-hidden border-t border-white/10 md:hidden"
             >
-              <div className="container space-y-5 py-4">
+              <div className="container space-y-6 py-5">
                 <MobileNavWheel
                   items={navigation}
                   activeHref={pathname}
@@ -429,7 +429,7 @@ export function Header() {
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 4 }}
-                  transition={{ duration: 0.24, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.24, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                   className="glass-panel rounded-2xl p-4"
                 >
                   <div className="mb-3 flex items-center gap-2">
