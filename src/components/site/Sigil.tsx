@@ -14,3 +14,16 @@ export function Sigil({ className = 'h-9', style }: { className?: string; style?
     />
   )
 }
+
+/** Primary logo (approved option 2): sigil above wide-spaced NRG, a thin rule and the full name. */
+export function LogoStacked({ className = 'h-32' }: { className?: string }) {
+  const mask = 'url(/brand/nrg-logo-white.svg) center / contain no-repeat'
+  return (
+    <span
+      role="img"
+      aria-label="NRG — Nikolay Rumenov Goranov"
+      className={`inline-block shrink-0 bg-current ${className}`}
+      style={{ aspectRatio: '600 / 710', mask, WebkitMask: mask }}
+    />
+  )
+}

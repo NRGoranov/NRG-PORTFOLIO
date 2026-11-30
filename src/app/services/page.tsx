@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Check, Code2, Globe, RefreshCw, ShoppingBag, Wrench } from 'lucide-react'
+import { ArrowRight, Check, Code2, Globe, LayoutTemplate, RefreshCw, ShoppingBag, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { JsonLd } from '@/components/site/JsonLd'
 import { FaqList } from '@/components/services/FaqList'
@@ -17,7 +17,7 @@ export const metadata = pageMetadata({
   image: '/og-image?page=services',
 })
 
-const ICONS: Record<string, typeof Globe> = { website: Globe, store: ShoppingBag, app: Code2, redesign: RefreshCw }
+const ICONS: Record<string, typeof Globe> = { landing: LayoutTemplate, website: Globe, store: ShoppingBag, app: Code2, redesign: RefreshCw }
 
 const serviceJsonLd = {
   '@context': 'https://schema.org',
@@ -40,7 +40,6 @@ const serviceJsonLd = {
               '@type': 'PriceSpecification',
               minPrice: s.priceFrom,
               priceCurrency: 'EUR',
-              valueAddedTaxIncluded: false,
             },
           }
         : {}),
@@ -73,11 +72,11 @@ export default function ServicesPage() {
               .
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Clear scope, a written quote before work starts, and a site you are proud to send people to.
+              Pricing follows the scope: a landing page starts at €2,000, and everything else is priced by complexity. You get a written quote before work starts.
             </p>
           </div>
 
-          <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2">
+          <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => {
               const Icon = ICONS[s.id] ?? Globe
               return (
@@ -88,7 +87,7 @@ export default function ServicesPage() {
                   <h2 className="mt-6 text-2xl font-bold">{s.name}</h2>
                   <p className="mt-2 text-muted-foreground">{s.summary}</p>
                   <div className="mt-5">
-                    <PriceTag value={s.priceFrom} unit={s.unit} />
+                    <PriceTag value={s.priceFrom} unit={s.unit} note={s.priceNote} />
                   </div>
                   <ul className="mt-6 flex-1 space-y-3 text-sm">
                     {s.includes.map((item) => (
@@ -124,7 +123,7 @@ export default function ServicesPage() {
                   Already have a site? Fix what is costing you clients.
                 </h2>
               </div>
-              <PriceTag value={fixes.priceFrom} unit={fixes.unit} />
+              <PriceTag value={fixes.priceFrom} unit={fixes.unit} note={fixes.priceNote} />
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {fixes.items.map((f) => (

@@ -16,8 +16,8 @@ const PAGES = {
   services: {
     eyebrow: 'Services & pricing',
     title: 'What I build, what I fix.',
-    subtitle: 'Websites, stores, web apps and redesigns, plus fixes for slow pages, broken forms and poor Google visibility.',
-    chips: ['Clear scope', 'Written quote first'],
+    subtitle: 'Landing pages from €2,000. Websites, stores, web apps and redesigns priced by complexity.',
+    chips: ['From €2,000', 'Written quote first'],
   },
   faq: {
     eyebrow: 'FAQ',
@@ -88,7 +88,8 @@ export async function GET(request: Request) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={sigil} width={190} height={391} alt="" />
           <div style={{ display: 'flex', marginTop: 28, fontFamily: 'Syne', fontSize: 42, letterSpacing: 12, paddingLeft: 12 }}>NRG</div>
-          <div style={{ display: 'flex', marginTop: 8, fontSize: 15, letterSpacing: 4, color: MUTED }}>NIKOLAY RUMENOV GORANOV</div>
+          <div style={{ display: 'flex', width: 48, height: 2, marginTop: 14, background: 'rgba(255,255,255,0.25)' }} />
+          <div style={{ display: 'flex', marginTop: 14, fontSize: 14, letterSpacing: 3.5, color: MUTED }}>NIKOLAY RUMENOV GORANOV</div>
         </div>
         <div
           style={{

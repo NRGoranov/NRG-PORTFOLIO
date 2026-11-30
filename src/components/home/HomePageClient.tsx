@@ -425,7 +425,7 @@ export default function HomePageClient() {
                 </Link>
               </Button>
             </div>
-            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {services.map((s) => (
                 <li key={s.id}>
                   <Link
@@ -435,7 +435,7 @@ export default function HomePageClient() {
                     <h3 className="text-lg font-semibold">{s.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
                     <p className="mt-4 text-sm font-medium text-primary">
-                      {formatPrice(s.priceFrom, s.unit) ?? 'From €— · price pending'}
+                      {formatPrice(s.priceFrom, s.unit, s.priceNote)}
                     </p>
                   </Link>
                 </li>

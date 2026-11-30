@@ -1,9 +1,9 @@
 /**
  * Services and prices shown on /services, the home page teaser, the FAQ and JSON-LD.
  *
- * PRICES ARE PLACEHOLDERS. `priceFrom: null` renders a clearly marked "Price pending" badge.
- * Replace each null with Nikolay's real "from" price in EUR (a number, e.g. 1200) and the
- * pricing page, structured data and FAQ update everywhere from this one file.
+ * Pricing is scope-based (confirmed by Nikolay): a landing page with no backend starts at
+ * €2,000 and everything else goes up with complexity. `priceFrom` is the published "from"
+ * price in EUR (also used as schema.org minPrice); `priceNote` is shown instead of a number.
  */
 export type Service = {
   id: string
@@ -12,8 +12,10 @@ export type Service = {
   summary: string
   /** What is included / what it fixes. */
   includes: string[]
-  /** "From" price in EUR, excl. VAT. null = placeholder until Nikolay confirms. */
+  /** Published "from" price in EUR. Also used as schema.org minPrice. */
   priceFrom: number | null
+  /** Shown after/instead of the number, e.g. "priced by complexity" or "Quoted by scope". */
+  priceNote?: string
   /** Unit shown after the price, e.g. "per project". */
   unit: string
   /** Value of the "What do you want to build?" lead-form answer, to preselect it. */
@@ -24,16 +26,32 @@ export type Service = {
 
 export const services: Service[] = [
   {
+    id: 'landing',
+    name: 'Landing page',
+    summary: 'One focused page that explains your offer and turns visitors into enquiries. No backend to maintain.',
+    includes: [
+      'Custom design for desktop and mobile',
+      'Contact form with spam protection and email receipts',
+      'SEO basics: titles, link previews, sitemap, structured data',
+      'Fast, static hosting',
+    ],
+    priceFrom: 2000,
+    unit: 'per project',
+    leadProject: 'website',
+    leadStage: 'scratch',
+  },
+  {
     id: 'website',
     name: 'Business website',
-    summary: 'A fast, modern site that explains what you do and turns visitors into enquiries.',
+    summary: 'A multi-page site with a backend: content you can update, forms, bookings or an admin area.',
     includes: [
       'Custom design for desktop and mobile',
       'Contact form with spam protection and email receipts',
       'SEO basics: titles, link previews, sitemap, structured data',
       'Built with Next.js, TypeScript and Tailwind CSS',
     ],
-    priceFrom: null,
+    priceFrom: 2000,
+    priceNote: 'priced by complexity',
     unit: 'per project',
     leadProject: 'website',
   },
@@ -47,7 +65,8 @@ export const services: Service[] = [
       'Order and contact emails',
       'Mobile-first layout and fast loading',
     ],
-    priceFrom: null,
+    priceFrom: 2000,
+    priceNote: 'priced by complexity',
     unit: 'per project',
     leadProject: 'online-store',
   },
@@ -61,7 +80,8 @@ export const services: Service[] = [
       'Integrations with email, payments and the tools you already use',
       'Built and deployed on modern infrastructure',
     ],
-    priceFrom: null,
+    priceFrom: 2000,
+    priceNote: 'priced by complexity',
     unit: 'per project',
     leadProject: 'web-app',
   },
@@ -75,15 +95,17 @@ export const services: Service[] = [
       'Redirects so you keep your search ranking',
       'Updated contact form and link previews',
     ],
-    priceFrom: null,
+    priceFrom: 2000,
+    priceNote: 'priced by complexity',
     unit: 'per project',
     leadStage: 'redesign',
   },
 ]
 
-/** "What I fix" — common problems on existing sites. Priced per fix (placeholder). */
+/** "What I fix" — common problems on existing sites. Quoted by scope. */
 export const fixes = {
   priceFrom: null as number | null,
+  priceNote: 'Quoted by scope',
   unit: 'per fix',
   items: [
     { title: 'Slow pages', body: 'Heavy images, scripts and layouts that make visitors leave before the page loads.' },
@@ -104,7 +126,8 @@ export const crmOffer = {
   summary: 'CRM, inbox and AI assistant for restaurants and service businesses.',
 }
 
-export function formatPrice(value: number | null, unit: string): string | null {
-  if (value == null) return null
-  return `From €${value.toLocaleString('en-GB')} ${unit}`
+export function formatPrice(value: number | null, unit: string, note?: string): string {
+  if (value == null) return note ?? 'Quoted by scope'
+  const base = `From €${value.toLocaleString('en-GB')}`
+  return note ? `${base}, ${note}` : `${base} ${unit}`
 }

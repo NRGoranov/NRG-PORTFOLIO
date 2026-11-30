@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Sigil } from '@/components/site/Sigil'
+import { LogoStacked } from '@/components/site/Sigil'
 import { Github, Linkedin, Instagram, Mail, Twitter } from 'lucide-react'
 
 const socialLinks = [
@@ -26,9 +26,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Brand */}
           <div className="space-y-4">
-            <Link href="/" className="inline-flex min-h-11 items-center space-x-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <Sigil className="h-12 text-foreground" />
-              <span className="font-display text-xl font-bold tracking-[0.28em]">NRG</span>
+            <Link href="/" className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <LogoStacked className="h-32 text-foreground" />
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm">
               Building modern web experiences with Next.js, TypeScript, and cutting-edge technologies.

@@ -1,21 +1,18 @@
-import { crmOffer, services } from '@/config/services'
+import { crmOffer } from '@/config/services'
 
 /** Client-facing FAQ for /faq (FAQPage JSON-LD) and the services page. */
 export type FaqItem = { question: string; answer: string }
-
-const anyPrice = services.some((s) => s.priceFrom != null)
 
 export const faqs: FaqItem[] = [
   {
     question: 'What can you build for my business?',
     answer:
-      'Business websites, online stores, web apps and CRMs, and redesigns of existing sites. I also fix specific problems on live sites: slow pages, contact forms that do not deliver, poor Google visibility, broken mobile layouts and bad link previews.',
+      'Landing pages, business websites, online stores, web apps and CRMs, and redesigns of existing sites. I also fix specific problems on live sites: slow pages, contact forms that do not deliver, poor Google visibility, broken mobile layouts and bad link previews.',
   },
   {
     question: 'How much does a website cost?',
-    answer: anyPrice
-      ? 'Each service on the services page shows its starting price. The final quote depends on the number of pages, features and content, and you get it in writing before any work starts.'
-      : 'It depends on the number of pages, features and content. Tell me what you need in the contact form and you get a written quote before any work starts.',
+    answer:
+      'Pricing is based on the task. A landing page with no backend starts at €2,000. Business websites with a backend, online stores, web apps and redesigns are priced by complexity, and fixes to an existing site are quoted by scope. You get a written quote before any work starts.',
   },
   {
     question: 'Can you fix or improve the website I already have?',
