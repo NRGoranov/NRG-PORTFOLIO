@@ -201,11 +201,12 @@ export const fixes = {
   ],
 }
 
-/** Real price from the NRG CRM repo (apps/web/src/lib/pricing-plans.ts, Standard plan). */
+/** Price mirrors the NRG CRM repo (apps/web/src/lib/pricing-plans.ts, Standard plan). */
 export const crmOffer = {
   name: 'NRG CRM',
-  priceFrom: 249,
-  unit: 'per month, per workspace, excl. VAT',
+  priceFrom: 390,
+  unit: 'per month, per venue, excl. VAT',
   url: 'https://app.nrgtrw.com/pricing',
-  summary: 'CRM, inbox and AI assistant for restaurants and service businesses.',
+  summary:
+    'Every guest message in one inbox, an AI assistant that answers routine questions day and night, and a guest list that remembers your regulars.',
 }

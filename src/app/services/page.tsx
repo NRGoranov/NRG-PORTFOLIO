@@ -182,12 +182,13 @@ export default function ServicesPage() {
               <h2 id="crm-heading" className="mt-3 text-3xl font-bold">{crmOffer.name}</h2>
               <p className="mt-3 text-muted-foreground">{crmOffer.summary}</p>
               <p className="mt-4 font-semibold">
-                From €{crmOffer.priceFrom} <span className="font-normal text-muted-foreground">{crmOffer.unit}</span>
+                From €{crmOffer.priceFrom.toLocaleString('en-GB')} <span className="font-normal text-muted-foreground">{crmOffer.unit}</span>
               </p>
             </div>
             <Button asChild size="lg">
-              <a href={crmOffer.url}>
+              <a href={crmOffer.url} target="_blank" rel="noopener noreferrer">
                 See CRM plans
+                <span className="sr-only"> (opens in a new tab)</span>
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>

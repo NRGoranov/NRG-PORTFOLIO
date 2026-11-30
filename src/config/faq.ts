@@ -41,7 +41,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: 'I run a restaurant or service business. What is NRG CRM?',
-    answer: `NRG CRM is my product for restaurants and service businesses: ${crmOffer.summary.charAt(0).toLowerCase()}${crmOffer.summary.slice(1, -1)}. Plans start at €${crmOffer.priceFrom} ${crmOffer.unit}. See app.nrgtrw.com/pricing.`,
+    answer: `NRG CRM is my software that helps restaurants and service businesses answer every guest and bring them back. Messages from your website chat and email land in one inbox, so nothing slips through. An AI assistant answers routine questions about hours, the menu and bookings day and night, using only the facts you give it, and passes anything important to your team. Every guest gets one record that remembers past visits, preferences and notes, and simple loyalty and marketing tools invite regulars back. Less typing the same answers, more time for the guests in front of you. Plans start at €${crmOffer.priceFrom.toLocaleString('en-GB')} ${crmOffer.unit}. See plans and features at ${crmOffer.url.replace('https://', '')}.`,
   },
   {
     question: 'How do we get started?',

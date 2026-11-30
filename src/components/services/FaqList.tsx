@@ -1,5 +1,21 @@
 import { Plus } from 'lucide-react'
+import type { ReactNode } from 'react'
 import type { FaqItem } from '@/config/faq'
+
+/** nrgtrw.com addresses in plain-text answers: emails become mailto links, pages open in a new tab. */
+const LINK = /((?:[\w.+-]+@)?(?:[\w-]+\.)*nrgtrw\.com(?:\/[\w/-]*)?)/
+
+function linkify(text: string): ReactNode[] {
+  return text.split(LINK).map((part, i) => {
+    if (i % 2 === 0) return part
+    if (part.includes('@')) return <a key={i} href={`mailto:${part}`} className="text-primary underline underline-offset-4">{part}</a>
+    return (
+      <a key={i} href={`https://${part}`} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">
+        {part}
+      </a>
+    )
+  })
+}
 
 /** Native <details> accordion: works without JavaScript and stays indexable. */
 export function FaqList({ items }: { items: FaqItem[] }) {
@@ -13,7 +29,7 @@ export function FaqList({ items }: { items: FaqItem[] }) {
               <Plus className="h-4 w-4" aria-hidden="true" />
             </span>
           </summary>
-          <p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{item.answer}</p>
+          <p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{linkify(item.answer)}</p>
         </details>
       ))}
     </div>
