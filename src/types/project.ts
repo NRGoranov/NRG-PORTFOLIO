@@ -23,29 +23,3 @@ export const ProjectSchema = z.object({
 })
 
 export type Project = z.infer<typeof ProjectSchema>
-
-export const validateProjects = (projects: unknown[]): Project[] => {
-  return projects.map((project, index) => {
-    try {
-      return ProjectSchema.parse(project)
-    } catch (error) {
-      console.error(`Invalid project at index ${index}:`, error)
-      throw new Error(`Project validation failed at index ${index}`)
-    }
-  })
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

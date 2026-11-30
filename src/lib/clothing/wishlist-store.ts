@@ -214,6 +214,3 @@ export function verifyClothingAdminPassword(password: string): boolean {
   return mismatch === 0
 }
 
-export function getWishlistStorageMode(): 'supabase' | 'local-json' {
-  return isSupabaseConfigured() ? 'supabase' : 'local-json'
-}

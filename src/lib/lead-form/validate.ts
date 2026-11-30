@@ -8,8 +8,6 @@ import {
 } from '@/config/lead-form'
 import { isValidEmail, isValidPhone } from './rules'
 
-export { isValidEmail, isValidPhone }
-
 export type LeadAnswer = { questionId: string; question: string; optionId: string; answer: string }
 
 export type Lead = {

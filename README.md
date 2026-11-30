@@ -6,7 +6,7 @@ A blazing-fast, single-source portfolio hub built with Next.js 14, TypeScript, a
 
 - **🚀 Performance**: Built with Next.js 14 App Router for optimal speed
 - **🎨 Modern Design**: Premium UI with Tailwind CSS and Framer Motion
-- **🔍 Advanced Search**: Fuzzy search across projects with real-time filtering
+- **🔍 Search**: Real-time filtering across projects
 - **📱 Responsive**: Mobile-first design that works on all devices
 - **🌙 Dark Mode**: System preference detection with smooth transitions
 - **♿ Accessible**: WCAG compliant with keyboard navigation
@@ -19,7 +19,6 @@ A blazing-fast, single-source portfolio hub built with Next.js 14, TypeScript, a
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS + shadcn/ui
 - **Animations**: Framer Motion
-- **Search**: Fuse.js for fuzzy search
 - **Validation**: Zod for type safety
 - **Deployment**: Vercel-ready
 - **Testing**: Vitest + Playwright

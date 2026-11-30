@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site'
 
-export const SITE_NAME = 'NRG · Nikolay Goranov'
+const SITE_NAME = 'NRG · Nikolay Goranov'
 
 type PageMetadataInput = {
   title: string

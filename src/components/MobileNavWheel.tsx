@@ -9,9 +9,9 @@ import { cn } from '@/lib/utils'
 type NavItem = { name: string; href: string }
 
 /** Row height including gap — three of these fill the locked viewport. */
-export const MOBILE_NAV_ITEM_HEIGHT = 62
-export const MOBILE_NAV_VISIBLE_ITEMS = 3
-export const MOBILE_NAV_VIEWPORT_HEIGHT = MOBILE_NAV_ITEM_HEIGHT * MOBILE_NAV_VISIBLE_ITEMS
+const MOBILE_NAV_ITEM_HEIGHT = 62
+const MOBILE_NAV_VISIBLE_ITEMS = 3
+const MOBILE_NAV_VIEWPORT_HEIGHT = MOBILE_NAV_ITEM_HEIGHT * MOBILE_NAV_VISIBLE_ITEMS
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value))

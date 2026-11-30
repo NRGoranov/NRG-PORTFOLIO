@@ -1,0 +1,9 @@
+# Keep agent scans small: generated output, lockfiles, binary assets, standalone demos.
+package-lock.json
+*.tsbuildinfo
+public/covers/
+public/ResponsiveRestaurantWebsite/
+public/ReactRealEstatePlatform/
+public/browserIcon/
+assets/og-fonts/
+supabase/.temp/

@@ -6,7 +6,7 @@ export type BuiltEmail = { subject: string; text: string; html: string }
 
 const oneLine = (value: string) => value.replace(/[\r\n]+/g, ' ').slice(0, 180)
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

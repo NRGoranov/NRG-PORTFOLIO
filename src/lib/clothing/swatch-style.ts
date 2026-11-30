@@ -16,7 +16,7 @@ const NAMED_SWATCH_COLORS: Record<string, string> = {
   Ash: '#5a6270',
 }
 
-export function clothingSwatchBackground(color: Pick<ClothingColor, 'name' | 'hue'>): string {
+function clothingSwatchBackground(color: Pick<ClothingColor, 'name' | 'hue'>): string {
   const named = NAMED_SWATCH_COLORS[color.name]
   if (named) return named
 

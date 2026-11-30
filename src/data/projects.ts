@@ -580,7 +580,3 @@ A modern blogging platform built for technical content with advanced theme switc
   },
 ]
 
-// Validate all projects on import
-export const validatedProjects = projects
-
-export default validatedProjects
