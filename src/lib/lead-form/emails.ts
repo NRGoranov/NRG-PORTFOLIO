@@ -47,7 +47,7 @@ function layout(title: string, intro: string, body: string, footer: string): str
   return `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:24px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden">
-<tr><td style="background:#0b1220;padding:20px 24px;color:#ffffff;font-size:18px;font-weight:700;letter-spacing:-0.02em"><span style="color:${leadBrand.accent}">●</span> ${escapeHtml(leadBrand.site)}</td></tr>
+<tr><td style="background:#0b1220;padding:18px 24px;color:#ffffff"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="vertical-align:middle;padding-right:12px"><img src="${leadBrand.siteUrl}/brand/nrg-email-mark.png" width="20" height="41" alt="NRG" style="display:block;border:0"></td><td style="vertical-align:middle;font-size:16px;font-weight:700;letter-spacing:0.28em">NRG</td><td style="vertical-align:middle;padding-left:12px;color:#94a3b8;font-size:13px">${escapeHtml(leadBrand.site)}</td></tr></table></td></tr>
 <tr><td style="padding:24px">
 <h1 style="margin:0 0 8px;font-size:22px;color:#0f172a">${escapeHtml(title)}</h1>
 <p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:#334155">${intro}</p>

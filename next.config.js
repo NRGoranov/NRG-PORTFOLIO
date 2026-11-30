@@ -1,7 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
-    optimizePackageImports: ['lucide-react', 'framer-motion']
+    optimizePackageImports: ['lucide-react', 'framer-motion'],
+    // The link-preview image route reads its fonts and the sigil from disk at request time.
+    outputFileTracingIncludes: {
+      '/og-image': ['./assets/og-fonts/**/*', './public/brand/nrg-mark-white.svg'],
+    },
   },
   images: {
     formats: ['image/webp', 'image/avif'],

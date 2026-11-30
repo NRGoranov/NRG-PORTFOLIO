@@ -50,7 +50,17 @@ const emptyContact: Contact = { name: '', email: '', phone: '', callTime: '', no
 export default function LeadForm() {
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState(1)
-  const [answers, setAnswers] = useState<Record<string, string>>({})
+  const [answers, setAnswers] = useState<Record<string, string>>((): Record<string, string> => {
+    // Preselect answers when arriving from the services page (/contact?project=web-app&stage=improve).
+    if (typeof window === 'undefined') return {}
+    const params = new URLSearchParams(window.location.search)
+    const preset: Record<string, string> = {}
+    for (const q of leadQuestions) {
+      const value = params.get(q.id)
+      if (value && q.options.some((o) => o.id === value)) preset[q.id] = value
+    }
+    return preset
+  })
   const [method, setMethod] = useState<ContactMethod | ''>('')
   const [contact, setContact] = useState<Contact>(emptyContact)
   const [fieldError, setFieldError] = useState('')

@@ -1,6 +1,8 @@
 'use client'
 
 import { MotionConfig, motion } from 'framer-motion'
+import { formatPrice, services } from '@/config/services'
+import { Sigil } from '@/components/site/Sigil'
 import { ArrowRight, Sparkles, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -64,7 +66,8 @@ export default function HomePageClient() {
                     className="flex items-center gap-3"
                   >
                     <div className="h-12 w-12 rounded-full bg-gradient-to-r from-primary to-primary/70 flex items-center justify-center">
-                      <span className="text-primary-foreground font-bold text-lg">NRG</span>
+                      <Sigil className="h-9 text-primary-foreground" />
+                      <span className="sr-only">NRG</span>
                     </div>
                     <div className="h-px bg-gradient-to-r from-primary/50 to-transparent flex-1" />
                   </motion.div>
@@ -399,6 +402,45 @@ export default function HomePageClient() {
               </Link>
             </Button>
           </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services teaser */}
+      <section className="py-20" aria-labelledby="home-services">
+        <div className="container">
+          <div className="glass-panel p-8 md:p-12">
+            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Services</p>
+                <h2 id="home-services" className="mt-3 text-3xl font-bold md:text-4xl">What I build, what I fix</h2>
+                <p className="mt-3 text-muted-foreground">
+                  Websites, online stores, web apps and redesigns, plus fixes for slow pages, broken forms and poor Google visibility.
+                </p>
+              </div>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/services">
+                  Services &amp; pricing
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link
+                    href={`/services#${s.id}`}
+                    className="flex h-full flex-col rounded-2xl border border-white/10 bg-background/40 p-6 transition-colors hover:border-primary/50"
+                  >
+                    <h3 className="text-lg font-semibold">{s.name}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
+                    <p className="mt-4 text-sm font-medium text-primary">
+                      {formatPrice(s.priceFrom, s.unit) ?? 'From €— · price pending'}
+                    </p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

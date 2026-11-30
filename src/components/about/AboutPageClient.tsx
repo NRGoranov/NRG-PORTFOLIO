@@ -1,6 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import { Sigil } from '@/components/site/Sigil'
 import { ArrowRight, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, Download } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -68,7 +69,8 @@ export default function AboutPageClient() {
             >
               <div className="flex justify-center relative z-0">
                 <div className="h-32 w-32 rounded-full bg-gradient-to-r from-primary to-primary/70 flex items-center justify-center relative z-0">
-                  <span className="text-primary-foreground font-bold text-3xl">NRG</span>
+                  <Sigil className="h-24 text-primary-foreground" />
+                  <span className="sr-only">NRG</span>
                 </div>
               </div>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site'
 
+export const SITE_NAME = 'NRG · Nikolay Goranov'
+
 type PageMetadataInput = {
   title: string
   description: string
@@ -19,11 +21,12 @@ export function pageMetadata({
   image,
 }: PageMetadataInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+  const fullTitle = absolute ? title : `${title} | ${SITE_NAME}`
   const ogImage = image
     ? image.startsWith('http')
       ? image
       : `${SITE_URL}${image}`
-    : `${SITE_URL}/og-image`
+    : `${SITE_URL}/og-image?page=home`
 
   return {
     title: absolute ? { absolute: title } : title,
@@ -33,17 +36,17 @@ export function pageMetadata({
       ? { index: true, follow: true }
       : { index: false, follow: false },
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url,
-      siteName: 'NRG Portfolio',
+      siteName: SITE_NAME,
       type: 'website',
       locale: 'en_US',
-      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: fullTitle, type: 'image/png' }],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: fullTitle,
       description,
       images: [ogImage],
     },

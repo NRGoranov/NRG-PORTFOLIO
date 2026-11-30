@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Sigil } from '@/components/site/Sigil'
 import { Menu, Sparkles, X } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
@@ -24,6 +25,8 @@ import { cn } from '@/lib/utils'
 const navigation = [
   { name: 'Home', href: '/' },
   { name: 'Projects', href: '/projects' },
+  { name: 'Services', href: '/services' },
+  { name: 'FAQ', href: '/faq' },
   { name: 'Clothing', href: '/clothing' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
@@ -55,12 +58,11 @@ function LogoLink({ onClick }: { onClick?: () => void }) {
       onClick={onClick}
       className="group/logo flex cursor-pointer items-center gap-1.5 rounded-md transition-[background-color,transform] duration-200 hover:bg-foreground/[0.04] active:scale-[0.99]"
     >
-      <div className="flex h-7 w-7 items-center justify-center rounded-md bg-primary transition-transform duration-200 ease-out group-hover/logo:scale-[1.04]">
-        <span className="text-xs font-bold text-primary-foreground">NRG</span>
-      </div>
-      <span className="font-display text-base font-bold tracking-tight transition-colors duration-200 group-hover/logo:text-foreground">
-        Portfolio
+      <Sigil className="h-9 text-foreground transition-transform duration-200 ease-out group-hover/logo:scale-[1.04]" />
+      <span className="font-display text-base font-bold tracking-[0.28em] transition-colors duration-200 group-hover/logo:text-foreground">
+        NRG
       </span>
+      <span className="sr-only">Nikolay Goranov, home</span>
     </Link>
   )
 }

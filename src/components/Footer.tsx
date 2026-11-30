@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Sigil } from '@/components/site/Sigil'
 import { Github, Linkedin, Instagram, Mail, Twitter } from 'lucide-react'
 
 const socialLinks = [
@@ -11,6 +12,8 @@ const socialLinks = [
 const footerLinks = [
   { name: 'About', href: '/about' },
   { name: 'Projects', href: '/projects' },
+  { name: 'Services & pricing', href: '/services' },
+  { name: 'FAQ', href: '/faq' },
   { name: 'Contact', href: '/contact' },
   { name: 'Privacy', href: '/privacy' },
   { name: 'Legal notice', href: '/legal' },
@@ -24,10 +27,8 @@ export function Footer() {
           {/* Brand */}
           <div className="space-y-4">
             <Link href="/" className="inline-flex min-h-11 items-center space-x-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">NRG</span>
-              </div>
-              <span className="font-bold text-xl">Portfolio</span>
+              <Sigil className="h-12 text-foreground" />
+              <span className="font-display text-xl font-bold tracking-[0.28em]">NRG</span>
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm">
               Building modern web experiences with Next.js, TypeScript, and cutting-edge technologies.

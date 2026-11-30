@@ -1,0 +1,33 @@
+import { Plus } from 'lucide-react'
+import type { FaqItem } from '@/config/faq'
+
+/** Native <details> accordion: works without JavaScript and stays indexable. */
+export function FaqList({ items }: { items: FaqItem[] }) {
+  return (
+    <div className="glass-panel divide-y divide-white/10 p-0">
+      {items.map((item) => (
+        <details key={item.question} className="group px-6 md:px-8 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-base font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring md:text-lg">
+            <span>{item.question}</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-muted-foreground transition-transform duration-200 group-open:rotate-45 group-open:border-primary group-open:text-primary">
+              <Plus className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </summary>
+          <p className="max-w-3xl pb-6 leading-relaxed text-muted-foreground">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  )
+}
+
+export function faqJsonLd(items: FaqItem[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  }
+}
