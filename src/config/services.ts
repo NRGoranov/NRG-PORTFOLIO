@@ -129,9 +129,6 @@ export function formatPrice(price: Price): string {
  * Monthly maintenance for business websites, online stores and web apps.
  * The plan grows with the project: bigger projects need a higher tier, so only
  * Essential has a published starting price.
- *
- * Rows marked `proposed: true` were added by the assistant on top of Nikolay's brief
- * and are pending his approval.
  */
 export type MaintenanceTierId = 'essential' | 'business' | 'business-plus'
 
@@ -139,7 +136,6 @@ export type MaintenanceRow = {
   label: string
   /** `true` = included, `false` = not included, string = the amount for that tier. */
   values: Record<MaintenanceTierId, boolean | string>
-  proposed?: boolean
 }
 
 export const maintenance = {
@@ -183,9 +179,9 @@ export const maintenance = {
     { label: 'Support response time', values: { essential: '2 business days', business: '1 business day', 'business-plus': '4 business hours' } },
     { label: 'Routine improvement work', values: { essential: false, business: false, 'business-plus': 'Up to 2 hours a month' } },
     { label: 'Monthly report', values: { essential: false, business: 'Brief status', 'business-plus': 'Detailed status' } },
-    { label: 'Domain and SSL certificate expiry monitoring', values: { essential: true, business: true, 'business-plus': true }, proposed: true },
-    { label: 'Speed and SEO health check', values: { essential: false, business: 'Quarterly', 'business-plus': 'Monthly' }, proposed: true },
-    { label: '30-minute monthly review call', values: { essential: false, business: false, 'business-plus': true }, proposed: true },
+    { label: 'Domain and SSL certificate expiry monitoring', values: { essential: true, business: true, 'business-plus': true } },
+    { label: 'Speed and SEO health check', values: { essential: false, business: 'Quarterly', 'business-plus': 'Monthly' } },
+    { label: '30-minute monthly review call', values: { essential: false, business: false, 'business-plus': true } },
   ] satisfies MaintenanceRow[],
   footnote:
     'Unused update batches and improvement hours do not carry over. Larger changes and new features are quoted separately.',
