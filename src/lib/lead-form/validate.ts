@@ -1,37 +1,45 @@
 import { z } from 'zod'
-import { LEAD_FORM_MIN_FILL_MS, leadQuestions } from '@/config/lead-form'
+import {
+  callTimes,
+  contactMethodQuestion,
+  LEAD_FORM_MIN_FILL_MS,
+  leadQuestions,
+  type ContactMethod,
+} from '@/config/lead-form'
+import { isValidEmail, isValidPhone } from './rules'
+
+export { isValidEmail, isValidPhone }
 
 export type LeadAnswer = { questionId: string; question: string; optionId: string; answer: string }
 
 export type Lead = {
   name: string
+  contactMethod: ContactMethod
+  contactMethodLabel: string
   email: string | null
   phone: string | null
+  callTime: string | null
   note: string | null
   answers: LeadAnswer[]
 }
 
-import { isValidEmail, isValidPhone } from './rules'
-
-export { isValidEmail, isValidPhone }
-
-const clean = (value: string) => value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim()
-
 const schema = z.object({
-  answers: z.record(z.string()),
+  answers: z.record(z.string(), z.string()),
+  contactMethod: z.string().max(20),
   name: z.string().max(120),
   email: z.string().max(254).optional().default(''),
   phone: z.string().max(32).optional().default(''),
+  callTime: z.string().max(20).optional().default(''),
   note: z.string().max(1000).optional().default(''),
   website: z.string().optional().default(''),
   startedAt: z.number(),
   turnstileToken: z.string().max(4096).optional().default(''),
 })
 
-export type LeadRequest = z.infer<typeof schema>
-
 export class LeadValidationError extends Error {}
 export class LeadBotError extends Error {}
+
+const clean = (value: string) => value.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim()
 
 export function parseLeadRequest(body: unknown, now = Date.now()): { lead: Lead; turnstileToken: string } {
   const parsed = schema.safeParse(body)
@@ -54,18 +62,33 @@ export function parseLeadRequest(body: unknown, now = Date.now()): { lead: Lead;
     return { questionId: question.id, question: question.title, optionId: option.id, answer: option.label }
   })
 
+  const method = contactMethodQuestion.options.find((o) => o.id === data.contactMethod)
+  if (!method) throw new LeadValidationError('Please choose how we should reach you.')
+  const wantsEmail = method.id === 'email' || method.id === 'both'
+  const wantsPhone = method.id === 'phone' || method.id === 'both'
+
   const name = clean(data.name)
-  const email = clean(data.email)
-  const phone = clean(data.phone)
+  const email = wantsEmail ? clean(data.email) : ''
+  const phone = wantsPhone ? clean(data.phone) : ''
+  const callTime = wantsPhone ? callTimes.find((t) => t.id === data.callTime) : undefined
   const note = data.note.replace(/[\u0000-\u0008\u000b-\u001f\u007f]+/g, ' ').trim()
 
   if (name.length < 2) throw new LeadValidationError('Please enter your name.')
-  if (!email && !phone) throw new LeadValidationError('Please leave an email or a phone number.')
-  if (email && !isValidEmail(email)) throw new LeadValidationError('That email address does not look right.')
-  if (phone && !isValidPhone(phone)) throw new LeadValidationError('That phone number does not look right.')
+  if (wantsEmail && !isValidEmail(email)) throw new LeadValidationError('Please enter a valid email address.')
+  if (wantsPhone && !isValidPhone(phone)) throw new LeadValidationError('Please enter a valid phone number.')
+  if (wantsPhone && !callTime) throw new LeadValidationError('Please pick a good time to call.')
 
   return {
-    lead: { name, email: email || null, phone: phone || null, note: note || null, answers },
+    lead: {
+      name,
+      contactMethod: method.id,
+      contactMethodLabel: method.label,
+      email: email || null,
+      phone: phone || null,
+      callTime: callTime ? `${callTime.label} (${callTime.description})` : null,
+      note: note || null,
+      answers,
+    },
     turnstileToken: data.turnstileToken,
   }
 }

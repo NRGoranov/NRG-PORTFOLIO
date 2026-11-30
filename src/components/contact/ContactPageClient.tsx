@@ -1,7 +1,8 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Info } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Info, LifeBuoy } from 'lucide-react'
+import { emails } from '@/lib/site'
 import { Button } from '@/components/ui/button'
 import LeadForm from '@/components/contact/LeadForm'
 
@@ -10,8 +11,20 @@ export default function ContactPageClient() {
     {
       icon: Mail,
       label: 'Email',
-      value: 'nrgoranov@gmail.com',
-      href: 'mailto:nrgoranov@gmail.com'
+      value: emails.personal,
+      href: `mailto:${emails.personal}`
+    },
+    {
+      icon: Mail,
+      label: 'General inquiries',
+      value: emails.info,
+      href: `mailto:${emails.info}`
+    },
+    {
+      icon: LifeBuoy,
+      label: 'Support',
+      value: emails.support,
+      href: `mailto:${emails.support}`
     },
     {
       icon: Phone,
@@ -103,7 +116,7 @@ export default function ContactPageClient() {
                 <span>Important Note</span>
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Answer a few quick questions and I&apos;ll get your details by email. You can also
+                Answer a few quick questions and I&apos;ll get your details by email, and you get a copy too. You can also
                 reach me directly using the email, phone, or social links on the right.
               </p>
             </div>
@@ -219,7 +232,7 @@ export default function ContactPageClient() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">
-                <a href="mailto:nrgoranov@gmail.com">
+                <a href={`mailto:${emails.personal}`}>
                   <Mail className="mr-2 h-4 w-4" />
                   Send Email
                 </a>

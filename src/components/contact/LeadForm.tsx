@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle, RotateCcw, Send } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, CheckCircle, Mail, MessageSquare, Phone, RotateCcw, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { leadQuestions } from '@/config/lead-form'
+import { callTimes, contactMethodQuestion, leadQuestions, type ContactMethod } from '@/config/lead-form'
 import { isValidEmail, isValidPhone } from '@/lib/lead-form/rules'
 import { cn } from '@/lib/utils'
 
@@ -26,7 +26,10 @@ declare global {
 }
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim() || ''
-const TOTAL_STEPS = leadQuestions.length + 1
+const CONTACT_STEP = leadQuestions.length
+const NAME_STEP = leadQuestions.length + 1
+const TOTAL_STEPS = leadQuestions.length + 2
+const methodIcons = { email: Mail, phone: Phone, both: MessageSquare } as const
 
 const slide = {
   enter: (dir: number) => ({ opacity: 0, x: dir * 40 }),
@@ -34,31 +37,38 @@ const slide = {
   exit: (dir: number) => ({ opacity: 0, x: dir * -40 }),
 }
 
+const reveal = {
+  initial: { opacity: 0, height: 0 },
+  animate: { opacity: 1, height: 'auto' },
+  exit: { opacity: 0, height: 0 },
+  transition: { duration: 0.25, ease: 'easeOut' },
+}
+
+type Contact = { name: string; email: string; phone: string; callTime: string; note: string; website: string }
+const emptyContact: Contact = { name: '', email: '', phone: '', callTime: '', note: '', website: '' }
+
 export default function LeadForm() {
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState(1)
   const [answers, setAnswers] = useState<Record<string, string>>({})
-  const [contact, setContact] = useState({ name: '', email: '', phone: '', note: '', website: '' })
+  const [method, setMethod] = useState<ContactMethod | ''>('')
+  const [contact, setContact] = useState<Contact>(emptyContact)
   const [fieldError, setFieldError] = useState('')
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [done, setDone] = useState(false)
+  const [done, setDone] = useState<{ receiptSent: boolean } | null>(null)
   const [turnstileToken, setTurnstileToken] = useState('')
-  const [turnstileReady, setTurnstileReady] = useState(false)
   const startedAt = useRef(0)
   const advanceTimer = useRef<ReturnType<typeof setTimeout>>()
   const turnstileEl = useRef<HTMLDivElement>(null)
   const turnstileId = useRef<string>()
   const headingRef = useRef<HTMLHeadingElement>(null)
 
-  useEffect(() => {
-    startedAt.current = Date.now()
-    if (SITE_KEY && window.turnstile) setTurnstileReady(true)
-    return () => clearTimeout(advanceTimer.current)
-  }, [])
+  const wantsEmail = method === 'email' || method === 'both'
+  const wantsPhone = method === 'phone' || method === 'both'
 
-  useEffect(() => {
-    if (!SITE_KEY || !turnstileReady || !turnstileEl.current || turnstileId.current || !window.turnstile) return
+  const renderTurnstile = useCallback(() => {
+    if (!SITE_KEY || !turnstileEl.current || turnstileId.current || !window.turnstile) return
     turnstileId.current = window.turnstile.render(turnstileEl.current, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
@@ -67,18 +77,27 @@ export default function LeadForm() {
       'expired-callback': () => setTurnstileToken(''),
       'error-callback': () => setTurnstileToken(''),
     })
-  }, [turnstileReady])
+  }, [])
+
+  useEffect(() => {
+    startedAt.current = Date.now()
+    renderTurnstile()
+    return () => clearTimeout(advanceTimer.current)
+  }, [renderTurnstile])
 
   useEffect(() => {
     if (step > 0) headingRef.current?.focus({ preventScroll: true })
   }, [step])
 
-  const goTo = useCallback((next: number) => {
-    setDirection(next > step ? 1 : -1)
-    setFieldError('')
-    setError('')
-    setStep(next)
-  }, [step])
+  const goTo = useCallback(
+    (next: number) => {
+      setDirection(next > step ? 1 : -1)
+      setFieldError('')
+      setError('')
+      setStep(next)
+    },
+    [step]
+  )
 
   const choose = (questionId: string, optionId: string) => {
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
@@ -91,19 +110,28 @@ export default function LeadForm() {
     setFieldError('')
   }
 
-  const validateContact = (): string => {
-    if (contact.name.trim().length < 2) return 'Please enter your name.'
-    if (!contact.email.trim() && !contact.phone.trim()) return 'Leave an email or a phone number so I can reply.'
-    if (contact.email.trim() && !isValidEmail(contact.email)) return 'That email address does not look right.'
-    if (contact.phone.trim() && !isValidPhone(contact.phone)) return 'That phone number does not look right.'
+  const validateChannel = (): string => {
+    if (!method) return 'Pick how you would like to be reached.'
+    if (wantsEmail && !isValidEmail(contact.email)) return 'Please enter a valid email address.'
+    if (wantsPhone && !isValidPhone(contact.phone)) return 'Please enter a valid phone number.'
+    if (wantsPhone && !contact.callTime) return 'Pick a time that suits you for a call.'
     return ''
+  }
+
+  const continueFromContact = (e: React.FormEvent) => {
+    e.preventDefault()
+    const problem = validateChannel()
+    if (problem) {
+      setFieldError(problem)
+      return
+    }
+    goTo(NAME_STEP)
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const problem = validateContact()
-    if (problem) {
-      setFieldError(problem)
+    if (contact.name.trim().length < 2) {
+      setFieldError('Please enter your name.')
       return
     }
     if (SITE_KEY && !turnstileToken) {
@@ -116,11 +144,22 @@ export default function LeadForm() {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ answers, ...contact, startedAt: startedAt.current, turnstileToken }),
+        body: JSON.stringify({
+          answers,
+          contactMethod: method,
+          name: contact.name,
+          email: wantsEmail ? contact.email : '',
+          phone: wantsPhone ? contact.phone : '',
+          callTime: wantsPhone ? contact.callTime : '',
+          note: contact.note,
+          website: contact.website,
+          startedAt: startedAt.current,
+          turnstileToken,
+        }),
       })
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string }
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; receiptSent?: boolean }
       if (!response.ok || !result.ok) throw new Error(result.message || 'The message could not be sent.')
-      setDone(true)
+      setDone({ receiptSent: Boolean(result.receiptSent) })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
       if (turnstileId.current && window.turnstile) {
@@ -134,15 +173,33 @@ export default function LeadForm() {
 
   const restart = () => {
     setAnswers({})
-    setContact({ name: '', email: '', phone: '', note: '', website: '' })
-    setDone(false)
+    setMethod('')
+    setContact(emptyContact)
+    setDone(null)
     setDirection(-1)
     setStep(0)
     startedAt.current = Date.now()
   }
 
   const progress = done ? 100 : Math.round((step / TOTAL_STEPS) * 100)
-  const question = leadQuestions[step]
+  const question = step < CONTACT_STEP ? leadQuestions[step] : undefined
+
+  const optionClass = (selected: boolean) =>
+    cn(
+      'group flex w-full items-center gap-4 rounded-lg border p-4 text-left backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background',
+      selected ? 'border-primary/60 bg-primary/15' : 'border-white/10 bg-background/30 hover:border-primary/40 hover:bg-background/45'
+    )
+
+  const radioDot = (selected: boolean) => (
+    <span
+      className={cn(
+        'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors',
+        selected ? 'border-primary bg-primary text-primary-foreground' : 'border-white/20 group-hover:border-primary/50'
+      )}
+    >
+      {selected ? <Check className="h-3.5 w-3.5" /> : null}
+    </span>
+  )
 
   return (
     <div className="space-y-6">
@@ -150,12 +207,12 @@ export default function LeadForm() {
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           strategy="afterInteractive"
-          onReady={() => setTurnstileReady(true)}
+          onReady={renderTurnstile}
         />
       ) : null}
 
       {/* Progress */}
-      <div className="space-y-2" aria-hidden={done}>
+      <div className="space-y-2" aria-hidden={Boolean(done)}>
         <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-muted-foreground">
           <span>{done ? 'Done' : `Step ${step + 1} of ${TOTAL_STEPS}`}</span>
           <span>{progress}%</span>
@@ -190,7 +247,12 @@ export default function LeadForm() {
               <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
               <h3 className="mb-2 text-2xl font-semibold">Thanks, {contact.name.trim().split(' ')[0]}!</h3>
               <p className="mx-auto max-w-sm text-muted-foreground">
-                Your answers are on their way to me. I typically respond within 24 hours.
+                {done.receiptSent
+                  ? `Your answers are on their way to me, and a copy is in your inbox at ${contact.email.trim()}.`
+                  : 'Your answers are on their way to me.'}{' '}
+                {wantsPhone && contact.callTime
+                  ? `I will call you in the ${callTimes.find((t) => t.id === contact.callTime)?.label.toLowerCase() ?? ''}.`
+                  : 'I typically respond within 24 hours.'}
               </p>
               <Button type="button" variant="ghost" className="mt-6" onClick={restart}>
                 <RotateCcw className="mr-2 h-4 w-4" />
@@ -224,21 +286,9 @@ export default function LeadForm() {
                       type="button"
                       onClick={() => choose(question.id, option.id)}
                       aria-pressed={selected}
-                      className={cn(
-                        'group flex w-full items-center gap-4 rounded-lg border p-4 text-left backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background',
-                        selected
-                          ? 'border-primary/60 bg-primary/15'
-                          : 'border-white/10 bg-background/30 hover:border-primary/40 hover:bg-background/45'
-                      )}
+                      className={optionClass(selected)}
                     >
-                      <span
-                        className={cn(
-                          'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors',
-                          selected ? 'border-primary bg-primary text-primary-foreground' : 'border-white/20 group-hover:border-primary/50'
-                        )}
-                      >
-                        {selected ? <Check className="h-3.5 w-3.5" /> : null}
-                      </span>
+                      {radioDot(selected)}
                       <span className="min-w-0 flex-1">
                         <span className="block font-medium">{option.label}</span>
                         {option.description ? (
@@ -251,9 +301,144 @@ export default function LeadForm() {
                 })}
               </div>
             </motion.fieldset>
+          ) : step === CONTACT_STEP ? (
+            <motion.form
+              key="contact-method"
+              custom={direction}
+              variants={slide}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              onSubmit={continueFromContact}
+              className="space-y-5"
+              noValidate
+            >
+              <div>
+                <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
+                  {contactMethodQuestion.title}
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">{contactMethodQuestion.subtitle}</p>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={contactMethodQuestion.title}>
+                {contactMethodQuestion.options.map((option) => {
+                  const selected = method === option.id
+                  const Icon = methodIcons[option.id]
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      onClick={() => {
+                        setMethod(option.id)
+                        setFieldError('')
+                      }}
+                      className={cn(optionClass(selected), 'sm:flex-col sm:items-start sm:gap-2')}
+                    >
+                      <span className="flex items-center gap-3">
+                        {radioDot(selected)}
+                        <Icon className="h-4 w-4 text-primary sm:hidden" />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="flex items-center gap-2 font-medium">
+                          <Icon className="hidden h-4 w-4 text-primary sm:inline" />
+                          {option.label}
+                        </span>
+                        <span className="block text-sm text-muted-foreground">{option.description}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <AnimatePresence initial={false}>
+                {wantsEmail ? (
+                  <motion.div key="email-field" {...reveal} className="overflow-hidden">
+                    <div className="space-y-2 pt-1">
+                      <Label htmlFor="lead-email">Your email</Label>
+                      <Input
+                        id="lead-email"
+                        name="email"
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        value={contact.email}
+                        onChange={handleChange}
+                        placeholder="your@email.com"
+                        maxLength={254}
+                      />
+                      <p className="text-xs text-muted-foreground">You will get a copy of your answers here.</p>
+                    </div>
+                  </motion.div>
+                ) : null}
+                {wantsPhone ? (
+                  <motion.div key="phone-field" {...reveal} className="overflow-hidden">
+                    <div className="space-y-4 pt-1">
+                      <div className="space-y-2">
+                        <Label htmlFor="lead-phone">Your phone number</Label>
+                        <Input
+                          id="lead-phone"
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={contact.phone}
+                          onChange={handleChange}
+                          placeholder="+359 ..."
+                          maxLength={32}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium leading-none" id="call-time-label">
+                          Best time to call <span className="font-normal text-muted-foreground">(Sofia time)</span>
+                        </p>
+                        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-labelledby="call-time-label">
+                          {callTimes.map((time) => {
+                            const selected = contact.callTime === time.id
+                            return (
+                              <button
+                                key={time.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={selected}
+                                onClick={() => {
+                                  setContact((prev) => ({ ...prev, callTime: time.id }))
+                                  setFieldError('')
+                                }}
+                                className={cn(
+                                  'rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                                  selected
+                                    ? 'border-primary/60 bg-primary/15'
+                                    : 'border-white/10 bg-background/30 hover:border-primary/40 hover:bg-background/45'
+                                )}
+                              >
+                                <span className="block font-medium">{time.label}</span>
+                                <span className="block text-xs text-muted-foreground">{time.description}</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+
+              {fieldError ? (
+                <p role="alert" className="text-sm text-red-400">
+                  {fieldError}
+                </p>
+              ) : null}
+
+              <Button type="submit" size="lg" className="w-full" disabled={!method}>
+                Continue
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </motion.form>
           ) : (
             <motion.form
-              key="contact"
+              key="name"
               custom={direction}
               variants={slide}
               initial="enter"
@@ -266,9 +451,9 @@ export default function LeadForm() {
             >
               <div>
                 <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
-                  Where can I reach you?
+                  Last thing: what&apos;s your name?
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">Your name, plus an email or a phone number. Either works.</p>
+                <p className="mt-1 text-sm text-muted-foreground">So I know who I&apos;m talking to.</p>
               </div>
 
               <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -296,36 +481,6 @@ export default function LeadForm() {
                   required
                 />
               </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div className="space-y-2">
-                  <Label htmlFor="lead-email">Email</Label>
-                  <Input
-                    id="lead-email"
-                    name="email"
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    value={contact.email}
-                    onChange={handleChange}
-                    placeholder="your@email.com"
-                    maxLength={254}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="lead-phone">Phone</Label>
-                  <Input
-                    id="lead-phone"
-                    name="phone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    value={contact.phone}
-                    onChange={handleChange}
-                    placeholder="+359 ..."
-                    maxLength={32}
-                  />
-                </div>
-              </div>
               <div className="space-y-2">
                 <Label htmlFor="lead-note">
                   Anything else? <span className="font-normal text-muted-foreground">(optional)</span>
@@ -348,8 +503,8 @@ export default function LeadForm() {
               ) : null}
 
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Your answers and contact details are emailed to Nikolay Goranov so he can reply. They are not added
-                to a mailing list.{' '}
+                Your answers and contact details are emailed to Nikolay Goranov so he can reply
+                {wantsEmail ? ', and a copy is sent to your email' : ''}. They are not added to a mailing list.{' '}
                 <Link href="/privacy" className="underline">
                   Privacy notice
                 </Link>

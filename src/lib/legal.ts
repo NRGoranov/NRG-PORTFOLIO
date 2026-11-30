@@ -6,7 +6,7 @@ export const controller = {
   name: "Nikolay Goranov",
   brand: "NRG Portfolio",
   site: "https://www.nrgtrw.com",
-  email: "nrgoranov@gmail.com",
+  email: "info@nrgtrw.com",
   phone: "+359 89 733 8635",
   location: "Sofia, Bulgaria",
   /**

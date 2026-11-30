@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { isSmtpConfigured, sendLeadMail } from "@/lib/mail";
+import { isSmtpConfigured, sendLeadEmails } from "@/lib/mail";
 import { LeadBotError, LeadValidationError, parseLeadRequest } from "@/lib/lead-form/validate";
 import { clientIp, rateLimit } from "@/lib/lead-form/rate-limit";
 import { verifyTurnstile } from "@/lib/lead-form/turnstile";
@@ -36,8 +36,8 @@ export async function POST(req: Request) {
       return fail("The form is not connected to email yet. Please use the email or phone on this page.", 503);
     }
 
-    await sendLeadMail(lead);
-    return NextResponse.json({ ok: true, message: "Thanks! I will get back to you within 24 hours." });
+    const { receiptSent } = await sendLeadEmails(lead);
+    return NextResponse.json({ ok: true, receiptSent, message: "Thanks! I will get back to you within 24 hours." });
   } catch (error) {
     if (error instanceof LeadBotError) {
       // Look like success to bots so they do not adapt; nothing is sent.

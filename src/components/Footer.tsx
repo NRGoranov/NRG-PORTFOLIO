@@ -5,7 +5,7 @@ const socialLinks = [
   { name: 'GitHub', href: 'https://github.com/NRGoranov', icon: Github },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/nikolay-goranov-a5a0411a7', icon: Linkedin },
   { name: 'Instagram', href: 'https://www.instagram.com/nrgoranov', icon: Instagram },
-  { name: 'Email', href: 'mailto:nrgoranov@gmail.com', icon: Mail },
+  { name: 'Email', href: 'mailto:nrgoranov@nrgtrw.com', icon: Mail },
 ]
 
 const footerLinks = [

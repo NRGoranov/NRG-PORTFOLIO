@@ -4,7 +4,8 @@
  * Each question shows on its own screen. Keep 2-3 options per question.
  * `id` values are what the server receives and what the email shows next to
  * the label, so change them only together with the label.
- * The same question set is used on nrgtrw.com and app.nrgtrw.com.
+ * After these questions the form asks how to reach the person (email / phone /
+ * both), then their name.
  */
 export type LeadOption = {
   id: string
@@ -25,21 +26,9 @@ export const leadQuestions: LeadQuestion[] = [
     title: 'What do you want to build?',
     subtitle: 'Pick the closest match. We can fine-tune the details later.',
     options: [
-      {
-        id: 'website',
-        label: 'A website',
-        description: 'Brand, portfolio, restaurant or landing page',
-      },
-      {
-        id: 'online-store',
-        label: 'An online store',
-        description: 'Product catalogue, e-commerce or bookings',
-      },
-      {
-        id: 'web-app',
-        label: 'A web app or CRM',
-        description: 'Dashboards, internal tools or customer management',
-      },
+      { id: 'website', label: 'A website', description: 'Brand, portfolio, restaurant or landing page' },
+      { id: 'online-store', label: 'An online store', description: 'Product catalogue, e-commerce or bookings' },
+      { id: 'web-app', label: 'A web app or CRM', description: 'Dashboards, internal tools or customer management' },
     ],
   },
   {
@@ -71,6 +60,40 @@ export const leadQuestions: LeadQuestion[] = [
     ],
   },
 ]
+
+/** The "how should we reach you" step. One channel is enough. */
+export const contactMethodQuestion = {
+  title: 'How should I reach you?',
+  subtitle: 'One is enough. Pick whichever you prefer.',
+  options: [
+    { id: 'email', label: 'Email', description: 'I will reply by email' },
+    { id: 'phone', label: 'Phone', description: 'I will call you at a time that suits you' },
+    { id: 'both', label: 'Both', description: 'Email and a call, whichever comes first' },
+  ],
+} as const
+
+export type ContactMethod = (typeof contactMethodQuestion.options)[number]['id']
+
+export const callTimes = [
+  { id: 'morning', label: 'Morning', description: '9:00–12:00' },
+  { id: 'afternoon', label: 'Afternoon', description: '12:00–17:00' },
+  { id: 'evening', label: 'Evening', description: '17:00–20:00' },
+  { id: 'anytime', label: 'Any time', description: '9:00–20:00' },
+] as const
+
+/** Wording used in the form and in the emails. */
+export const leadBrand = {
+  site: 'nrgtrw.com',
+  siteUrl: 'https://www.nrgtrw.com',
+  ownerName: 'Nikolay Goranov',
+  /** Name shown as the sender of the confirmation email. */
+  senderName: 'Nikolay Goranov',
+  receiptGreeting: 'Thanks for getting in touch! Here is a copy of what you sent me.',
+  receiptPromise: 'I typically respond within 24 hours.',
+  signOff: 'Nikolay',
+  accent: '#3b82f6',
+  timeZoneNote: 'Sofia time (EET)',
+} as const
 
 /** Minimum time (ms) between the form opening and submitting. Faster submits are treated as bots. */
 export const LEAD_FORM_MIN_FILL_MS = 4000
