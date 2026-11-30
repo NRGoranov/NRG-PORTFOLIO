@@ -44,10 +44,11 @@ export const metadata: Metadata = {
   authors: [{ name: 'Nikolay Goranov', url: `${SITE_URL}/about` }],
   creator: 'Nikolay Goranov',
   icons: {
+    // SVG first (adapts to light/dark tabs); the ICO is the fallback. sizes="32x32" on the ICO
+    // stops Chromium from preferring it over the SVG.
     icon: [
-      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '32x32' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
