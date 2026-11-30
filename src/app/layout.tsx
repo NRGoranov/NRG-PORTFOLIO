@@ -10,6 +10,7 @@ import { BackToTopButton } from '@/components/BackToTopButton'
 import { AudienceMeasurement } from '@/components/AudienceMeasurement'
 import { NavigationProgress } from '@/components/NavigationProgress'
 import { SITE_URL } from '@/lib/site'
+import { THEME_FAVICON_JS } from '@/lib/theme-favicon'
 import './globals.css'
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -48,6 +49,8 @@ export const metadata: Metadata = {
     // stops Chromium from preferring it over the SVG.
     icon: [
       { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon-dark.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: light)' },
+      { url: '/icon-light.svg', type: 'image/svg+xml', media: '(prefers-color-scheme: dark)' },
       { url: '/favicon.ico', sizes: '32x32' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
@@ -106,6 +109,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_FAVICON_JS }} />
+      </head>
       <body className={`${plusJakartaSans.variable} ${syne.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <a
           href="#content"
