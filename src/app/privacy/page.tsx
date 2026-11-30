@@ -29,7 +29,7 @@ export default function PrivacyPage() {
 
       <Section title="Contact form">
         <p>
-          If you write through the form, the server emails me your name, email address, subject, and message.
+          If you use the form, the server emails me your answers to its questions, your name, the email address and/or phone number you give, and any optional note.
           That copy lives in the mailbox. I use it to answer you, on the basis of steps you asked for before
           a contract, or legitimate interest in replying (GDPR Art. 6(1)(b) or 6(1)(f)). I do not add you to
           a mailing list because you wrote once.

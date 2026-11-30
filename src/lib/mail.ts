@@ -1,11 +1,6 @@
 import nodemailer from "nodemailer";
 
-export type ContactPayload = {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-};
+import type { Lead } from "@/lib/lead-form/validate";
 
 const SMTP_VARS = ["SMTP_HOST", "SMTP_PORT", "SMTP_USER", "SMTP_PASS", "TO_EMAIL"] as const;
 
@@ -52,7 +47,7 @@ function getSenderEmail(): string {
   return process.env.SMTP_USER!.trim();
 }
 
-export async function sendContactMail(data: ContactPayload): Promise<void> {
+export async function sendLeadMail(lead: Lead): Promise<void> {
   if (!isSmtpConfigured()) {
     throw new Error("Email is not configured on the server.");
   }
@@ -60,34 +55,49 @@ export async function sendContactMail(data: ContactPayload): Promise<void> {
   const senderEmail = getSenderEmail();
   const toEmail = getRecipientEmail(senderEmail);
   const transporter = createTransporter();
+  const oneLine = (value: string) => value.replace(/[\r\n]+/g, " ").slice(0, 180);
+
+  const contactLines = [
+    `Name: ${lead.name}`,
+    `Email: ${lead.email ?? "—"}`,
+    `Phone: ${lead.phone ?? "—"}`
+  ];
+  const answerLines = lead.answers.map((a) => `${a.question} ${a.answer}`);
 
   const text = [
-    "New contact message from NRG Portfolio",
+    "New lead from nrgtrw.com",
     "",
-    `Name: ${data.name}`,
-    `Email: ${data.email}`,
-    `Subject: ${data.subject}`,
+    ...contactLines,
     "",
-    "Message:",
-    data.message
+    "Answers:",
+    ...answerLines,
+    ...(lead.note ? ["", "Note:", lead.note] : [])
   ].join("\n");
 
+  const row = (label: string, value: string) =>
+    `<tr><td style="padding:4px 12px 4px 0;color:#64748b;vertical-align:top">${escapeHtml(label)}</td><td style="padding:4px 0"><strong>${escapeHtml(value)}</strong></td></tr>`;
+
   const html = `
-    <h2>New Contact — NRG Portfolio</h2>
-    <p><strong>Name:</strong> ${escapeHtml(data.name)}</p>
-    <p><strong>Email:</strong> ${escapeHtml(data.email)}</p>
-    <p><strong>Subject:</strong> ${escapeHtml(data.subject)}</p>
-    <p><strong>Message:</strong></p>
-    <p>${escapeHtml(data.message).replace(/\n/g, "<br/>")}</p>
+    <h2>New lead — nrgtrw.com</h2>
+    <table>
+      ${row("Name", lead.name)}
+      ${row("Email", lead.email ?? "—")}
+      ${row("Phone", lead.phone ?? "—")}
+    </table>
+    <h3>Answers</h3>
+    <table>${lead.answers.map((a) => row(a.question, a.answer)).join("")}</table>
+    ${lead.note ? `<h3>Note</h3><p>${escapeHtml(lead.note).replace(/\n/g, "<br/>")}</p>` : ""}
   `;
 
+  const summary = lead.answers.map((a) => a.answer).join(" · ");
+
   await transporter.sendMail({
-    from: `"NRG Portfolio Contact" <${senderEmail}>`,
+    from: `"NRG Portfolio Leads" <${senderEmail}>`,
     to: toEmail,
-    subject: `[Portfolio] ${data.subject.replace(/[\r\n]+/g, " ").slice(0, 180)}`,
+    subject: oneLine(`[Portfolio lead] ${lead.name} — ${summary}`),
     text,
     html,
-    replyTo: data.email.replace(/[\r\n]+/g, " ").slice(0, 180)
+    ...(lead.email ? { replyTo: oneLine(lead.email) } : {})
   });
 }
 

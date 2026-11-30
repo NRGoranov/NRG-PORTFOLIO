@@ -1,67 +1,11 @@
 'use client'
 
-import { useState } from 'react'
-import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Send, CheckCircle, Info } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Label } from '@/components/ui/label'
+import LeadForm from '@/components/contact/LeadForm'
 
 export default function ContactPageClient() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: '',
-    website: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [feedback, setFeedback] = useState('')
-  const [error, setError] = useState('')
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setFeedback('')
-    setError('')
-
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData)
-      })
-
-      const result = (await response.json()) as { ok: boolean; message: string }
-      if (!response.ok || !result.ok) {
-        throw new Error(result.message || 'Unable to send message.')
-      }
-
-      setIsSubmitted(true)
-      setFeedback(result.message)
-      setFormData({ name: '', email: '', subject: '', message: '', website: '' })
-
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setFeedback('')
-      }, 5000)
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }))
-  }
-
   const contactInfo = [
     {
       icon: Mail,
@@ -159,7 +103,7 @@ export default function ContactPageClient() {
                 <span>Important Note</span>
               </h3>
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Send a message through the form and I&apos;ll get an email notification. You can also
+                Answer a few quick questions and I&apos;ll get your details by email. You can also
                 reach me directly using the email, phone, or social links on the right.
               </p>
             </div>
@@ -177,121 +121,13 @@ export default function ContactPageClient() {
                 className="space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl font-bold mb-4">Send a Message</h2>
+                  <h2 className="text-3xl font-bold mb-4">Start a Project</h2>
                   <p className="text-muted-foreground">
-                    Tell me about your project or idea. I typically respond within 24 hours.
+                    A few quick taps and your details. I typically respond within 24 hours.
                   </p>
                 </div>
 
-                {isSubmitted ? (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="text-center py-12"
-                  >
-                    <CheckCircle className="h-16 w-16 text-green-500 mx-auto mb-4" />
-                    <h3 className="text-2xl font-semibold mb-2">Message Sent</h3>
-                    <p className="text-muted-foreground">
-                      {feedback || 'Thank you — your message has been received.'}
-                    </p>
-                  </motion.div>
-                ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6" noValidate>
-                    <input
-                      tabIndex={-1}
-                      autoComplete="off"
-                      className="hidden"
-                      name="website"
-                      value={formData.website}
-                      onChange={handleChange}
-                    />
-
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <Label htmlFor="name">Name</Label>
-                        <Input
-                          id="name"
-                          name="name"
-                          value={formData.name}
-                          onChange={handleChange}
-                          placeholder="Your name"
-                          required
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <Label htmlFor="email">Email</Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          value={formData.email}
-                          onChange={handleChange}
-                          placeholder="your@email.com"
-                          required
-                        />
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="subject">Subject</Label>
-                      <Input
-                        id="subject"
-                        name="subject"
-                        value={formData.subject}
-                        onChange={handleChange}
-                        placeholder="What's this about?"
-                        required
-                      />
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label htmlFor="message">Message</Label>
-                      <Textarea
-                        id="message"
-                        name="message"
-                        value={formData.message}
-                        onChange={handleChange}
-                        placeholder="Tell me about your project..."
-                        rows={6}
-                        required
-                      />
-                    </div>
-
-                    <p className="text-xs leading-relaxed text-muted-foreground">
-                      Your name, email, subject, and message are emailed to Nikolay Goranov so he can reply.
-                      They are not added to a mailing list.{" "}
-                      <Link href="/privacy" className="underline">
-                        Privacy notice
-                      </Link>
-                      .
-                    </p>
-
-                    <Button
-                      type="submit"
-                      size="lg"
-                      disabled={isSubmitting}
-                      className="w-full"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          <Send className="mr-2 h-4 w-4" />
-                          Send Message
-                        </>
-                      )}
-                    </Button>
-
-                    {error ? (
-                      <p role="alert" className="text-sm text-red-400">
-                        {error}
-                      </p>
-                    ) : null}
-                  </form>
-                )}
+                <LeadForm />
               </motion.div>
 
               <div

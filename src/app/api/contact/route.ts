@@ -1,67 +1,52 @@
 import { NextResponse } from "next/server";
-import { isSmtpConfigured, sendContactMail } from "@/lib/mail";
+import { isSmtpConfigured, sendLeadMail } from "@/lib/mail";
+import { LeadBotError, LeadValidationError, parseLeadRequest } from "@/lib/lead-form/validate";
+import { clientIp, rateLimit } from "@/lib/lead-form/rate-limit";
+import { verifyTurnstile } from "@/lib/lead-form/turnstile";
+
+export const dynamic = "force-dynamic";
+
+const fail = (message: string, status: number, headers?: HeadersInit) =>
+  NextResponse.json({ ok: false, message }, { status, headers });
 
 export async function POST(req: Request) {
-  try {
-    const body = (await req.json()) as Partial<{
-      name: string;
-      email: string;
-      subject: string;
-      message: string;
-      website?: string;
-    }>;
+  const ip = clientIp(req);
+  const limit = rateLimit(ip);
+  if (!limit.ok) {
+    return fail("Too many requests. Please try again in a few minutes.", 429, {
+      "Retry-After": String(limit.retryAfterSeconds)
+    });
+  }
 
-    if (body.website) {
-      return NextResponse.json({ ok: false, message: "Invalid submission." }, { status: 400 });
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return fail("Invalid request.", 400);
+  }
+
+  try {
+    const { lead, turnstileToken } = parseLeadRequest(body);
+
+    if (!(await verifyTurnstile(turnstileToken, ip))) {
+      return fail("We could not verify you are human. Please refresh the page and try again.", 400);
     }
 
     if (!isSmtpConfigured()) {
-      return NextResponse.json(
-        { ok: false, message: "Contact email is not configured yet. Please use the direct email link." },
-        { status: 503 }
-      );
+      return fail("The form is not connected to email yet. Please use the email or phone on this page.", 503);
     }
 
-    const validated = validatePayload(body);
-
-    await sendContactMail(validated);
-
-    return NextResponse.json({ ok: true, message: "Message sent successfully." });
+    await sendLeadMail(lead);
+    return NextResponse.json({ ok: true, message: "Thanks! I will get back to you within 24 hours." });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "";
-    const isInput =
-      message.startsWith("Invalid") || message.toLowerCase().includes("not configured");
-    if (!isInput) {
-      console.error("Contact form failed");
-      return NextResponse.json({ ok: false, message: "The message could not be sent." }, { status: 500 });
+    if (error instanceof LeadBotError) {
+      // Look like success to bots so they do not adapt; nothing is sent.
+      return NextResponse.json({ ok: true, message: "Thanks! I will get back to you within 24 hours." });
     }
-    return NextResponse.json({ ok: false, message }, { status: 400 });
-  }
-}
-
-function validatePayload(payload: Partial<{
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}>) {
-  const fields = ["name", "email", "subject", "message"] as const;
-
-  for (const field of fields) {
-    const value = payload[field];
-    if (typeof value !== "string" || !value.trim()) {
-      throw new Error(`Invalid or missing field: ${field}`);
+    if (error instanceof LeadValidationError) {
+      return fail(error.message, 400);
     }
+    console.error("Lead form failed", error instanceof Error ? error.message : error);
+    return fail("The message could not be sent. Please try again or use the email or phone on this page.", 500);
   }
-
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email!.trim())) {
-    throw new Error("Invalid email format");
-  }
-
-  return {
-    name: payload.name!.trim(),
-    email: payload.email!.trim(),
-    subject: payload.subject!.trim(),
-    message: payload.message!.trim()
-  };
 }
