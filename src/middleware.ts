@@ -25,7 +25,7 @@ export const config = {
   matcher: [
     {
       // Pages only: skip API routes, the OG image, Next assets and files with an extension.
-      source: '/((?!api/|og-image|_next/static|_next/image|_vercel|.*\\.[a-zA-Z0-9]+$).*)',
+      source: '/((?!api/|og-image|_next/static|_next/image|_vercel|webmail(?:/|$)|.*\\.[a-zA-Z0-9]+$).*)',
       missing: [
         { type: 'header', key: 'next-router-prefetch' },
         { type: 'header', key: 'purpose', value: 'prefetch' },

@@ -39,6 +39,22 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Temporary: cPanel webmail. Easy to change or replace with a custom hostname later.
+      {
+        source: '/webmail',
+        destination: 'https://s21766.fra1.stableserver.net:2096/',
+        permanent: false,
+      },
+      {
+        source: '/webmail/',
+        destination: 'https://s21766.fra1.stableserver.net:2096/',
+        permanent: false,
+      },
+      {
+        source: '/webmail/:path*',
+        destination: 'https://s21766.fra1.stableserver.net:2096/',
+        permanent: false,
+      },
     ]
   },
   async headers() {
