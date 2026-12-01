@@ -72,6 +72,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               fill
               className="object-cover"
               priority
+              sizes="(max-width: 1024px) 100vw, 896px"
             />
             {project.featured && (
               <div className="absolute top-4 left-4">
@@ -171,6 +172,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                           alt={`${project.title} screenshot ${index + 1}`}
                           fill
                           className="object-cover"
+                          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 400px"
                         />
                       </div>
                     ))}

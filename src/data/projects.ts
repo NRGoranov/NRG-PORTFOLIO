@@ -104,7 +104,7 @@ A minimal, elegant presentation focused on craftsmanship, model storytelling, an
     gallery: [
       '/covers/gola-handcrafted-gallery-1.png',
       '/covers/gola-handcrafted-gallery-2.png',
-      '/covers/gola-handcrafted-gallery-3.png'
+      '/covers/gola-handcrafted-gallery-3.jpg'
     ],
     featured: true,
     highlightColor: '#7c3aed',
@@ -262,11 +262,11 @@ Traditional tea packaging creates waste and doesn't preserve freshness. Customer
     role: 'Full Stack Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Stripe', 'Sanity', 'Vercel'],
     liveUrl: 'https://matcha-swart.vercel.app',
-    coverImage: '/covers/matcha-pouch.png',
+    coverImage: '/covers/matcha-pouch.jpg',
     gallery: [
-      '/covers/matcha-pouch.png',
+      '/covers/matcha-pouch.jpg',
       '/covers/matcha-shop.jpg',
-      '/covers/matcha-hero.png'
+      '/covers/matcha-hero.jpg'
     ],
     featured: true,
     highlightColor: '#10b981',
