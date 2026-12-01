@@ -38,19 +38,3 @@ export function clearSignedUpEmail(slug: string) {
   delete signups[slug]
   writeSignups(signups)
 }
-
-const ADMIN_SESSION_KEY = 'nrg-clothing-wishlist-admin'
-
-export function setWishlistAdminUnlocked(unlocked: boolean) {
-  if (unlocked) {
-    sessionStorage.setItem(ADMIN_SESSION_KEY, '1')
-  } else {
-    sessionStorage.removeItem(ADMIN_SESSION_KEY)
-  }
-  window.dispatchEvent(new CustomEvent('clothing-wishlist-admin-change'))
-}
-
-export function isWishlistAdminUnlocked(): boolean {
-  if (typeof window === 'undefined') return false
-  return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1'
-}

@@ -3,12 +3,11 @@ import { clothingItems, getClothingItem } from '@/data/clothing'
 import { ClothingDetailView } from '@/components/clothing/ClothingDetailView'
 import { pageMetadata } from '@/lib/seo'
 
+// Rendered per request so each response carries a fresh CSP nonce (see src/middleware.ts).
+export const dynamic = 'force-dynamic'
+
 interface ClothingDetailPageProps {
   params: { slug: string }
-}
-
-export function generateStaticParams() {
-  return clothingItems.map((item) => ({ slug: item.slug }))
 }
 
 export function generateMetadata({ params }: ClothingDetailPageProps) {

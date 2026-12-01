@@ -8,7 +8,6 @@ import { ArrowLeft, Lock, Users } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { clothingItems, getClothingItem } from '@/data/clothing'
-import { isWishlistAdminUnlocked, setWishlistAdminUnlocked } from '@/lib/clothing-wishlist-client'
 
 type WishlistEntryRow = {
   id: string
@@ -28,49 +27,56 @@ export default function ClothingWishlistAdminPage() {
   const [adminPassword, setAdminPassword] = useState('')
   const [adminError, setAdminError] = useState('')
 
-  const loadAdminList = useCallback(
-    async (password: string) => {
-      if (!item) return false
-      const response = await fetch(`/api/clothing/wishlist?slug=${encodeURIComponent(item.slug)}`, {
-        headers: { 'x-clothing-admin': password },
-      })
-      const result = (await response.json()) as {
-        ok: boolean
-        entries?: WishlistEntryRow[]
-        message?: string
-      }
-      if (!response.ok || !result.ok || !result.entries) {
-        setAdminError(result.message || 'Unable to load subscriber list.')
-        return false
-      }
-      setEntries(result.entries)
-      setCount(result.entries.length)
-      setAdminUnlocked(true)
-      setWishlistAdminUnlocked(true)
-      setAdminError('')
-      return true
-    },
-    [item],
-  )
-
-  useEffect(() => {
-    setAdminUnlocked(isWishlistAdminUnlocked())
-  }, [])
-
-  useEffect(() => {
-    if (!adminUnlocked || !item) return
-    const storedPassword = sessionStorage.getItem('nrg-clothing-admin-pass')
-    if (storedPassword) {
-      void loadAdminList(storedPassword)
+  const loadAdminList = useCallback(async () => {
+    if (!item) return false
+    const response = await fetch(`/api/clothing/wishlist?slug=${encodeURIComponent(item.slug)}`, {
+      cache: 'no-store',
+    })
+    const result = (await response.json().catch(() => ({ ok: false }))) as {
+      ok: boolean
+      admin?: boolean
+      count?: number
+      entries?: WishlistEntryRow[]
+      message?: string
     }
-  }, [adminUnlocked, item, loadAdminList])
+    if (typeof result.count === 'number') setCount(result.count)
+    if (!response.ok || !result.ok || !result.admin || !result.entries) {
+      setAdminUnlocked(false)
+      return false
+    }
+    setEntries(result.entries)
+    setCount(result.entries.length)
+    setAdminUnlocked(true)
+    setAdminError('')
+    return true
+  }, [item])
+
+  // The session lives in an httpOnly cookie; ask the server whether it is still valid.
+  useEffect(() => {
+    void loadAdminList()
+  }, [loadAdminList])
 
   const onUnlockAdmin = async (event: FormEvent) => {
     event.preventDefault()
-    const ok = await loadAdminList(adminPassword)
-    if (ok) {
-      sessionStorage.setItem('nrg-clothing-admin-pass', adminPassword)
+    const response = await fetch('/api/clothing/wishlist/admin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: adminPassword }),
+    })
+    const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string }
+    setAdminPassword('')
+    if (!response.ok || !result.ok) {
+      setAdminError(result.message || 'Unable to unlock the subscriber list.')
+      return
     }
+    const ok = await loadAdminList()
+    if (!ok) setAdminError('Unable to load subscriber list.')
+  }
+
+  const onLockAdmin = async () => {
+    await fetch('/api/clothing/wishlist/admin', { method: 'DELETE' }).catch(() => undefined)
+    setAdminUnlocked(false)
+    setEntries([])
   }
 
   const itemTitle = useMemo(() => item?.name ?? 'Zip-Up', [item])
@@ -112,6 +118,7 @@ export default function ClothingWishlistAdminPage() {
                 <form onSubmit={onUnlockAdmin} className="flex flex-col gap-3 sm:flex-row">
                   <Input
                     type="password"
+                    autoComplete="current-password"
                     value={adminPassword}
                     onChange={(e) => setAdminPassword(e.target.value)}
                     placeholder="Admin password"
@@ -127,12 +134,7 @@ export default function ClothingWishlistAdminPage() {
                   variant="ghost"
                   size="sm"
                   className="mb-4 text-muted-foreground"
-                  onClick={() => {
-                    setWishlistAdminUnlocked(false)
-                    setAdminUnlocked(false)
-                    setEntries([])
-                    sessionStorage.removeItem('nrg-clothing-admin-pass')
-                  }}
+                  onClick={() => void onLockAdmin()}
                 >
                   Lock list
                 </Button>

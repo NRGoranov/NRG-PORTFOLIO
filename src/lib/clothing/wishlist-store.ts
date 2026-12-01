@@ -202,15 +202,3 @@ export async function removeWishlistEntry(slug: string, email: string): Promise<
     entries.filter((entry) => !(entry.slug === slug && entry.email === normalized)),
   )
 }
-
-export function verifyClothingAdminPassword(password: string): boolean {
-  const expected = process.env.CLOTHING_ADMIN_PASSWORD?.trim()
-  if (!expected) return false
-  if (password.length !== expected.length) return false
-  let mismatch = 0
-  for (let i = 0; i < password.length; i += 1) {
-    mismatch |= password.charCodeAt(i) ^ expected.charCodeAt(i)
-  }
-  return mismatch === 0
-}
-

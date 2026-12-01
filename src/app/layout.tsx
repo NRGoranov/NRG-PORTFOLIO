@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
 import { Suspense } from 'react'
+import { headers } from 'next/headers'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
@@ -107,10 +108,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode
 }) {
+  // Set by middleware per request; also makes pages render per request so the nonce is fresh.
+  const nonce = headers().get('x-nonce') ?? undefined
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_FAVICON_JS }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_FAVICON_JS }} />
       </head>
       <body className={`${plusJakartaSans.variable} ${syne.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         <a
@@ -125,6 +128,7 @@ export default function RootLayout({
           forcedTheme="dark"
           enableSystem={false}
           disableTransitionOnChange
+          nonce={nonce}
         >
           <Suspense fallback={null}>
             <NavigationProgress />

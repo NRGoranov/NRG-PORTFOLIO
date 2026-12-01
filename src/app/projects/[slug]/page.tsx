@@ -10,16 +10,13 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { pageMetadata } from '@/lib/seo'
 
+// Rendered per request so each response carries a fresh CSP nonce (see src/middleware.ts).
+export const dynamic = 'force-dynamic'
+
 interface ProjectPageProps {
   params: {
     slug: string
   }
-}
-
-export async function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }))
 }
 
 export async function generateMetadata({ params }: ProjectPageProps) {
