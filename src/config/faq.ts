@@ -12,7 +12,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'How much does a website cost?',
     answer:
-      'Pricing follows the scope. A landing page starts at €2,000. A business website is €2,000–€3,500+, depending on pages and features. Online stores start at €3,500. Web apps and CRMs are priced by inquiry, and a redesign starts at €2,000, depending on complexity and the number of pages. Fixes to an existing site are quoted by scope. You get a written quote before any work starts.',
+      'Pricing follows the scope. A landing page starts at €2,000. A business website is €2,000–€3,500+, depending on pages and features. Online stores start at €3,500. Web apps and CRMs start at €10,000, and a redesign starts at €2,000, depending on complexity and the number of pages. Fixes to an existing site are quoted by scope. You get a written quote before any work starts.',
   },
   {
     question: 'Do you offer maintenance after launch?',

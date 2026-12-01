@@ -5,7 +5,7 @@
  * - Landing page: from €2,000
  * - Business website: €2,000–€3,500+
  * - Online store: from €3,500
- * - Web app or CRM: by inquiry
+ * - Web app or CRM: from €10,000
  * - Redesign: from €2,000, depending on complexity and number of pages
  * Monthly maintenance (see `maintenance`) applies to business websites, online stores and web apps.
  */
@@ -87,14 +87,14 @@ export const services: Service[] = [
   {
     id: 'app',
     name: 'Web app or CRM',
-    summary: 'Custom dashboards, client portals and internal tools that replace spreadsheets and busywork.',
+    summary: 'Custom web apps, CRMs, integrations and bespoke builds that replace spreadsheets and busywork.',
     includes: [
       'Accounts, roles and secure sign-in',
       'Database, dashboards and admin screens',
       'Integrations with email, payments and the tools you already use',
       'Built and deployed on modern infrastructure',
     ],
-    price: { from: null, note: 'Scoped and quoted after a short call' },
+    price: { from: 10000, note: 'The final price depends on scope' },
     unit: 'per project',
     maintained: true,
     leadProject: 'web-app',

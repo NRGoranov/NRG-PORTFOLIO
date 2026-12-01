@@ -13,7 +13,7 @@ import { person, SITE_URL } from '@/lib/site'
 export const metadata = pageMetadata({
   title: 'Services and pricing',
   description:
-    'Landing pages from €2,000, business websites €2,000–€3,500+, online stores from €3,500, web apps by inquiry, and monthly maintenance from €349. By Nikolay Goranov in Sofia.',
+    'Landing pages from €2,000, business websites €2,000–€3,500+, online stores from €3,500, web apps and CRMs from €10,000, and monthly maintenance from €349. By Nikolay Goranov in Sofia.',
   path: '/services',
   image: '/og-image?page=services',
 })
@@ -96,7 +96,7 @@ export default function ServicesPage() {
               .
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Pricing follows the scope: landing pages start at €2,000, business websites run €2,000–€3,500+, online stores start at €3,500, and web apps are quoted on request. You get a written quote before work starts.
+              Pricing follows the scope: landing pages start at €2,000, business websites run €2,000–€3,500+, online stores start at €3,500, and web apps and CRMs start at €10,000. You get a written quote before work starts.
             </p>
           </div>
 
