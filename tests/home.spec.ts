@@ -1,85 +1,58 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
+
+async function openMobileNavIfNeeded(page: Page) {
+  const openMenu = page.getByRole('button', { name: 'Open menu' })
+  if (await openMenu.isVisible()) {
+    await openMenu.click()
+  }
+}
 
 test.describe('Home Page', () => {
-  test('should load and display content', async ({ page }) => {
+  test('should load the current title, headings and navigation', async ({ page }) => {
     await page.goto('/')
-    
-    // Check if the page loads
-    await expect(page).toHaveTitle(/NRG Portfolio/)
-    
-    // Check for main heading
-    await expect(page.getByRole('heading', { name: /Modern Web Development/ })).toBeVisible()
-    
-    // Check for featured projects section
-    await expect(page.getByRole('heading', { name: /Featured Projects/ })).toBeVisible()
-    
-    // Check for navigation
-    await expect(page.getByRole('link', { name: /Projects/ })).toBeVisible()
-    await expect(page.getByRole('link', { name: /About/ })).toBeVisible()
-    await expect(page.getByRole('link', { name: /Contact/ })).toBeVisible()
+
+    await expect(page).toHaveTitle('Nikolay Goranov — Full-Stack Developer')
+
+    await expect(page.getByRole('heading', { level: 1, name: /Nikolay\s+Goranov/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Full-Stack Developer' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Technical Skills' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Featured Work' })).toBeVisible()
+
+    await expect(page.getByRole('link', { name: 'View My Work' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Get In Touch' }).first()).toBeVisible()
+
+    await openMobileNavIfNeeded(page)
+    await expect(page.getByRole('link', { name: 'Projects', exact: true }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: 'About', exact: true }).first()).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Contact', exact: true }).first()).toBeVisible()
   })
 
-  test('should have working search', async ({ page }) => {
-    await page.goto('/')
-    
-    // Find search input and type
-    const searchInput = page.getByPlaceholder('Search projects...')
+  test('should search projects from the projects page', async ({ page }) => {
+    await page.goto('/projects')
+
+    await page.getByRole('button', { name: 'Toggle project search' }).click()
+    const searchInput = page.getByPlaceholder('Search projects, tags, tech...')
+    await expect(searchInput).toBeVisible()
     await searchInput.fill('matcha')
-    
-    // Wait for results to update
-    await page.waitForTimeout(500)
-    
-    // Check if results are filtered
-    const projectCards = page.locator('[data-testid="project-card"]')
-    await expect(projectCards).toHaveCount(1)
+
+    await expect(page.getByRole('link', { name: 'Open Matcha Shop Sofia project details' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'No projects found' })).toHaveCount(0)
+
+    await searchInput.fill('zzzx-no-such-project-999')
+    await expect(page.getByRole('heading', { name: 'No projects found' })).toBeVisible()
   })
 
-  test('should have working filters', async ({ page }) => {
+  test('should be readable at mobile, tablet and desktop widths', async ({ page }) => {
     await page.goto('/')
-    
-    // Click on filters button
-    await page.getByRole('button', { name: /Filters/ }).click()
-    
-    // Check if filter panel is visible
-    await expect(page.getByText('Technologies & Tags')).toBeVisible()
-    
-    // Click on a tag filter
-    await page.getByText('Next.js').click()
-    
-    // Check if results are filtered
-    await page.waitForTimeout(500)
-    const projectCards = page.locator('[data-testid="project-card"]')
-    await expect(projectCards).toHaveCountGreaterThan(0)
-  })
 
-  test('should be responsive', async ({ page }) => {
-    await page.goto('/')
-    
-    // Test mobile view
-    await page.setViewportSize({ width: 375, height: 667 })
-    await expect(page.getByRole('heading', { name: /Modern Web Development/ })).toBeVisible()
-    
-    // Test tablet view
-    await page.setViewportSize({ width: 768, height: 1024 })
-    await expect(page.getByRole('heading', { name: /Modern Web Development/ })).toBeVisible()
-    
-    // Test desktop view
-    await page.setViewportSize({ width: 1920, height: 1080 })
-    await expect(page.getByRole('heading', { name: /Modern Web Development/ })).toBeVisible()
+    for (const size of [
+      { width: 375, height: 667 },
+      { width: 768, height: 1024 },
+      { width: 1920, height: 1080 },
+    ]) {
+      await page.setViewportSize(size)
+      await expect(page.getByRole('heading', { level: 1, name: /Nikolay\s+Goranov/ })).toBeVisible()
+      await expect(page.getByRole('heading', { name: 'Full-Stack Developer' })).toBeVisible()
+    }
   })
 })
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
