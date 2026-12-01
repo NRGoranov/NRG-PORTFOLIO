@@ -214,7 +214,7 @@ Comprehensive ESG framework with 4 core criteria and 12 risk indicators that pro
     role: 'Full Stack Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Data Visualization', 'Vercel'],
     liveUrl: 'https://bnp-paribas-esg-website.vercel.app',
-    sourceUrl: 'https://github.com/nrg/bnp-paribas-esg',
+    sourceUrl: 'https://github.com/NRGoranov/bnp-paribas-esg-website',
     coverImage: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=630&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&h=630&fit=crop',
@@ -327,7 +327,6 @@ A feature-rich platform with advanced search capabilities, interactive maps, pro
     role: 'Full Stack Developer',
     stack: ['React', 'JavaScript', 'Leaflet.js', 'Anime.js', 'ECharts', 'p5.js'],
     liveUrl: '/ReactRealEstatePlatform/index.html',
-    sourceUrl: '#',
     coverImage: '/covers/real-estate-hero.jpg',
     gallery: [
       '/covers/real-estate.jpg',
@@ -453,7 +452,6 @@ A beautifully designed, responsive website that combines elegant aesthetics with
     role: 'Frontend Developer',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Anime.js', 'Splide.js', 'p5.js'],
     liveUrl: '/ResponsiveRestaurantWebsite/index.html',
-    sourceUrl: '#',
     coverImage: '/covers/restaurant-elegant-interior.jpg',
     gallery: [
       '/covers/restaurant-elegant-interior.jpg',
@@ -514,7 +512,7 @@ An all-in-one platform that combines event creation, ticketing, scheduling, atte
     year: 2023,
     role: 'Full Stack Developer',
     stack: ['Next.js', 'Stripe', 'PostgreSQL', 'QR Code', 'Tailwind CSS'],
-    liveUrl: 'https://sites-for-skill-observation.vercel.app/events',
+    sourceUrl: 'https://github.com/NRGoranov/SitesForSkillObservation/tree/main/event-management-website',
     coverImage: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=630&fit=crop',
     gallery: [
       'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=630&fit=crop',
