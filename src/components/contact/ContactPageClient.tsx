@@ -63,34 +63,8 @@ export default function ContactPageClient() {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-32">
-        <div className="container relative">
-          <div className="glass-panel max-w-4xl mx-auto p-8 md:p-12 text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="space-y-6"
-            >
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-                Let's
-                <span className="block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
-                  Connect
-                </span>
-              </h1>
-              
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Ready to start your next project? I'd love to hear about your ideas 
-                and discuss how we can bring them to life together.
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section className="py-20">
+      {/* Contact heroes + form */}
+      <section className="relative pb-20 pt-24 lg:pb-28 lg:pt-32">
         <div className="container">
           <div className="mb-8 text-center">
             <div
@@ -109,12 +83,12 @@ export default function ContactPageClient() {
               }}
             />
             <div className="relative" style={{ transform: 'rotate(180deg)' }}>
-              <h3 className="mb-2 inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
+              <p className="mb-2 inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
                   <Info className="h-4 w-4 text-primary" />
                 </span>
                 <span>Important Note</span>
-              </h3>
+              </p>
               <p className="text-sm leading-relaxed text-muted-foreground">
                 Answer a few quick questions and I&apos;ll get your details by email, and you get a copy too. You can also
                 reach me directly using the email, phone, or social links on the right.
@@ -123,19 +97,23 @@ export default function ContactPageClient() {
           </div>
           </div>
 
-          <div className="glass-panel max-w-6xl mx-auto p-8 md:p-12">
-            <div className="grid lg:grid-cols-[1fr_auto_1fr] gap-8 lg:gap-10 items-start">
+          <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
+            <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
               {/* Contact Form */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
+                animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
                 className="space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl font-bold mb-4">Start a Project</h2>
-                  <p className="text-muted-foreground">
+                  <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+                    Start a
+                    <span className="mt-1 block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+                      Project
+                    </span>
+                  </h1>
+                  <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
                     A few quick taps and your details. I typically respond within 24 hours.
                   </p>
                 </div>
@@ -151,14 +129,18 @@ export default function ContactPageClient() {
               {/* Contact Info */}
               <motion.div
                 initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.08 }}
                 className="space-y-8"
               >
                 <div>
-                  <h2 className="text-3xl font-bold mb-4">Get In Touch</h2>
-                  <p className="text-muted-foreground">
+                  <h2 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+                    Get In
+                    <span className="mt-1 block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+                      Touch
+                    </span>
+                  </h2>
+                  <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
                     Prefer a direct line? Use email, phone, or social links below.
                   </p>
                 </div>
