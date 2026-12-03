@@ -1,3 +1,4 @@
+import { WidgetContactPrefill } from '@/components/contact/WidgetContactPrefill'
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
 import { Suspense } from 'react'
@@ -103,6 +104,8 @@ export const viewport: Viewport = {
   themeColor: '#020817',
 }
 
+const portfolioWidgetId = '3325a8b31de643bfbbba9300a8a5f3c7'
+
 export default function RootLayout({
   children,
 }: {
@@ -146,10 +149,12 @@ export default function RootLayout({
           </LightPillarSettingsProvider>
           <AudienceMeasurement />
         </ThemeProvider>
+        <WidgetContactPrefill widgetId={portfolioWidgetId} />
         <script
           nonce={nonce}
           src="https://app.nrgtrw.com/widget.js"
-          data-nrg-widget="3325a8b31de643bfbbba9300a8a5f3c7"
+          data-nrg-widget={portfolioWidgetId}
+          data-nrg-contact-prefill=""
           async
         />
       </body>
