@@ -37,11 +37,12 @@ export function BackToTopButton() {
       size="icon"
       variant="ghost"
       aria-label="Back to top"
+      data-nrg-back-to-top=""
       aria-hidden={isVisible ? undefined : true}
       tabIndex={isVisible ? 0 : -1}
       onClick={handleBackToTop}
       className={[
-        'fixed bottom-6 right-24 z-50 h-11 w-11 rounded-full',
+        'fixed bottom-6 right-6 z-50 h-11 w-11 rounded-full',
         'border border-white/15 bg-background/60 text-foreground shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl',
         'hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/15 hover:text-primary',
         'transition-[opacity,transform,color,background-color,border-color] duration-200 ease-out',
