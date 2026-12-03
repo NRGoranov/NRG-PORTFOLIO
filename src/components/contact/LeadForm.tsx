@@ -1,5 +1,6 @@
 'use client'
 
+import { clearWidgetContact, readWidgetContact } from './WidgetContactPrefill'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -91,6 +92,11 @@ export default function LeadForm() {
 
   useEffect(() => {
     startedAt.current = Date.now()
+    const prefill = readWidgetContact()
+    if (prefill) {
+      setMethod((current) => current || prefill.channel)
+      setContact((current) => ({ ...current, [prefill.channel]: current[prefill.channel] || prefill.value }))
+    }
     renderTurnstile()
     return () => clearTimeout(advanceTimer.current)
   }, [renderTurnstile])
@@ -169,6 +175,7 @@ export default function LeadForm() {
       })
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; receiptSent?: boolean }
       if (!response.ok || !result.ok) throw new Error(result.message || 'The message could not be sent.')
+      clearWidgetContact()
       setDone({ receiptSent: Boolean(result.receiptSent) })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
