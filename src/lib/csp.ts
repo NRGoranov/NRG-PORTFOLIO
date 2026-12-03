@@ -12,7 +12,7 @@ export function buildCsp(nonce: string, dev = false): string {
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
     `connect-src 'self' https://challenges.cloudflare.com https://*.vercel-insights.com https://vitals.vercel-insights.com${dev ? ' ws:' : ''}`,
-    'frame-src https://challenges.cloudflare.com',
+    'frame-src https://challenges.cloudflare.com https://app.nrgtrw.com',
     "worker-src 'self' blob:",
     "media-src 'self'",
     "manifest-src 'self'",

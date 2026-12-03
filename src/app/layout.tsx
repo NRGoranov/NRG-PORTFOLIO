@@ -146,6 +146,12 @@ export default function RootLayout({
           </LightPillarSettingsProvider>
           <AudienceMeasurement />
         </ThemeProvider>
+        <script
+          nonce={nonce}
+          src="https://app.nrgtrw.com/widget.js"
+          data-nrg-widget="3325a8b31de643bfbbba9300a8a5f3c7"
+          async
+        />
       </body>
     </html>
   )
