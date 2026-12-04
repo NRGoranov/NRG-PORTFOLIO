@@ -5,7 +5,7 @@ export function Skeleton({ className }: { className?: string }) {
     <div
       aria-hidden
       className={cn(
-        'animate-pulse rounded-md bg-foreground/[0.07] ring-1 ring-inset ring-white/[0.04]',
+        'motion-safe:animate-pulse rounded-md bg-foreground/[0.07] ring-1 ring-inset ring-white/[0.04]',
         className,
       )}
     />

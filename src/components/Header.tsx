@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Sigil } from '@/components/site/Sigil'
 import { Menu, Sparkles, X } from 'lucide-react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import {
   AnimatePresence,
@@ -20,14 +20,15 @@ import { useLightPillarSettings } from '@/components/LightPillarSettings'
 import { MobileNavWheel } from '@/components/MobileNavWheel'
 import type { LightPillarQuality } from '@/types/light-pillar'
 import { cn } from '@/lib/utils'
+import { alternatePaths, localizedPath, localeForPath, siteText } from '@/lib/site-locale'
 
 const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Projects', href: '/projects' },
-  { name: 'Services', href: '/services' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Home', bg: 'Начало', href: '/' },
+  { name: 'Projects', bg: 'Проекти', href: '/projects' },
+  { name: 'Services', bg: 'Услуги', href: '/services' },
+  { name: 'FAQ', bg: 'Въпроси', href: '/faq' },
+  { name: 'About', bg: 'За мен', href: '/about' },
+  { name: 'Contact', bg: 'Контакт', href: '/contact' },
 ]
 
 const SCROLL_START = 40
@@ -46,13 +47,13 @@ function desktopNavLinkClass(isActive: boolean) {
 }
 
 function isNavActive(pathname: string, href: string) {
-  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`)
+  return href === '/' || href === '/bg' ? pathname === href : pathname === href || pathname.startsWith(`${href}/`)
 }
 
-function LogoLink({ onClick }: { onClick?: () => void }) {
+function LogoLink({ href, onClick }: { href: string; onClick?: () => void }) {
   return (
     <Link
-      href="/"
+      href={href}
       onClick={onClick}
       className="group/logo flex cursor-pointer items-center gap-1.5 rounded-md transition-[background-color,transform] duration-200 hover:bg-foreground/[0.04] active:scale-[0.99]"
     >
@@ -220,6 +221,29 @@ function BackgroundSettingsTrigger({
 
 export function Header() {
   const pathname = usePathname()
+  const locale = localeForPath(pathname)
+  const alternate = locale === 'bg' ? 'en' : 'bg'
+  const t = (en: string, bg: string) => siteText(locale, en, bg)
+  const home = localizedPath('/', locale)
+  const links = useMemo(() => navigation.map(({ name, bg, href }) => ({
+    name: siteText(locale, name, bg),
+    href: localizedPath(href, locale),
+  })), [locale])
+  const languageLink = (
+    <a
+      href={alternatePaths(pathname)?.[alternate] ?? localizedPath('/', alternate)}
+      hrefLang={alternate}
+      lang={alternate}
+      aria-label={alternate === 'bg' ? 'Български' : 'English'}
+      className="inline-flex min-h-11 items-center rounded-full border border-white/10 px-3 text-xs font-medium text-muted-foreground hover:text-foreground"
+    >
+      {alternate.toUpperCase()}
+    </a>
+  )
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+  }, [locale])
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [mobileMenuSpacer, setMobileMenuSpacer] = useState<number | null>(null)
   const mobileMenuOverlay = mobileMenuSpacer !== null
@@ -395,10 +419,10 @@ export function Header() {
           className="relative z-[1] hidden md:flex md:items-center md:justify-between md:gap-4"
           style={{ height: rowHeight, paddingLeft: rowPaddingX, paddingRight: rowPaddingX }}
         >
-          <LogoLink />
+          <LogoLink href={home} />
 
           <nav className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-1 lg:gap-3">
-            {navigation.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
@@ -409,6 +433,8 @@ export function Header() {
             ))}
           </nav>
 
+          <div className="flex items-center gap-2">
+          {languageLink}
           <BackgroundSettingsTrigger
             open={settingsOpen}
             onOpenChange={setSettingsOpen}
@@ -420,6 +446,7 @@ export function Header() {
             setBackgroundQuality={setBackgroundQuality}
             resetColors={resetColors}
           />
+          </div>
         </motion.div>
 
         {/* Mobile */}
@@ -427,14 +454,16 @@ export function Header() {
           className="relative z-[1] container flex items-center justify-between md:hidden"
           style={{ height: mobileMenuOverlay ? 72 : rowHeight }}
         >
-          <LogoLink onClick={closeMobileMenu} />
+          <LogoLink href={home} onClick={closeMobileMenu} />
 
+          <div className="flex items-center gap-2">
+          {languageLink}
           <Button
             variant="ghost"
             size="icon"
             onClick={toggleMobileMenu}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={mobileMenuOpen ? t('Close menu', 'Затвори менюто') : t('Open menu', 'Отвори менюто')}
             className={cn(
               'h-11 w-11 rounded-full border transition-[color,background-color,border-color] duration-200 ease-out',
               mobileMenuOpen
@@ -444,6 +473,7 @@ export function Header() {
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </Button>
+          </div>
         </motion.div>
 
         <AnimatePresence initial={false} onExitComplete={() => {
@@ -460,8 +490,9 @@ export function Header() {
               <div className="container flex flex-col gap-4 pb-4 pt-3">
                 <div className="shrink-0">
                   <MobileNavWheel
-                    items={navigation}
+                    items={links}
                     activeHref={pathname}
+                    label={t('Site navigation', 'Навигация')}
                     onNavigate={closeMobileMenu}
                   />
                 </div>

@@ -1,5 +1,6 @@
 'use client'
 
+import { translate, type SiteLocale } from '@/lib/site-locale'
 import { clearWidgetContact, readWidgetContact, widgetContactEvent } from './WidgetContactPrefill'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -48,7 +49,8 @@ const reveal = {
 type Contact = { name: string; email: string; phone: string; callTime: string; note: string; website: string }
 const emptyContact: Contact = { name: '', email: '', phone: '', callTime: '', note: '', website: '' }
 
-export default function LeadForm() {
+export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
+  const t = (text: string) => translate(locale, text)
   const [step, setStep] = useState(0)
   const [direction, setDirection] = useState(1)
   const [answers, setAnswers] = useState<Record<string, string>>((): Record<string, string> => {
@@ -241,7 +243,7 @@ export default function LeadForm() {
       {/* Progress */}
       <div className="space-y-2" aria-hidden={Boolean(done)}>
         <div className="flex items-center justify-between text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          <span>{done ? 'Done' : `Step ${step + 1} of ${TOTAL_STEPS}`}</span>
+          <span>{done ? t('Done') : locale === 'bg' ? `Стъпка ${step + 1} от ${TOTAL_STEPS}` : `Step ${step + 1} of ${TOTAL_STEPS}`}</span>
           <span>{progress}%</span>
         </div>
         <div
@@ -250,7 +252,7 @@ export default function LeadForm() {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
-          aria-label="Form progress"
+          aria-label={t('Form progress')}
         >
           <motion.div
             className="h-full rounded-full bg-gradient-to-r from-primary via-primary/90 to-primary/70"
@@ -272,19 +274,17 @@ export default function LeadForm() {
               role="status"
             >
               <CheckCircle className="mx-auto mb-4 h-16 w-16 text-green-500" />
-              <h3 className="mb-2 text-2xl font-semibold">Thanks, {contact.name.trim().split(' ')[0]}!</h3>
+              <h3 className="mb-2 text-2xl font-semibold">{locale === 'bg' ? 'Благодаря' : 'Thanks'}, {contact.name.trim().split(' ')[0]}!</h3>
               <p className="mx-auto max-w-sm text-muted-foreground">
                 {done.receiptSent
-                  ? `Your answers are on their way to me, and a copy is in your inbox at ${contact.email.trim()}.`
-                  : 'Your answers are on their way to me.'}{' '}
+                  ? locale === 'bg' ? `Запитването ви е изпратено. Ще получите копие на ${contact.email.trim()}.` : `Your answers are on their way to me, and a copy is in your inbox at ${contact.email.trim()}.`
+                  : t('Your answers are on their way to me.')}{' '}
                 {wantsPhone && contact.callTime
-                  ? `I will call you in the ${callTimes.find((t) => t.id === contact.callTime)?.label.toLowerCase() ?? ''}.`
-                  : 'I typically respond within 24 hours.'}
+                  ? locale === 'bg' ? 'Ще ви се обадя в избрания час.' : `I will call you in the ${callTimes.find((t) => t.id === contact.callTime)?.label.toLowerCase() ?? ''}.`
+                  : t('I typically respond within 24 hours.')}
               </p>
               <Button type="button" variant="ghost" className="mt-6" onClick={restart}>
-                <RotateCcw className="mr-2 h-4 w-4" />
-                Start over
-              </Button>
+                <RotateCcw className="mr-2 h-4 w-4" />{t("Start over")}</Button>
             </motion.div>
           ) : question ? (
             <motion.fieldset
@@ -295,14 +295,14 @@ export default function LeadForm() {
               animate="center"
               exit="exit"
               transition={{ duration: 0.25, ease: 'easeOut' }}
-              className="space-y-5"
+              className="min-w-0 space-y-5"
             >
-              <legend className="sr-only">{question.title}</legend>
+              <legend className="sr-only">{t(question.title)}</legend>
               <div>
                 <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
-                  {question.title}
+                  {t(question.title)}
                 </h3>
-                {question.subtitle ? <p className="mt-1 text-sm text-muted-foreground">{question.subtitle}</p> : null}
+                {question.subtitle ? <p className="mt-1 text-sm text-muted-foreground">{t(question.subtitle)}</p> : null}
               </div>
               <div className="grid gap-3">
                 {question.options.map((option) => {
@@ -317,9 +317,9 @@ export default function LeadForm() {
                     >
                       {radioDot(selected)}
                       <span className="min-w-0 flex-1">
-                        <span className="block font-medium">{option.label}</span>
+                        <span className="block font-medium">{t(option.label)}</span>
                         {option.description ? (
-                          <span className="block text-sm text-muted-foreground">{option.description}</span>
+                          <span className="block text-sm text-muted-foreground">{t(option.description)}</span>
                         ) : null}
                       </span>
 </button>
@@ -342,11 +342,11 @@ export default function LeadForm() {
             >
               <div>
                 <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
-                  {contactMethodQuestion.title}
+                  {t(contactMethodQuestion.title)}
                 </h3>
-                <p className="mt-1 text-sm text-muted-foreground">{contactMethodQuestion.subtitle}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t(contactMethodQuestion.subtitle)}</p>
               </div>
-              <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={contactMethodQuestion.title}>
+              <div className="grid gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t(contactMethodQuestion.title)}>
                 {contactMethodQuestion.options.map((option) => {
                   const selected = method === option.id
                   const Icon = methodIcons[option.id]
@@ -369,9 +369,9 @@ export default function LeadForm() {
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2 font-medium">
                           <Icon className="hidden h-4 w-4 text-foreground sm:inline" />
-                          {option.label}
+                          {t(option.label)}
                         </span>
-                        <span className="block text-sm text-muted-foreground">{option.description}</span>
+                        <span className="block text-sm text-muted-foreground">{t(option.description)}</span>
                       </span>
                     </button>
                   )
@@ -382,7 +382,7 @@ export default function LeadForm() {
                 {wantsEmail ? (
                   <motion.div key="email-field" {...reveal} className="overflow-hidden">
                     <div className="space-y-2 pt-1">
-                      <Label htmlFor="lead-email">Your email</Label>
+                      <Label htmlFor="lead-email">{t("Your email")}</Label>
                       <Input
                         id="lead-email"
                         name="email"
@@ -394,7 +394,7 @@ export default function LeadForm() {
                         placeholder="your@email.com"
                         maxLength={254}
                       />
-                      <p className="text-xs text-muted-foreground">You will get a copy of your answers here.</p>
+                      <p className="text-xs text-muted-foreground">{t("You will get a copy of your answers here.")}</p>
                     </div>
                   </motion.div>
                 ) : null}
@@ -402,7 +402,7 @@ export default function LeadForm() {
                   <motion.div key="phone-field" {...reveal} className="overflow-hidden">
                     <div className="space-y-4 pt-1">
                       <div className="space-y-2">
-                        <Label htmlFor="lead-phone">Your phone number</Label>
+                        <Label htmlFor="lead-phone">{t("Your phone number")}</Label>
                         <Input
                           id="lead-phone"
                           name="phone"
@@ -416,8 +416,7 @@ export default function LeadForm() {
                         />
                       </div>
                       <div className="space-y-2">
-                        <p className="text-sm font-medium leading-none" id="call-time-label">
-                          Best time to call <span className="font-normal text-muted-foreground">(Sofia time)</span>
+                        <p className="text-sm font-medium leading-none" id="call-time-label">{t("Best time to call")}<span className="font-normal text-muted-foreground">{t("(Sofia time)")}</span>
                         </p>
                         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-labelledby="call-time-label">
                           {callTimes.map((time) => {
@@ -439,8 +438,8 @@ export default function LeadForm() {
                                     : 'border-white/10 bg-background/30 hover:border-foreground/25 hover:bg-background/45'
                                 )}
                               >
-                                <span className="block font-medium">{time.label}</span>
-                                <span className="block text-xs text-muted-foreground">{time.description}</span>
+                                <span className="block font-medium">{t(time.label)}</span>
+                                <span className="block text-xs text-muted-foreground">{t(time.description)}</span>
                               </button>
                             )
                           })}
@@ -453,13 +452,11 @@ export default function LeadForm() {
 
               {fieldError ? (
                 <p role="alert" className="text-sm text-red-400">
-                  {fieldError}
+                  {t(fieldError)}
                 </p>
               ) : null}
 
-              <Button type="submit" size="lg" className="w-full" disabled={!method}>
-                Continue
-              </Button>
+              <Button type="submit" size="lg" className="w-full" disabled={!method}>{t("Continue")}</Button>
             </motion.form>
           ) : (
             <motion.form
@@ -475,14 +472,12 @@ export default function LeadForm() {
               noValidate
             >
               <div>
-                <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">
-                  Last thing: what&apos;s your name?
-                </h3>
-                <p className="mt-1 text-sm text-muted-foreground">So I know who I&apos;m talking to.</p>
+                <h3 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight outline-none">{t("Last thing: what's your name?")}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{t("So I know who I'm talking to.")}</p>
               </div>
 
               <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-                <label htmlFor="lead-website">Website</label>
+                <label htmlFor="lead-website">{t("Website")}</label>
                 <input
                   id="lead-website"
                   name="website"
@@ -494,28 +489,27 @@ export default function LeadForm() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="lead-name">Name</Label>
+                <Label htmlFor="lead-name">{t("Name")}</Label>
                 <Input
                   id="lead-name"
                   name="name"
                   autoComplete="name"
                   value={contact.name}
                   onChange={handleChange}
-                  placeholder="Your name"
+                  placeholder={t("Your name")}
                   maxLength={120}
                   required
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="lead-note">
-                  Anything else? <span className="font-normal text-muted-foreground">(optional)</span>
+                <Label htmlFor="lead-note">{t("Anything else?")}<span className="font-normal text-muted-foreground">{t("(optional)")}</span>
                 </Label>
                 <Textarea
                   id="lead-note"
                   name="note"
                   value={contact.note}
                   onChange={handleChange}
-                  placeholder="A link, an idea, a deadline..."
+                  placeholder={t("A link, an idea, a deadline...")}
                   rows={3}
                   maxLength={1000}
                 />
@@ -523,36 +517,31 @@ export default function LeadForm() {
 
               {fieldError ? (
                 <p role="alert" className="text-sm text-red-400">
-                  {fieldError}
+                  {t(fieldError)}
                 </p>
               ) : null}
 
               <p className="text-xs leading-relaxed text-muted-foreground">
-                Your answers and contact details are emailed to Nikolay Goranov so he can reply
-                {wantsEmail ? ', and a copy is sent to your email' : ''}. They are not added to a mailing list.{' '}
-                <Link href="/privacy" className="underline">
-                  Privacy notice
-                </Link>
+                {locale === 'bg'
+                  ? `Отговорите и данните ви за контакт се изпращат на Николай Горанов, за да може да ви отговори${wantsEmail ? ', а копие получавате на своя имейл' : ''}. Данните ви не се добавят към пощенски списък.`
+                  : `Your answers and contact details are emailed to Nikolay Goranov so he can reply${wantsEmail ? ', and a copy is sent to your email' : ''}. They are not added to a mailing list.`}{' '}
+                <Link href="/privacy" className="underline">{t("Privacy notice")}</Link>
                 .
               </p>
 
               <Button type="submit" size="lg" disabled={isSubmitting} className="w-full">
                 {isSubmitting ? (
                   <>
-                    <div className="mr-2 h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
-                    Sending...
-                  </>
+                    <div className="mr-2 h-4 w-4 animate-spin rounded-full border-b-2 border-white" />{t("Sending...")}</>
                 ) : (
                   <>
-                    <Send className="mr-2 h-4 w-4" />
-                    Send
-                  </>
+                    <Send className="mr-2 h-4 w-4" />{t("Send")}</>
                 )}
               </Button>
 
               {error ? (
                 <p role="alert" className="rounded-lg border border-red-400/30 bg-red-500/10 p-3 text-sm text-red-400">
-                  {error}
+                  {locale === 'bg' ? t('Something went wrong. Please try again.') : error}
                 </p>
               ) : null}
             </motion.form>
@@ -565,9 +554,7 @@ export default function LeadForm() {
 
       {!done && step > 0 ? (
         <Button type="button" variant="ghost" size="sm" onClick={() => goTo(step - 1)} className="-ml-3">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back
-        </Button>
+          <ArrowLeft className="mr-2 h-4 w-4" />{t("Back")}</Button>
       ) : null}
     </div>
   )

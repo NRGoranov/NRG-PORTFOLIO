@@ -1,11 +1,11 @@
-import { Skeleton, SkeletonPage } from '@/components/skeletons/SkeletonPrimitives'
+import { Skeleton, SkeletonGlass, SkeletonPage } from '@/components/skeletons/SkeletonPrimitives'
 
-export function AboutPageSkeleton() {
+export function AboutPageSkeleton({ label = 'Loading about' }: { label?: string } = {}) {
   return (
-    <SkeletonPage label="Loading about">
-      <section className="relative py-24">
+    <SkeletonPage label={label}>
+      <section className="relative py-20 lg:py-32">
         <div className="container">
-          <div className="mx-auto max-w-3xl space-y-8 text-center">
+          <SkeletonGlass className="mx-auto max-w-4xl space-y-10 p-8 text-center md:p-12">
             <Skeleton className="mx-auto h-32 w-32 rounded-full" />
             <div className="space-y-3">
               <Skeleton className="mx-auto h-12 w-48 rounded-xl" />
@@ -20,7 +20,7 @@ export function AboutPageSkeleton() {
               <Skeleton className="h-11 w-40 rounded-full" />
               <Skeleton className="h-11 w-40 rounded-full" />
             </div>
-          </div>
+          </SkeletonGlass>
         </div>
       </section>
 

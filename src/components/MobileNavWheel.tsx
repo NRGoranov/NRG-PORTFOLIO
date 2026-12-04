@@ -24,10 +24,12 @@ function indexFromScroll(scrollTop: number, itemCount: number) {
 export function MobileNavWheel({
   items,
   activeHref,
+  label = 'Site navigation',
   onNavigate,
 }: {
   items: NavItem[]
   activeHref: string
+  label?: string
   onNavigate: () => void
 }) {
   const reduceMotion = useReducedMotion()
@@ -36,8 +38,8 @@ export function MobileNavWheel({
 
   const initialIndex = useMemo(() => {
     const match = items.findIndex((item) =>
-      item.href === '/'
-        ? activeHref === '/'
+      (item.href === '/' || item.href === '/bg')
+        ? activeHref === item.href
         : activeHref === item.href || activeHref.startsWith(`${item.href}/`),
     )
     return match >= 0 ? match : 0
@@ -93,7 +95,7 @@ export function MobileNavWheel({
     <nav
       ref={scrollerRef}
       onScroll={onScroll}
-      aria-label="Site navigation"
+      aria-label={label}
       className={cn(
         'mobile-nav-scroll relative w-full overflow-y-auto overscroll-y-contain',
         'touch-pan-y snap-y snap-mandatory',

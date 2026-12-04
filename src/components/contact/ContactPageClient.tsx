@@ -1,12 +1,14 @@
 'use client'
 
+import { translate, localizedPath, type SiteLocale } from '@/lib/site-locale'
 import { motion } from 'framer-motion'
 import { Mail, Phone, MapPin, Github, Linkedin, Instagram, LifeBuoy } from 'lucide-react'
 import { emails } from '@/lib/site'
 import { Button } from '@/components/ui/button'
 import LeadForm from '@/components/contact/LeadForm'
 
-export default function ContactPageClient() {
+export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLocale }) {
+  const t = (text: string) => translate(locale, text)
   const contactInfo = [
     {
       icon: Mail,
@@ -65,7 +67,7 @@ export default function ContactPageClient() {
     <div className="min-h-screen">
       {/* Contact heroes + form */}
       <section className="relative pb-20 pt-24 lg:pb-28 lg:pt-32">
-        <div className="container">
+        <div className="container px-0 sm:px-8">
           {/* Important Note — kept for later; commented out so the two heroes lead the page.
           <div className="mb-8 text-center">
             <div
@@ -99,28 +101,21 @@ export default function ContactPageClient() {
           </div>
           */}
 
-          <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
-            <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
+          <div className="glass-panel mx-auto w-full max-w-6xl p-4 max-sm:rounded-none max-sm:border-x-0 sm:p-8 md:p-12">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
               {/* Contact Form */}
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6 }}
-                className="space-y-8"
+                className="min-w-0 space-y-8"
               >
                 <div>
-                  <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-                    Send a
-                    <span className="mt-1 block text-foreground">
-                      project request
-                    </span>
+                  <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{t("Send a")}<span className="mt-1 block text-foreground">{t("project request")}</span>
                   </h1>
-                  <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
-                    Answer a few short questions about what you need, leave your contact details, and I&apos;ll reply promptly.
-                  </p>
                 </div>
 
-                <LeadForm />
+                <LeadForm locale={locale} />
               </motion.div>
 
               <div
@@ -133,24 +128,18 @@ export default function ContactPageClient() {
                 initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.6, delay: 0.08 }}
-                className="space-y-8"
+                className="min-w-0 space-y-8"
               >
                 <div>
-                  <h2 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-                    Get In
-                    <span className="mt-1 block text-foreground">
-                      Touch
-                    </span>
+                  <h2 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{t("Get In")}<span className="mt-1 block text-foreground">{t("Touch")}</span>
                   </h2>
-                  <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
-                    Prefer a direct line? Use email, phone, or social links below.
-                  </p>
+                  <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">{t("Prefer a direct line? Use email, phone, or social links below.")}</p>
                 </div>
 
                 <div className="space-y-6">
                   {contactInfo.map((info, index) => (
                     <motion.div
-                      key={info.label}
+                      key={t(info.label)}
                       initial={{ opacity: 0, y: 20 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.6, delay: index * 0.1 }}
@@ -160,13 +149,13 @@ export default function ContactPageClient() {
                       <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand/15">
                         <info.icon className="h-6 w-6 text-brand" />
                       </div>
-                      <div>
-                        <p className="font-medium">{info.label}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium">{t(info.label)}</p>
                         <a
                           href={info.href}
-                          className="text-muted-foreground hover:text-foreground transition-colors"
+                          className="break-words text-muted-foreground hover:text-foreground transition-colors"
                         >
-                          {info.value}
+                          {t(info.value)}
                         </a>
                       </div>
                     </motion.div>
@@ -174,7 +163,7 @@ export default function ContactPageClient() {
                 </div>
 
                 <div className="space-y-4">
-                  <h3 className="text-xl font-semibold">Follow Me</h3>
+                  <h3 className="text-xl font-semibold">{t("Follow Me")}</h3>
                   <div className="flex gap-4">
                     {socialLinks.map((social) => (
                       <a
@@ -208,24 +197,16 @@ export default function ContactPageClient() {
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Prefer email or LinkedIn?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Reach out directly if you already know what you need, or use the form above for a structured brief.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("Prefer email or LinkedIn?")}</h2>
+            <p className="text-lg text-muted-foreground mb-8">{t("Reach out directly if you already know what you need, or use the form above for a structured brief.")}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">
                 <a href={`mailto:${emails.personal}`}>
-                  <Mail className="mr-2 h-4 w-4" />
-                  Send Email
-                </a>
+                  <Mail className="mr-2 h-4 w-4" />{t("Send Email")}</a>
               </Button>
               <Button asChild variant="outline" size="lg" className="text-base">
                 <a href="https://www.linkedin.com/in/nikolay-goranov-a5a0411a7" target="_blank" rel="noopener noreferrer">
-                  <Linkedin className="mr-2 h-4 w-4" />
-                  Connect on LinkedIn
-                </a>
+                  <Linkedin className="mr-2 h-4 w-4" />{t("Connect on LinkedIn")}</a>
               </Button>
             </div>
           </motion.div>

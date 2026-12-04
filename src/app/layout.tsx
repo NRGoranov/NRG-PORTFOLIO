@@ -123,11 +123,12 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   const nonce = readRequestNonce()
+  const locale = headers().get('x-site-locale') === 'bg' ? 'bg' : 'en'
   // Only set nonce when present — `nonce=""` hydrates as Server "" vs Client "<value>".
   const nonceProps = nonce ? { nonce } : {}
   return (
     // Theme is dark-only; class on <html> avoids next-themes' inline script (CSP nonce mismatch → React #418).
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang={locale} className="dark" suppressHydrationWarning>
       <body className={`${plusJakartaSans.variable} ${syne.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
         {/* Keep out of <head>: Next can hoist/dedupe head scripts and drop the nonce attribute. */}
         <script
@@ -139,7 +140,7 @@ export default function RootLayout({
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
         >
-          Skip to content
+          {locale === 'bg' ? 'Към съдържанието' : 'Skip to content'}
         </a>
         <Suspense fallback={null}>
           <NavigationProgress />
@@ -153,7 +154,7 @@ export default function RootLayout({
             </main>
             <Footer />
           </div>
-          <BackToTopButton />
+          <BackToTopButton label={locale === 'bg' ? 'Нагоре' : 'Back to top'} />
         </LightPillarSettingsProvider>
         <AudienceMeasurement />
         <WidgetContactPrefill widgetId={portfolioWidgetId} />
