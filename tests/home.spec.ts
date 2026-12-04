@@ -31,7 +31,7 @@ test.describe('Home Page', () => {
     await page.goto('/projects')
     const project = page.getByRole('link', { name: 'Open Matcha Shop Sofia project details' })
     await expect(project).toBeVisible()
-    await expect(project).toHaveAttribute('href', '/projects/matcha-shop-sofia')
+    await expect(project.getByRole('link', { name: 'View Details' })).toHaveAttribute('href', '/projects/matcha-shop-sofia')
   })
 
   test('should be readable at mobile, tablet and desktop widths', async ({ page }) => {
