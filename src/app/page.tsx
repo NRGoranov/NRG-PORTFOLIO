@@ -4,7 +4,7 @@ import { pageMetadata } from '@/lib/seo'
 import { person, SITE_URL } from '@/lib/site'
 
 export const metadata = pageMetadata({
-  title: 'Web Development & Website Redesign in Sofia | NRG',
+  title: 'Business Websites & Custom Software | NRG',
   description:
     'Custom business websites, online stores, web apps and website redesigns by Nikolay Goranov in Sofia. Browse projects, starting prices and ongoing support.',
   path: '/',

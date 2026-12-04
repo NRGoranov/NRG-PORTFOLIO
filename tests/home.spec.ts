@@ -11,11 +11,12 @@ test.describe('Home Page', () => {
   test('should load the current title, headings and navigation', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page).toHaveTitle('Web Development & Website Redesign in Sofia | NRG')
+    await expect(page).toHaveTitle('Business Websites & Custom Software | NRG')
 
     await expect(page.getByRole('heading', { level: 1, name: /Business websites\s+and web apps/ })).toBeVisible()
     await expect(page.getByText('Nikolay Goranov · Full-stack developer in Sofia', { exact: true })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Technical Skills' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Technical Skills' })).toHaveCount(0)
+    await expect(page.getByText('Hackathons Completed', { exact: true })).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Featured Work' })).toBeVisible()
 
     await expect(page.getByRole('link', { name: 'View My Work' })).toBeVisible()

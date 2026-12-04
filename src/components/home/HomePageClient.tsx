@@ -3,45 +3,14 @@
 import { MotionConfig, motion } from 'framer-motion'
 import { formatPrice, services } from '@/config/services'
 import { Sigil } from '@/components/site/Sigil'
-import { Sparkles, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react'
+import { Code, Zap, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { projects } from '@/data/projects'
 
 export default function HomePageClient() {
-  const featuredProjects = projects.filter((project) => project.featured)
-  const totalProjects = projects.length
-
-  const stats = [
-    { label: 'Hackathons Completed', value: '4' },
-    { label: 'Projects Shipped', value: `${totalProjects}` },
-    { label: 'Years Learning', value: '5' },
-    { label: 'Technologies', value: '5+' },
-  ]
-
-  const skillCategories = [
-    {
-      category: 'Frontend',
-      skills: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-      description: 'Modern UI/UX development'
-    },
-    {
-      category: 'Backend',
-      skills: ['Node.js', 'Express', 'MongoDB', 'PostgreSQL', 'REST APIs'],
-      description: 'Server-side development'
-    },
-    {
-      category: 'Tools & Deployment',
-      skills: ['Git', 'Vercel', 'Docker', 'AWS', 'Figma'],
-      description: 'Development workflow'
-    },
-    {
-      category: 'Languages',
-      skills: ['JavaScript', 'TypeScript', 'Python', 'Go', 'C#', 'SQL', 'HTML & CSS'],
-      description: 'Programming languages'
-    }
-  ]
+  const featuredProjects = projects.filter((project) => project.featured && project.slug !== 'tech-blog')
 
   return (
     <MotionConfig reducedMotion="user">
@@ -191,102 +160,6 @@ export default function HomePageClient() {
                 </div>
               </motion.div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats below hero in the stack so float badges can overlap this card */}
-      <section className="relative z-[-1] py-20">
-        <div className="container">
-          <div className="glass-panel relative z-0 p-8 md:p-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24 }}
-                viewport={{ once: true }}
-                className="text-center"
-              >
-                <div className="text-3xl md:text-4xl font-bold text-foreground drop-shadow-[0_0_16px_rgba(226,232,240,0.36)] mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-foreground/95 drop-shadow-[0_0_10px_rgba(226,232,240,0.24)]">
-                  {stat.label}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Skills Section */}
-      <section className="py-20">
-        <div className="container">
-          <div className="glass-panel p-8 md:p-12">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Technical Skills
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Technologies and tools I work with to build modern web applications
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24 }}
-            viewport={{ once: true }}
-            className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto"
-          >
-            {skillCategories.map((category, index) => (
-              <motion.div
-                key={category.category}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.24 }}
-                viewport={{ once: true }}
-                className="bg-card/50 backdrop-blur-sm border rounded-2xl p-6 hover:bg-card/70 transition-colors"
-              >
-                <div className="space-y-4">
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">{category.category}</h3>
-                    <p className="text-sm text-muted-foreground">{category.description}</p>
-                  </div>
-                  
-                  <div className="flex flex-wrap gap-2">
-                    {category.skills.map((skill) => (
-                      <motion.span
-                        key={skill}
-                        initial={{ opacity: 0, scale: 0.8 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        viewport={{ once: true }}
-                        className="px-3 py-1 bg-secondary text-foreground rounded-full text-sm font-medium hover:bg-secondary transition-colors"
-                      >
-                        {skill}
-                      </motion.span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
           </div>
         </div>
       </section>
