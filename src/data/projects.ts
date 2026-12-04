@@ -472,63 +472,31 @@ A beautifully designed, responsive website that combines elegant aesthetics with
   {
     slug: 'event-hub',
     title: 'Event Management Hub',
-    shortDescription: 'Complete event management platform with ticketing, scheduling, and attendee management.',
+    shortDescription: 'Interactive event-management prototype with a scroll-led introduction, event setup, QR tickets and guest check-in.',
     longDescription: `# Event Management Hub
 
-A comprehensive event management platform that streamlines the entire event lifecycle from creation to post-event analytics. Built to handle everything from small workshops to large conferences.
+An interactive prototype for organisers who want to see event setup, ticketing and check-in in one place.
 
-## Problem
-Event organizers struggle with fragmented tools for ticketing, scheduling, and attendee management. They need a unified platform that simplifies event operations while providing insights into attendee engagement.
+## What to try
+- Create an event or use the sample event.
+- Reserve a demo ticket and open its QR code or copy the check-in code.
+- Record a check-in and see the attendance total update. Try the same ticket again to see duplicate check-in protection.
 
-## Solution
-An all-in-one platform that combines event creation, ticketing, scheduling, attendee management, and analytics into a seamless workflow that saves time and improves event success.
+## The experience
+A Higgsfield-generated film follows the page scroll into the organiser workspace. The demo uses a static poster when reduced motion is enabled.
 
-## Key Features
-- **Event Creation & Management**: Comprehensive event builder with customizable details, branding, and scheduling
-- **Ticket Sales Integration**: Stripe-powered ticket sales with multiple pricing tiers and promotional codes
-- **QR Code Generation**: Automated QR code generation for tickets and check-ins
-- **Attendee Check-in System**: Mobile-friendly check-in with QR scanning and manual entry options
-- **Analytics & Reporting**: Real-time analytics dashboard with attendance tracking, revenue reports, and engagement metrics
-- **Email Notifications**: Automated email system for confirmations, reminders, and updates
-- **Mobile App for Attendees**: PWA-enabled mobile experience for event discovery and ticket management
-
-## Tech Stack
-- Next.js 14 with App Router for server-side rendering
-- Stripe for secure payment processing
-- PostgreSQL for reliable data storage
-- QR Code generation libraries
-- Real-time analytics and reporting
-
-## Design Highlights
-- **Intuitive Dashboard**: Clean interface for event organizers
-- **Mobile-Optimized**: Responsive design for on-the-go management
-- **Real-time Updates**: Live data synchronization across devices
-- **Professional Branding**: Customizable event pages with brand colors and logos
-
-## Results
-- Streamlined event operations
-- Increased ticket sales
-- Improved attendee experience
-- Better event analytics
-- Reduced manual work`,
+## Demo scope
+This prototype stores its data in your browser. Checkout is simulated, and the same browser holds the issued tickets and check-ins. Shared storage, real payments, email and attendee accounts are outside this demo.`,
     tags: ['Events', 'Ticketing', 'Management', 'Mobile'],
     year: 2023,
     role: 'Full Stack Developer',
-    stack: ['Next.js', 'Stripe', 'PostgreSQL', 'QR Code', 'Tailwind CSS'],
-    sourceUrl: 'https://github.com/NRGoranov/SitesForSkillObservation/tree/main/event-management-website',
-    coverImage: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=630&fit=crop',
-    gallery: [
-      'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=1200&h=630&fit=crop',
-      'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1200&h=630&fit=crop',
-      'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1200&h=630&fit=crop'
-    ],
+    stack: ['JavaScript', 'Vercel', 'QR Code', 'Higgsfield'],
+    liveUrl: 'https://nrg-event-hub.vercel.app',
+    sourceUrl: 'https://github.com/NRGoranov/NRG-PORTFOLIO/tree/main/demos/event-hub',
+    coverImage: '/projects/event-hub-cover.webp',
+    gallery: ['/projects/event-hub-cover.webp'],
     featured: true,
     highlightColor: '#f97316',
-    metrics: {
-      users: '6K+',
-      stars: 19,
-      lighthousePerf: 96,
-    },
   },
   {
     slug: 'tech-blog',

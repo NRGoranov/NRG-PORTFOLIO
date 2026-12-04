@@ -6,7 +6,7 @@ import { faqs } from '@/config/faq'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'FAQ',
+  title: 'Website Costs, Redesign & Web Development FAQ',
   description:
     'Answers for business owners: what a website costs, fixing an existing site, Google visibility, timelines, technologies, NRG CRM and how to get started.',
   path: '/faq',
@@ -22,11 +22,7 @@ export default function FaqPage() {
           <div className="mx-auto max-w-4xl">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">FAQ</p>
             <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-6xl" style={{ lineHeight: 1.1 }}>
-              Straight answers{' '}
-              <span className="text-foreground">
-                before we talk
-              </span>
-              .
+              Website pricing, redesign and software questions
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               What business owners usually ask before starting a website, a store or a fix.

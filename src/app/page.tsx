@@ -4,9 +4,9 @@ import { pageMetadata } from '@/lib/seo'
 import { person, SITE_URL } from '@/lib/site'
 
 export const metadata = pageMetadata({
-  title: 'Nikolay Goranov — Full-Stack Developer',
+  title: 'Web Development & Website Redesign in Sofia | NRG',
   description:
-    'Nikolay Goranov (NRG), full-stack developer in Sofia: websites, online stores, web apps and fixes for existing sites, built with Next.js and TypeScript. See the work, services and pricing.',
+    'Custom business websites, online stores, web apps and website redesigns by Nikolay Goranov in Sofia. Browse projects, starting prices and ongoing support.',
   path: '/',
   absolute: true,
 })
@@ -22,7 +22,7 @@ export default function HomePage() {
             name: 'NRG · Nikolay Goranov',
             url: SITE_URL,
             description:
-              'Portfolio of Nikolay Goranov: modern web development projects and contact.',
+              'Custom websites, web apps and redesign work by full-stack developer Nikolay Goranov in Sofia.',
           },
           {
             '@context': 'https://schema.org',

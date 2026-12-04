@@ -23,7 +23,7 @@ export const faqs: FaqItem[] = [
     ],
   },
   {
-    question: 'How much does a website cost?',
+    question: 'How much does a professional business website cost?',
     answer: 'Pricing follows the scope. You get a written quote before work starts:',
     bullets: [
       'Landing page — from €2,000',
@@ -63,9 +63,17 @@ export const faqs: FaqItem[] = [
     ],
   },
   {
-    question: 'How long does a project take?',
+    question: 'How long does it take to build a business website?',
     answer:
-      'It depends on scope. Pick your launch window in the contact form — from within a month to just exploring — and I will say honestly whether it is realistic before we start.',
+      'Timing depends on the number of pages, whether text and images are ready, and whether you need features like booking, payments or integrations. Send your launch date and must-have features. I confirm a schedule before work begins.',
+  },
+  {
+    question: 'Can I redesign my website without losing Google rankings?',
+    answer: 'A redesign can change search visibility. Before launch, identify the pages that already bring visitors, keep their URLs and useful content where possible, and set permanent redirects for pages that move. After launch, check indexing and traffic in Search Console.',
+  },
+  {
+    question: 'Can you modernise my existing web app or CRM without rebuilding it?',
+    answer: 'Often, yes. I start with the codebase, the workflows your team depends on, and where the problems occur. That tells us whether a focused change, a staged upgrade or a rebuild makes sense. For a staged upgrade, we agree what data and integrations must carry over and test them before switching.',
   },
   {
     question: 'Which technologies do you use?',

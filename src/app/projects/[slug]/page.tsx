@@ -20,6 +20,17 @@ interface ProjectPageProps {
   }
 }
 
+const caseStudyMetadata: Record<string, { title: string; description: string }> = {
+  'event-hub': {
+    title: 'Event Management Software Case Study',
+    description: 'See how the Event Management Hub handles ticket sales, scheduling, QR check-in and attendee reporting in one web app.',
+  },
+  'matcha-shop-sofia': {
+    title: 'Matcha Shop Sofia E-commerce Case Study',
+    description: 'A Sofia e-commerce development case study covering a subscription storefront, mobile shopping and product content management.',
+  },
+}
+
 export async function generateMetadata({ params }: ProjectPageProps) {
   const project = projects.find((p) => p.slug === params.slug)
   
@@ -29,9 +40,10 @@ export async function generateMetadata({ params }: ProjectPageProps) {
     }
   }
 
+  const search = caseStudyMetadata[project.slug]
   return pageMetadata({
-    title: project.title,
-    description: project.shortDescription,
+    title: search?.title ?? project.title,
+    description: search?.description ?? project.shortDescription,
     path: `/projects/${project.slug}`,
     image: project.coverImage,
   })
