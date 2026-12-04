@@ -1,0 +1,1 @@
+{"name":"nrg-event-hub","private":true,"type":"module","scripts":{"build":"esbuild src/app.js --bundle --minify --outfile=public/app.js","test":"node --test"},"dependencies":{"qrcode":"1.5.4"},"devDependencies":{"esbuild":"0.28.2"}}
