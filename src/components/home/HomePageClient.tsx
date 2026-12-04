@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button'
 import { projects } from '@/data/projects'
 
 export default function HomePageClient() {
-  const featuredProjects = projects.filter((project) => project.featured)
+  const featuredProjects = projects.filter((project) => project.featured && project.slug !== 'tech-blog')
 
   return (
     <MotionConfig reducedMotion="user">
