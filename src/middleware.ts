@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { buildCsp } from '@/lib/csp'
+import { localeForPath } from '@/lib/site-locale'
 
 /**
  * Per-request CSP nonce. Next.js reads the nonce from the request's CSP header and adds it to
@@ -14,6 +15,7 @@ export function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers)
   // Next reads the request CSP / x-nonce and stamps its own scripts; the root layout reads x-nonce.
   requestHeaders.set('x-nonce', nonce)
+  requestHeaders.set('x-site-locale', localeForPath(request.nextUrl.pathname))
   requestHeaders.set('Content-Security-Policy', csp)
 
   const response = NextResponse.next({ request: { headers: requestHeaders } })

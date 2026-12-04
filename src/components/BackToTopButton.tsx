@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 
 const SHOW_AFTER_SCROLL_Y = 24
 
-export function BackToTopButton() {
+export function BackToTopButton({ label = 'Back to top' }: { label?: string }) {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export function BackToTopButton() {
       type="button"
       size="icon"
       variant="ghost"
-      aria-label="Back to top"
+      aria-label={label}
       data-nrg-back-to-top=""
       aria-hidden={isVisible ? undefined : true}
       tabIndex={isVisible ? 0 : -1}

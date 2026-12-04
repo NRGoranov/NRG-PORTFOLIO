@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from 'react'
 import { Project } from '@/types/project'
+import { siteText, type SiteLocale } from '@/lib/site-locale'
 import { ProjectCard } from './ProjectCard'
 
 const pinnedTopSlugs = ['clever-solution', 'gola-handcrafted', 'matcha-shop-sofia']
 
 interface ProjectGalleryProps {
   projects: Project[]
+  locale?: SiteLocale
   searchQuery: string
   selectedTags: string[]
   selectedYear: number | null
@@ -18,6 +20,7 @@ interface ProjectGalleryProps {
 
 export function ProjectGallery({
   projects,
+  locale = 'en',
   searchQuery,
   selectedTags,
   selectedYear,
@@ -90,10 +93,10 @@ export function ProjectGallery({
       <div className={`text-center py-12 ${className}`}>
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-muted-foreground">
-            No projects found
+            {siteText(locale, 'No projects found', 'Няма намерени проекти')}
           </h3>
           <p className="text-sm text-muted-foreground">
-            Try adjusting your search or filters to find what you're looking for.
+            {siteText(locale, "Try adjusting your search or filters to find what you're looking for.", 'Променете търсенето или филтрите.')}
           </p>
         </div>
       </div>
@@ -106,6 +109,7 @@ export function ProjectGallery({
         <ProjectCard
           key={project.slug}
           project={project}
+          locale={locale}
           index={index}
         />
       ))}

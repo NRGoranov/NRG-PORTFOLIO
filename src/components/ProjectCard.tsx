@@ -1,5 +1,6 @@
 'use client'
 
+import { translate, type SiteLocale } from '@/lib/site-locale'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -13,10 +14,12 @@ import { Card, CardContent, CardFooter } from '@/components/ui/card'
 
 interface ProjectCardProps {
   project: Project
+  locale?: SiteLocale
   index: number
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
+  const t = (text: string) => translate(locale, text)
   const [imageLoaded, setImageLoaded] = useState(false)
   const router = useRouter()
 
@@ -49,7 +52,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <Card
         role="link"
         tabIndex={0}
-        aria-label={`Open ${project.title} project details`}
+        aria-label={locale === 'bg' ? `Отворете проекта ${project.title}` : `Open ${project.title} project details`}
         onClick={handleCardClick}
         onKeyDown={handleCardKeyDown}
         className="flex h-full cursor-pointer flex-col overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -60,7 +63,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
           <Image
             src={project.coverImage}
-            alt={`Cover for ${project.title}`}
+            alt={locale === 'bg' ? `Изображение за ${project.title}` : `Cover for ${project.title}`}
             fill
             className={`object-cover transition-transform duration-200 ease-out group-hover:scale-105 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
@@ -70,9 +73,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           />
           {project.featured && (
             <div className="absolute left-3 top-3">
-              <Badge className="border-transparent bg-brand text-brand-foreground hover:bg-brand/90">
-                Featured
-              </Badge>
+              <Badge className="border-transparent bg-brand text-brand-foreground hover:bg-brand/90">{t("Featured")}</Badge>
             </div>
           )}
           {project.metrics?.lighthousePerf && (
@@ -137,7 +138,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
               <Button asChild variant="default" size="sm" className="w-full">
                 <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                   <ExternalLink className="mr-2 h-4 w-4" />
-                  {projectLiveCtaLabel(project)}
+                  {locale === 'bg' ? t('Open project') : projectLiveCtaLabel(project)}
                 </Link>
               </Button>
             ) : (

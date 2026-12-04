@@ -1,5 +1,6 @@
 'use client'
 
+import { translate, localizedPath, type SiteLocale } from '@/lib/site-locale'
 import { MotionConfig, motion } from 'framer-motion'
 import { formatPrice, services } from '@/config/services'
 import { Sigil } from '@/components/site/Sigil'
@@ -8,9 +9,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 import { projects } from '@/data/projects'
+import { projectsBg } from '@/data/projects-bg'
 
-export default function HomePageClient() {
-  const featuredProjects = projects.filter((project) => project.featured && project.slug !== 'tech-blog')
+export default function HomePageClient({ locale = 'en' }: { locale?: SiteLocale }) {
+  const t = (text: string) => translate(locale, text)
+  const featuredProjects = (locale === 'bg' ? projectsBg : projects).filter((project) => project.featured && project.slug !== 'tech-blog')
 
   return (
     <MotionConfig reducedMotion="user">
@@ -37,18 +40,16 @@ export default function HomePageClient() {
                   </motion.div>
 
                   <h1 className="text-5xl lg:text-7xl font-bold tracking-tight relative z-50">
-                    <span className="block">Business websites</span>
-                    <span className="block text-foreground">and web apps</span>
+                    <span className="block">{t("Business websites")}</span>
+                    <span className="block text-foreground">{t("and web apps")}</span>
                   </h1>
 
                   <div className="space-y-3">
-                    <p className="text-2xl font-light text-foreground/90 lg:text-3xl">
-                      Nikolay Goranov · Full-stack developer in Sofia
-                    </p>
+                    <p className="text-2xl font-light text-foreground/90 lg:text-3xl">{t("Nikolay Goranov · Full-stack developer in Sofia")}</p>
                     <ul className="max-w-lg list-disc space-y-1 pl-5 text-lg leading-relaxed text-foreground/95">
-                      <li>Professional websites customers can trust</li>
-                      <li>Custom software for your workflow</li>
-                      <li>Website redesigns, speed fixes, and contact form repairs</li>
+                      <li>{t("Professional websites customers can trust")}</li>
+                      <li>{t("Custom software for your workflow")}</li>
+                      <li>{t("Website redesigns, speed fixes, and contact form repairs")}</li>
                     </ul>
                   </div>
                 </div>
@@ -61,13 +62,11 @@ export default function HomePageClient() {
                   className="flex flex-col sm:flex-row gap-4"
                 >
                   <Button asChild size="lg" className="text-base">
-                    <Link href="/projects">View My Work</Link>
+                    <Link href={localizedPath("/projects", locale)}>{t("View My Work")}</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg" className="text-base">
-                    <Link href="/contact">
-                      <Mail className="mr-2 h-4 w-4" />
-                      Get In Touch
-                    </Link>
+                    <Link href={localizedPath("/contact", locale)}>
+                      <Mail className="mr-2 h-4 w-4" />{t("Get In Touch")}</Link>
                   </Button>
                 </motion.div>
 
@@ -78,7 +77,7 @@ export default function HomePageClient() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="flex items-center gap-4"
                 >
-                  <span className="text-sm text-muted-foreground">Follow me:</span>
+                  <span className="text-sm text-muted-foreground">{t("Follow me:")}</span>
                   <div className="flex gap-3">
                     <Button asChild variant="ghost" size="icon" className="h-11 w-11">
                       <Link href="https://github.com/NRGoranov" target="_blank">
@@ -143,7 +142,7 @@ export default function HomePageClient() {
                   >
                     <div className="flex items-center gap-2">
                       <Code className="h-5 w-5 text-primary" />
-                      <span className="font-semibold">Full-Stack</span>
+                      <span className="font-semibold">{t("Full-Stack")}</span>
                     </div>
                   </motion.div>
 
@@ -154,7 +153,7 @@ export default function HomePageClient() {
                   >
                     <div className="flex items-center gap-2">
                       <Zap className="h-5 w-5 text-yellow-500" />
-                      <span className="font-semibold">Fast & Modern</span>
+                      <span className="font-semibold">{t("Fast & Modern")}</span>
                     </div>
                   </motion.div>
                 </div>
@@ -175,12 +174,8 @@ export default function HomePageClient() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              Featured Work
-            </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A showcase of my most impactful projects and innovative solutions
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("Featured Work")}</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t("A showcase of my most impactful projects and innovative solutions")}</p>
           </motion.div>
 
           <motion.div
@@ -205,7 +200,7 @@ export default function HomePageClient() {
                     <div className="aspect-[4/3] relative overflow-hidden">
                       <Image
                         src={project.coverImage}
-                        alt={`Cover for ${project.title}`}
+                        alt={locale === 'bg' ? `Изображение за ${project.title}` : `Cover for ${project.title}`}
                         fill
                         className="object-cover transition-transform duration-200 ease-out group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -249,7 +244,7 @@ export default function HomePageClient() {
             className="text-center mt-12"
           >
             <Button asChild size="lg">
-              <Link href="/projects">View All Projects</Link>
+              <Link href={localizedPath("/projects", locale)}>{t("View All Projects")}</Link>
             </Button>
           </motion.div>
           </div>
@@ -262,36 +257,34 @@ export default function HomePageClient() {
           <div className="glass-panel p-8 md:p-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Services</p>
-                <h2 id="home-services" className="mt-3 text-3xl font-bold md:text-4xl">What I build, what I fix</h2>
-                <p className="mt-3 text-muted-foreground">
-                  See starting prices for business websites, online stores, custom software and redesigns. If your website or web app already works, I can review what needs fixing and what can stay.
-                </p>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{t("Services")}</p>
+                <h2 id="home-services" className="mt-3 text-3xl font-bold md:text-4xl">{t("What I build, what I fix")}</h2>
+                <p className="mt-3 text-muted-foreground">{t("See starting prices for business websites, online stores, custom software and redesigns. If your website or web app already works, I can review what needs fixing and what can stay.")}</p>
               </div>
               <Button asChild size="lg">
-                <Link href="/services">Services &amp; pricing</Link>
+                <Link href={localizedPath("/services", locale)}>{t("Services & pricing")}</Link>
               </Button>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {services.map((s) => (
                 <li key={s.id}>
                   <Link
-                    href={`/services#${s.id}`}
+                    href={localizedPath(`/services#${s.id}`, locale)}
                     className="flex h-full flex-col rounded-2xl border border-white/10 bg-background/40 p-6 transition-colors hover:border-foreground/30"
                   >
-                    <h3 className="text-lg font-semibold">{s.name}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
+                    <h3 className="text-lg font-semibold">{t(s.name)}</h3>
+                    <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{t(s.summary)}</p>
                     <p className="mt-4 text-sm font-medium text-foreground">
-                      {formatPrice(s.price)}
+                      {formatPrice(s.price, locale)}
                     </p>
                   </Link>
                 </li>
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
-              <Link href="/services#fixes-heading" className="underline underline-offset-4">Fix an existing website</Link>
-              <Link href="/services#maintenance" className="underline underline-offset-4">Website maintenance plans</Link>
-              <Link href="/faq" className="underline underline-offset-4">Website pricing and redesign questions</Link>
+              <Link href={localizedPath("/services#fixes-heading", locale)} className="underline underline-offset-4">{t("Fix an existing website")}</Link>
+              <Link href={localizedPath("/services#maintenance", locale)} className="underline underline-offset-4">{t("Website maintenance plans")}</Link>
+              <Link href={localizedPath("/faq", locale)} className="underline underline-offset-4">{t("Website pricing and redesign questions")}</Link>
             </div>
           </div>
         </div>
@@ -308,20 +301,14 @@ export default function HomePageClient() {
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Have a project in mind?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              If you have a site or product to build, tell me what you need and we can plan the work.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("Have a project in mind?")}</h2>
+            <p className="text-lg text-muted-foreground mb-8">{t("If you have a site or product to build, tell me what you need and we can plan the work.")}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">
-                <Link href="/contact">Send a project request</Link>
+                <Link href={localizedPath("/contact", locale)}>{t("Send a project request")}</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="text-base">
-                <Link href="/about">
-                  Learn More About Me
-                </Link>
+                <Link href={localizedPath("/about", locale)}>{t("Learn More About Me")}</Link>
               </Button>
             </div>
           </motion.div>

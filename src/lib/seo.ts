@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site'
+import { alternatePaths } from '@/lib/site-locale'
 
 const SITE_NAME = 'NRG · Nikolay Goranov'
 
@@ -23,6 +24,7 @@ export function pageMetadata({
   locale = 'en_US',
 }: PageMetadataInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
+  const alternates = alternatePaths(path)
   const fullTitle = absolute ? title : `${title} | ${SITE_NAME}`
   const ogImage = image
     ? image.startsWith('http')
@@ -33,7 +35,15 @@ export function pageMetadata({
   return {
     title: absolute ? { absolute: title } : title,
     description,
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      ...(alternates && {
+        languages: {
+          en: alternates.en === '/' ? SITE_URL : `${SITE_URL}${alternates.en}`,
+          bg: `${SITE_URL}${alternates.bg}`,
+        },
+      }),
+    },
     robots: index
       ? { index: true, follow: true }
       : { index: false, follow: false },

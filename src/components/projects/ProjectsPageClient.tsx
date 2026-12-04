@@ -1,12 +1,15 @@
 'use client'
 
+import { translate, localizedPath, type SiteLocale } from '@/lib/site-locale'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { ProjectGallery } from '@/components/ProjectGallery'
 import { projects } from '@/data/projects'
+import { projectsBg } from '@/data/projects-bg'
 
-export default function ProjectsPageClient() {
+export default function ProjectsPageClient({ locale = 'en' }: { locale?: SiteLocale }) {
+  const t = (text: string) => translate(locale, text)
   return (
     <div className="min-h-screen">
       <section className="relative pt-28 pb-0 lg:pt-36 lg:pb-0">
@@ -20,16 +23,10 @@ export default function ProjectsPageClient() {
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
               className="space-y-4"
             >
-              <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">
-                Selected
-                <span className="block text-foreground">
-                  Projects
-                </span>
+              <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">{t("Selected")}<span className="block text-foreground">{t("Projects")}</span>
               </h1>
 
-              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-                Catalogues, brand sites, stores, and other builds — open any project for details.
-              </p>
+              <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{t("Catalogues, brand sites, stores, and other builds — open any project for details.")}</p>
             </motion.div>
           </div>
         </div>
@@ -44,7 +41,8 @@ export default function ProjectsPageClient() {
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             >
               <ProjectGallery
-                projects={projects}
+                projects={locale === 'bg' ? projectsBg : projects}
+                locale={locale}
                 searchQuery=""
                 selectedTags={[]}
                 selectedYear={null}
@@ -66,18 +64,14 @@ export default function ProjectsPageClient() {
               viewport={{ once: true }}
               className="mx-auto max-w-3xl text-center"
             >
-              <h2 className="mb-6 text-3xl font-bold md:text-4xl">
-                Interested in Working Together?
-              </h2>
-              <p className="mb-8 text-lg text-muted-foreground">
-                If you have a site or product in mind, use the contact form and tell me what you need.
-              </p>
+              <h2 className="mb-6 text-3xl font-bold md:text-4xl">{t("Interested in Working Together?")}</h2>
+              <p className="mb-8 text-lg text-muted-foreground">{t("If you have a site or product in mind, use the contact form and tell me what you need.")}</p>
               <div className="flex flex-col justify-center gap-4 sm:flex-row">
                 <Button asChild size="lg" className="text-base">
-                  <Link href="/contact">Get In Touch</Link>
+                  <Link href={localizedPath("/contact", locale)}>{t("Get In Touch")}</Link>
                 </Button>
                 <Button asChild variant="outline" size="lg" className="text-base">
-                  <Link href="/">Back to Home</Link>
+                  <Link href={localizedPath("/", locale)}>{t("Back to Home")}</Link>
                 </Button>
               </div>
             </motion.div>

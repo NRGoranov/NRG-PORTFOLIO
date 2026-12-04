@@ -1,5 +1,6 @@
 'use client'
 
+import { translate, localizedPath, type SiteLocale } from '@/lib/site-locale'
 import { motion } from 'framer-motion'
 import { Sigil } from '@/components/site/Sigil'
 import { Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, Download } from 'lucide-react'
@@ -7,7 +8,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
 
-export default function AboutPageClient() {
+export default function AboutPageClient({ locale = 'en' }: { locale?: SiteLocale }) {
+  const t = (text: string) => translate(locale, text)
   const experience = [
     {
       year: '2024',
@@ -75,14 +77,11 @@ export default function AboutPageClient() {
               </div>
 
               <div className="space-y-4 relative z-20">
-                <h1 className="text-4xl md:text-6xl font-bold tracking-tight relative z-30" style={{ lineHeight: "1.1" }}>
-                  About<br/>
+                <h1 className="text-4xl md:text-6xl font-bold tracking-tight relative z-30" style={{ lineHeight: "1.1" }}>{t("About")}<br/>
                   <span
                     className="block text-foreground relative z-30"
                     style={{ position: "relative", zIndex: 30, lineHeight: "1.1", paddingBottom: "0.1em", display: "inline-block" }}
-                  >
-                    Nikolay Goranov
-                  </span>
+                  >{t("Nikolay Goranov")}</span>
                 </h1>
                 <div className="relative">
                   {/* Spacer to prevent overlap */}
@@ -90,23 +89,17 @@ export default function AboutPageClient() {
                     className="hidden md:block"
                     style={{ height: "0.2em" }}
                   />
-                  <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed relative z-10 mt-[-0.2em]">
-                    A full-stack developer with 5 years of experience building web products.
-                    I specialize in modern web technologies and turn complex problems into
-                    clear, maintainable solutions.
-                  </p>
+                  <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed relative z-10 mt-[-0.2em]">{t("A full-stack developer with 5 years of experience building web products. I specialize in modern web technologies and turn complex problems into clear, maintainable solutions.")}</p>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button asChild size="lg" className="text-base">
-                  <Link href="/contact">
-                    <Mail className="mr-2 h-4 w-4" />
-                    Let's Connect
-                  </Link>
+                  <Link href={localizedPath("/contact", locale)}>
+                    <Mail className="mr-2 h-4 w-4" />{t("Let's Connect")}</Link>
                 </Button>
                 <Button asChild size="lg" className="text-base">
-                  <Link href="/projects">View My Work</Link>
+                  <Link href={localizedPath("/projects", locale)}>{t("View My Work")}</Link>
                 </Button>
               </div>
             </motion.div>
@@ -125,32 +118,16 @@ export default function AboutPageClient() {
               viewport={{ once: true }}
               className="prose prose-lg max-w-none"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">My Story</h2>
+              <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">{t("My Story")}</h2>
               
               <div className="space-y-6 text-muted-foreground leading-relaxed">
-                <p>
-                  My journey in web development began with a simple curiosity about how websites work. 
-                  What started as a hobby quickly became a passion that has driven my learning and growth for 5 years.
-                </p>
+                <p>{t("My journey in web development began with a simple curiosity about how websites work. What started as a hobby quickly became a passion that has driven my learning and growth for 5 years.")}</p>
                 
-                <p>
-                  I specialize in modern, scalable web applications with Next.js, TypeScript, and React.
-                  The work focuses on clear requirements, maintainable code, and a result that holds up in use.
-                </p>
+                <p>{t("I specialize in modern, scalable web applications with Next.js, TypeScript, and React. The work focuses on clear requirements, maintainable code, and a result that holds up in use.")}</p>
                 
-                <p>
-                  Throughout my journey, I've had the privilege of working on diverse projects and helping 
-                  friends with their own challenges. Each project has taught me something new and 
-                  reinforced my belief that great software is built through continuous learning, 
-                  attention to detail, and genuine passion for the craft.
-                </p>
+                <p>{t("Throughout my journey, I've had the privilege of working on diverse projects and helping friends with their own challenges. Each project has taught me something new and reinforced my belief that great software is built through continuous learning, attention to detail, and genuine passion for the craft.")}</p>
                 
-                <p>
-                  When I'm not coding, you'll find me pursuing my passion for fitness, attending competitions, 
-                  and expanding my network through my expertise in physical training. I love helping friends 
-                  with their own projects and problems, whether they're technical or personal. I believe in 
-                  the power of technology to solve real-world problems and make a positive impact, both online and off.
-                </p>
+                <p>{t("When I'm not coding, you'll find me pursuing my passion for fitness, attending competitions, and expanding my network through my expertise in physical training. I love helping friends with their own projects and problems, whether they're technical or personal. I believe in the power of technology to solve real-world problems and make a positive impact, both online and off.")}</p>
               </div>
             </motion.div>
           </div>
@@ -168,10 +145,8 @@ export default function AboutPageClient() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Professional Experience</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              A journey of growth, learning, and shipping work that holds up
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("Professional Experience")}</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t("A journey of growth, learning, and shipping work that holds up")}</p>
           </motion.div>
 
           <div className="max-w-4xl mx-auto">
@@ -194,11 +169,11 @@ export default function AboutPageClient() {
                     
                     <div className="flex-1 space-y-2">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                        <h3 className="text-xl font-semibold">{job.title}</h3>
+                        <h3 className="text-xl font-semibold">{t(job.title)}</h3>
                         <span className="text-sm text-foreground/90">{job.year}</span>
                       </div>
-                      <p className="text-foreground font-medium">{job.company}</p>
-                      <p className="text-muted-foreground">{job.description}</p>
+                      <p className="text-foreground font-medium">{t(job.company)}</p>
+                      <p className="text-muted-foreground">{t(job.description)}</p>
                       
                       <div className="flex flex-wrap gap-2 mt-3">
                         {job.technologies.map((tech) => (
@@ -235,10 +210,8 @@ export default function AboutPageClient() {
             viewport={{ once: true }}
             className="text-center mb-16"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">What I Value</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              The principles that guide my work and approach to development
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("What I Value")}</h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">{t("The principles that guide my work and approach to development")}</p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -254,8 +227,8 @@ export default function AboutPageClient() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand/15">
                   <value.icon className="h-8 w-8 text-brand" />
                 </div>
-                <h3 className="text-xl font-semibold">{value.title}</h3>
-                <p className="text-muted-foreground">{value.description}</p>
+                <h3 className="text-xl font-semibold">{t(value.title)}</h3>
+                <p className="text-muted-foreground">{t(value.description)}</p>
               </motion.div>
             ))}
           </div>
@@ -274,22 +247,15 @@ export default function AboutPageClient() {
             viewport={{ once: true }}
             className="text-center max-w-3xl mx-auto"
           >
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Let's Work Together
-            </h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              I'm always interested in new opportunities and exciting projects. 
-              Let's discuss how we can bring your ideas to life.
-            </p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("Let's Work Together")}</h2>
+            <p className="text-lg text-muted-foreground mb-8">{t("I'm always interested in new opportunities and exciting projects. Let's discuss how we can bring your ideas to life.")}</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">
-                <Link href="/contact">
-                  <Mail className="mr-2 h-4 w-4" />
-                  Get In Touch
-                </Link>
+                <Link href={localizedPath("/contact", locale)}>
+                  <Mail className="mr-2 h-4 w-4" />{t("Get In Touch")}</Link>
               </Button>
               <Button asChild size="lg" className="text-base">
-                <Link href="/projects">View My Work</Link>
+                <Link href={localizedPath("/projects", locale)}>{t("View My Work")}</Link>
               </Button>
             </div>
           </motion.div>

@@ -1,3 +1,5 @@
+import { translate, type SiteLocale } from '@/lib/site-locale'
+
 /**
  * Services and prices shown on /services, the home page teaser, the FAQ, the link preview and JSON-LD.
  *
@@ -120,9 +122,15 @@ export const services: Service[] = [
 const eur = (n: number) => `€${n.toLocaleString('en-GB')}`
 
 /** Headline price: "From €2,000", "€2,000–€3,500+" or "By inquiry". */
-export function formatPrice(price: Price): string {
-  if (price.label) return price.label
-  if (price.from == null) return 'By inquiry'
+export function formatPrice(price: Price, locale: SiteLocale = 'en'): string {
+  if (price.label) return translate(locale, price.label)
+  if (price.from == null) return translate(locale, 'By inquiry')
+  if (locale === 'bg') {
+    const number = new Intl.NumberFormat('bg-BG')
+    return price.to != null
+      ? `${number.format(price.from)} – ${number.format(price.to)}+ €`
+      : `От ${number.format(price.from)} €`
+  }
   if (price.to != null) return `${eur(price.from)}–${eur(price.to)}+`
   return `From ${eur(price.from)}`
 }
