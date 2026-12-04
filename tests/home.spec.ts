@@ -27,11 +27,12 @@ test.describe('Home Page', () => {
     await expect(page.getByRole('link', { name: 'Contact', exact: true }).first()).toBeVisible()
   })
 
-  test('should link to the Matcha Shop Sofia project details', async ({ page }) => {
+  test('should expose the Event Hub case study and its demo link', async ({ page }) => {
     await page.goto('/projects')
-    const project = page.getByRole('link', { name: 'Open Matcha Shop Sofia project details' })
-    await expect(project).toBeVisible()
-    await expect(project.getByRole('link', { name: 'View Details' })).toHaveAttribute('href', '/projects/matcha-shop-sofia')
+    await expect(page.getByRole('link', { name: 'Open Event Management Hub project details' })).toBeVisible()
+    await page.goto('/projects/event-hub')
+    await expect(page.getByRole('heading', { name: 'Event Management Hub' }).first()).toBeVisible()
+    await expect(page.locator('a[href="https://nrg-event-hub.vercel.app"]').first()).toBeVisible()
   })
 
   test('should be readable at mobile, tablet and desktop widths', async ({ page }) => {
