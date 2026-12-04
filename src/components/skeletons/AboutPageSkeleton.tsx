@@ -3,47 +3,31 @@ import { Skeleton, SkeletonGlass, SkeletonPage } from '@/components/skeletons/Sk
 export function AboutPageSkeleton({ label = 'Loading about' }: { label?: string } = {}) {
   return (
     <SkeletonPage label={label}>
-      <section className="relative py-20 lg:py-32">
-        <div className="container">
-          <SkeletonGlass className="mx-auto max-w-4xl space-y-10 p-8 text-center md:p-12">
-            <Skeleton className="mx-auto h-32 w-32 rounded-full" />
-            <div className="space-y-3">
-              <Skeleton className="mx-auto h-12 w-48 rounded-xl" />
-              <Skeleton className="mx-auto h-12 w-72 max-w-full rounded-xl" />
+      <div className="container max-w-5xl space-y-8 py-12 sm:space-y-12 sm:py-20">
+        <SkeletonGlass className="grid items-center gap-8 p-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:p-10">
+          <div className="max-w-2xl space-y-4">
+            <Skeleton className="h-12 w-4/5 max-w-sm" />
+            <Skeleton className="h-6 w-3/4 max-w-xs" />
+            <Skeleton className="h-4 w-full" />
+            <Skeleton className="h-4 w-5/6" />
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Skeleton className="h-11 w-36" />
+              <Skeleton className="h-11 w-40" />
             </div>
-            <div className="mx-auto space-y-2 max-w-2xl">
-              <Skeleton className="mx-auto h-4 w-full" />
-              <Skeleton className="mx-auto h-4 w-5/6" />
-              <Skeleton className="mx-auto h-4 w-4/6" />
-            </div>
-            <div className="flex flex-wrap justify-center gap-3">
-              <Skeleton className="h-11 w-40 rounded-full" />
-              <Skeleton className="h-11 w-40 rounded-full" />
-            </div>
-          </SkeletonGlass>
-        </div>
-      </section>
-
-      <section className="pb-20">
-        <div className="container space-y-6">
-          <Skeleton className="mx-auto h-8 w-48 rounded-lg" />
-          <div className="mx-auto grid max-w-4xl gap-4">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="space-y-3 rounded-2xl border border-white/10 p-6">
-                <Skeleton className="h-4 w-16" />
-                <Skeleton className="h-6 w-56" />
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-4 w-4/5" />
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <Skeleton className="h-6 w-16 rounded-full" />
-                  <Skeleton className="h-6 w-20 rounded-full" />
-                  <Skeleton className="h-6 w-14 rounded-full" />
-                </div>
-              </div>
-            ))}
           </div>
+          <Skeleton className="order-first mx-auto size-44 rounded-2xl sm:order-none sm:size-56" />
+        </SkeletonGlass>
+        <div className="grid gap-4 md:grid-cols-2">
+          {[0, 1].map((index) => (
+            <SkeletonGlass key={index} className="space-y-3 p-6 sm:p-8">
+              <Skeleton className="h-7 w-3/4 max-w-52" />
+              <Skeleton className="h-4 w-full" />
+              <Skeleton className="h-4 w-4/5" />
+              <Skeleton className="h-5 w-32" />
+            </SkeletonGlass>
+          ))}
         </div>
-      </section>
+      </div>
     </SkeletonPage>
   )
 }
