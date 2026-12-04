@@ -10,13 +10,21 @@ import { MaintenancePlans } from '@/components/services/MaintenancePlans'
 import { pageMetadata } from '@/lib/seo'
 import { person, SITE_URL } from '@/lib/site'
 
-export const metadata = pageMetadata({
+const serviceMetadata = pageMetadata({
   title: 'Website Design, Redesign & Web App Development in Sofia',
   description:
     'Landing pages from €2,000, business websites €2,000–€3,500+, online stores from €3,500, web apps and CRMs from €10,000, and monthly maintenance from €349. By Nikolay Goranov in Sofia.',
   path: '/services',
   image: '/og-image?page=services',
 })
+
+export const metadata = {
+  ...serviceMetadata,
+  alternates: {
+    ...serviceMetadata.alternates,
+    languages: { en: `${SITE_URL}/services`, bg: `${SITE_URL}/bg/uslugi` },
+  },
+}
 
 const ICONS: Record<string, typeof Globe> = { landing: LayoutTemplate, website: Globe, store: ShoppingBag, app: Code2, redesign: RefreshCw }
 
@@ -89,11 +97,19 @@ export default function ServicesPage() {
           <div className="mx-auto max-w-6xl">
             <div className="flex items-center gap-3 text-brand">
               <Hammer className="h-5 w-5" aria-hidden="true" />
-              <h1 className="text-sm font-semibold uppercase tracking-[0.2em]">What I build</h1>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em]">What I build</p>
             </div>
+            <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">Website design and development in Sofia</h1>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              Compare starting prices for business websites, online stores, redesigns and custom web apps.
+              See the <Link href="/projects" className="underline">project portfolio</Link> for examples of what I build.
+            </p>
+            <Link href="/bg/uslugi" lang="bg" hrefLang="bg" className="mt-3 inline-flex min-h-11 items-center underline">
+              Услуги и цени на български
+            </Link>
           </div>
 
-          <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => {
               const Icon = ICONS[s.id] ?? Globe
               return (

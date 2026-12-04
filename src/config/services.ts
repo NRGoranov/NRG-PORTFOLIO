@@ -21,7 +21,7 @@ export type Price = {
 }
 
 export type Service = {
-  id: string
+  id: 'landing' | 'website' | 'store' | 'app' | 'redesign'
   name: string
   /** One line: what the client gets. */
   summary: string
@@ -107,7 +107,7 @@ export const services: Service[] = [
     includes: [
       'New design on your existing content',
       'Rebuilt on a faster, maintainable stack',
-      'Redirects so you keep your search ranking',
+      'Redirects for page addresses that change',
       'Updated contact form and link previews',
     ],
     price: { from: 2000, note: 'depending on complexity and number of pages' },
