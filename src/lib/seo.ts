@@ -10,6 +10,7 @@ type PageMetadataInput = {
   absolute?: boolean
   index?: boolean
   image?: string
+  locale?: string
 }
 
 export function pageMetadata({
@@ -19,6 +20,7 @@ export function pageMetadata({
   absolute = false,
   index = true,
   image,
+  locale = 'en_US',
 }: PageMetadataInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
   const fullTitle = absolute ? title : `${title} | ${SITE_NAME}`
@@ -41,7 +43,7 @@ export function pageMetadata({
       url,
       siteName: SITE_NAME,
       type: 'website',
-      locale: 'en_US',
+      locale,
       images: [{ url: ogImage, width: 1200, height: 630, alt: fullTitle, type: 'image/png' }],
     },
     twitter: {
