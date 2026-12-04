@@ -121,8 +121,8 @@ export function WishlistJoinDialog({ slug, open, onOpenChange, onJoined }: Wishl
         onClick={(e) => e.stopPropagation()}
       >
         <DialogHeader>
-          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 bg-primary/15 sm:mx-0">
-            <Heart className="h-4 w-4 fill-primary text-primary" />
+          <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-foreground/20 bg-secondary sm:mx-0">
+            <Heart className="h-4 w-4 fill-foreground text-foreground" />
           </div>
           <DialogTitle>{dialogTitle}</DialogTitle>
           <DialogDescription>{dialogDescription}</DialogDescription>
@@ -135,7 +135,7 @@ export function WishlistJoinDialog({ slug, open, onOpenChange, onJoined }: Wishl
               className={`rounded-xl border px-4 py-3 text-sm ${
                 status === 'error'
                   ? 'border-red-400/40 text-red-300'
-                  : 'border-primary/25 bg-primary/10 text-foreground'
+                  : 'border-foreground/20 bg-secondary text-foreground'
               }`}
             >
               {feedback || `You are checked in as ${signedUpEmail}.`}

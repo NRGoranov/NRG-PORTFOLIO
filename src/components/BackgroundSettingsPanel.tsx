@@ -76,7 +76,7 @@ export function BackgroundSettingsPanel({
           type="button"
           variant="ghost"
           size="icon"
-          className="h-9 w-9 shrink-0 rounded-full border border-white/10 text-muted-foreground hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
+          className="h-9 w-9 shrink-0 rounded-full border border-white/10 text-muted-foreground hover:border-foreground/20 hover:bg-secondary hover:text-foreground"
           onClick={resetColors}
           aria-label="Reset background colors"
         >
@@ -105,7 +105,7 @@ export function BackgroundSettingsPanel({
                 className={cn(
                   'flex-1 rounded-full px-2 py-1.5 text-xs font-medium transition-all duration-200',
                   isActive
-                    ? 'bg-primary/15 text-primary shadow-sm'
+                    ? 'bg-secondary text-foreground shadow-sm'
                     : 'text-muted-foreground hover:text-foreground',
                 )}
               >

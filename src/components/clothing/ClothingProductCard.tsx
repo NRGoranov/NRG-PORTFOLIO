@@ -47,7 +47,7 @@ export function ClothingProductCard({ item, index = 0 }: ClothingProductCardProp
         className={cn(
           'relative cursor-pointer overflow-hidden rounded-2xl border border-white/10',
           'bg-background/30 shadow-xl backdrop-blur-xl transition-all duration-300',
-          'hover:border-white/20 hover:bg-background/40 hover:shadow-2xl hover:shadow-primary/5',
+          'hover:border-white/20 hover:bg-background/40 hover:shadow-2xl hover:shadow-foreground/5',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         )}
       >
@@ -73,7 +73,7 @@ export function ClothingProductCard({ item, index = 0 }: ClothingProductCardProp
               <div className="mb-3 flex items-start justify-between gap-2">
                 <div className="min-w-0 text-left">
                   <h3 className="truncate text-lg font-semibold">{item.name}</h3>
-                  <p className="text-sm font-medium text-primary">{item.priceLabel}</p>
+                  <p className="text-sm font-medium text-foreground">{item.priceLabel}</p>
                 </div>
                 <WishlistCheckInButton slug={item.slug} variant="icon" />
               </div>
@@ -93,7 +93,7 @@ export function ClothingProductCard({ item, index = 0 }: ClothingProductCardProp
                     className={cn(
                       'h-7 w-7 rounded-full border-2 transition-transform duration-200 hover:scale-110',
                       colorIndex === selectedColorIndex
-                        ? 'border-primary scale-110'
+                        ? 'border-foreground scale-110'
                         : 'border-white/20',
                       clothingSwatchNeedsLightBorder(color.name) &&
                         colorIndex !== selectedColorIndex &&
@@ -113,7 +113,7 @@ export function ClothingProductCard({ item, index = 0 }: ClothingProductCardProp
           <Link
             href={`/clothing/${item.slug}`}
             onClick={(e) => e.stopPropagation()}
-            className="mt-2 inline-block text-xs text-primary hover:underline"
+            className="mt-2 inline-block text-xs text-foreground hover:underline"
           >
             View details
           </Link>

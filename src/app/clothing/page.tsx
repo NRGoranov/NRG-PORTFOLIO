@@ -6,6 +6,7 @@ export const metadata = pageMetadata({
   description:
     'NRG apparel pieces in development. Browse the collection and join a wishlist for early access when a piece is ready.',
   path: '/clothing',
+  index: false,
 })
 
 export default function ClothingPage() {

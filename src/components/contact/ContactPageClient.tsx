@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Github, Linkedin, Instagram, Info, LifeBuoy } from 'lucide-react'
+import { Mail, Phone, MapPin, Github, Linkedin, Instagram, LifeBuoy } from 'lucide-react'
 import { emails } from '@/lib/site'
 import { Button } from '@/components/ui/button'
 import LeadForm from '@/components/contact/LeadForm'
@@ -66,6 +66,7 @@ export default function ContactPageClient() {
       {/* Contact heroes + form */}
       <section className="relative pb-20 pt-24 lg:pb-28 lg:pt-32">
         <div className="container">
+          {/* Important Note — kept for later; commented out so the two heroes lead the page.
           <div className="mb-8 text-center">
             <div
               className="relative mx-auto inline-block max-w-3xl overflow-hidden border border-white/15 bg-background/35 p-6 shadow-2xl backdrop-blur-xl md:p-8"
@@ -79,13 +80,13 @@ export default function ContactPageClient() {
               aria-hidden="true"
               style={{
                 background:
-                  'radial-gradient(120% 90% at 18% 10%, hsl(var(--primary) / 0.16), transparent 52%), radial-gradient(90% 90% at 85% 85%, hsl(var(--primary) / 0.08), transparent 58%)',
+                  'radial-gradient(120% 90% at 18% 10%, hsl(var(--foreground) / 0.08), transparent 52%), radial-gradient(90% 90% at 85% 85%, hsl(var(--foreground) / 0.04), transparent 58%)',
               }}
             />
             <div className="relative" style={{ transform: 'rotate(180deg)' }}>
               <p className="mb-2 inline-flex items-center gap-2 text-xl font-semibold tracking-tight">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-primary/25 bg-primary/10">
-                  <Info className="h-4 w-4 text-primary" />
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand/30 bg-brand/15">
+                  <Info className="h-4 w-4 text-brand" />
                 </span>
                 <span>Important Note</span>
               </p>
@@ -96,6 +97,7 @@ export default function ContactPageClient() {
             </div>
           </div>
           </div>
+          */}
 
           <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
             <div className="grid items-start gap-8 lg:grid-cols-[1fr_auto_1fr] lg:gap-10">
@@ -108,13 +110,13 @@ export default function ContactPageClient() {
               >
                 <div>
                   <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-                    Start a
-                    <span className="mt-1 block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
-                      Project
+                    Send a
+                    <span className="mt-1 block text-foreground">
+                      project request
                     </span>
                   </h1>
                   <p className="text-lg text-muted-foreground leading-relaxed md:text-xl">
-                    A few quick taps and your details. I typically respond within 24 hours.
+                    Answer a few short questions about what you need, leave your contact details, and I&apos;ll reply promptly.
                   </p>
                 </div>
 
@@ -136,7 +138,7 @@ export default function ContactPageClient() {
                 <div>
                   <h2 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
                     Get In
-                    <span className="mt-1 block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+                    <span className="mt-1 block text-foreground">
                       Touch
                     </span>
                   </h2>
@@ -155,14 +157,14 @@ export default function ContactPageClient() {
                       viewport={{ once: true }}
                       className="flex items-center gap-4 p-4 rounded-lg border border-white/10 bg-background/30 hover:bg-background/45 transition-colors backdrop-blur-sm"
                     >
-                      <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                        <info.icon className="h-6 w-6 text-primary" />
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-brand/15">
+                        <info.icon className="h-6 w-6 text-brand" />
                       </div>
                       <div>
                         <p className="font-medium">{info.label}</p>
                         <a
                           href={info.href}
-                          className="text-muted-foreground hover:text-primary transition-colors"
+                          className="text-muted-foreground hover:text-foreground transition-colors"
                         >
                           {info.value}
                         </a>
@@ -207,10 +209,10 @@ export default function ContactPageClient() {
             className="text-center max-w-3xl mx-auto"
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Start Your Project?
+              Prefer email or LinkedIn?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Let's discuss your ideas and create something amazing together.
+              Reach out directly if you already know what you need, or use the form above for a structured brief.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">

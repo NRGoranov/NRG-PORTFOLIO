@@ -1,10 +1,11 @@
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowLeft, ExternalLink, Github, Star, Users, Zap, Calendar } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Star, Users, Zap, Calendar } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { projects } from '@/data/projects'
+import { projectLiveCtaLabel } from '@/types/project'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -73,7 +74,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
             />
             {project.featured && (
               <div className="absolute top-4 left-4">
-                <Badge variant="secondary" className="bg-primary/90 text-primary-foreground">
+                <Badge className="border-transparent bg-brand text-brand-foreground hover:bg-brand/90">
                   Featured
                 </Badge>
               </div>
@@ -114,24 +115,16 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               ))}
             </div>
 
-            <div className="flex flex-wrap gap-4">
-              {project.liveUrl && (
+            {project.liveUrl ? (
+              <div className="flex flex-wrap gap-4">
                 <Button asChild size="lg">
                   <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="h-4 w-4 mr-2" />
-                    Live Demo
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    {projectLiveCtaLabel(project)}
                   </Link>
                 </Button>
-              )}
-              {project.sourceUrl && (
-                <Button asChild variant="outline" size="lg">
-                  <Link href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-                    <Github className="h-4 w-4 mr-2" />
-                    View Code
-                  </Link>
-                </Button>
-              )}
-            </div>
+              </div>
+            ) : null}
           </div>
         </div>
 
@@ -180,7 +173,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
           </div>
 
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             {/* Tech Stack */}
             <Card className="border-white/10 bg-background/30 backdrop-blur-xl">
               <CardHeader>
@@ -233,21 +226,35 @@ export default function ProjectPage({ params }: ProjectPageProps) {
               </CardHeader>
               <CardContent className="space-y-4">
                 {prevProject && (
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-2">Previous</p>
-                    <Button asChild variant="outline" size="sm" className="w-full justify-start">
-                      <Link href={`/projects/${prevProject.slug}`}>
-                        {prevProject.title}
+                  <div className="min-w-0">
+                    <p className="mb-2 text-sm text-muted-foreground">Previous</p>
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="w-full min-w-0 justify-start overflow-hidden"
+                    >
+                      <Link href={`/projects/${prevProject.slug}`} title={prevProject.title}>
+                        <span className="min-w-0 flex-1 truncate text-left">
+                          {prevProject.title}
+                        </span>
                       </Link>
                     </Button>
                   </div>
                 )}
                 {nextProject && (
-                  <div>
-                    <p className="text-sm text-muted-foreground mb-2">Next</p>
-                    <Button asChild variant="outline" size="sm" className="w-full justify-start">
-                      <Link href={`/projects/${nextProject.slug}`}>
-                        {nextProject.title}
+                  <div className="min-w-0">
+                    <p className="mb-2 text-sm text-muted-foreground">Next</p>
+                    <Button
+                      asChild
+                      variant="outline"
+                      size="sm"
+                      className="w-full min-w-0 justify-start overflow-hidden"
+                    >
+                      <Link href={`/projects/${nextProject.slug}`} title={nextProject.title}>
+                        <span className="min-w-0 flex-1 truncate text-left">
+                          {nextProject.title}
+                        </span>
                       </Link>
                     </Button>
                   </div>

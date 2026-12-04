@@ -7,7 +7,7 @@
  * - Online store: from €3,500
  * - Web app or CRM: from €10,000
  * - Redesign: from €2,000, depending on complexity and number of pages
- * Monthly maintenance (see `maintenance`) applies to business websites, online stores and web apps.
+ * Monthly maintenance (see `maintenance`) is offered for every project type.
  */
 export type Price = {
   /** Published "from" price in EUR. Also used as schema.org minPrice. `null` = by inquiry. */
@@ -42,7 +42,7 @@ export const services: Service[] = [
   {
     id: 'landing',
     name: 'Landing page',
-    summary: 'One focused page that explains your offer and turns visitors into enquiries. No backend to maintain.',
+    summary: 'One focused page that explains your offer and turns visitors into enquiries.',
     includes: [
       'Custom design for desktop and mobile',
       'Contact form with spam protection and email receipts',
@@ -51,6 +51,7 @@ export const services: Service[] = [
     ],
     price: { from: 2000 },
     unit: 'per project',
+    maintained: true,
     leadProject: 'website',
     leadStage: 'scratch',
   },
@@ -111,6 +112,7 @@ export const services: Service[] = [
     ],
     price: { from: 2000, note: 'depending on complexity and number of pages' },
     unit: 'per project',
+    maintained: true,
     leadStage: 'redesign',
   },
 ]
@@ -126,9 +128,8 @@ export function formatPrice(price: Price): string {
 }
 
 /**
- * Monthly maintenance for business websites, online stores and web apps.
- * The plan grows with the project: bigger projects need a higher tier, so only
- * Essential has a published starting price.
+ * Monthly maintenance — offered for every project type.
+ * Only Essential has a published starting price; higher tiers are sized to the project.
  */
 export type MaintenanceTierId = 'essential' | 'business' | 'business-plus'
 
@@ -140,9 +141,8 @@ export type MaintenanceRow = {
 
 export const maintenance = {
   appliesTo: services.filter((s) => s.maintained).map((s) => s.id),
-  availability: 'Available for business websites, online stores and web apps or CRMs.',
-  intro:
-    'Business websites, online stores and web apps keep working because someone looks after them. Pick the plan that matches the size of your project: the bigger the project, the more the plan covers.',
+  availability: 'Available for every project.',
+  intro: 'Optional monthly plans so your site stays updated and looked after. Pick the plan that matches the size of your project.',
   tiers: [
     {
       id: 'essential',
@@ -197,16 +197,15 @@ export const fixes = {
     { title: 'Invisible on Google', body: 'Missing titles, descriptions, sitemaps and structured data.' },
     { title: 'Ugly link previews', body: 'Links shared in chats and social apps with no image, the wrong title or the Vercel address.' },
     { title: 'Broken on mobile', body: 'Overflowing layouts, tiny tap targets and menus that do not open.' },
-    { title: 'Outdated stack', body: 'Old frameworks and dependencies that make every small change risky.' },
+    { title: 'Outdated technologies', body: 'Old frameworks and dependencies that make every small change risky.' },
   ],
 }
 
-/** Price mirrors the NRG CRM repo (apps/web/src/lib/pricing-plans.ts, Standard plan). */
+/** NRG CRM — published starting price (excl. VAT). */
 export const crmOffer = {
   name: 'NRG CRM',
-  priceFrom: 390,
-  unit: 'per month, per venue, excl. VAT',
+  eyebrow: 'Premium restaurant service',
+  priceFrom: 890,
+  unit: 'per month',
   url: 'https://app.nrgtrw.com/pricing',
-  summary:
-    'Every guest message in one inbox, an AI assistant that answers routine questions day and night, and a guest list that remembers your regulars.',
-}
+} as const

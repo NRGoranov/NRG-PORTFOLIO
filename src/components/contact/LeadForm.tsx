@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Check, CheckCircle, Mail, MessageSquare, Phone, RotateCcw, Send } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle, Mail, MessageSquare, Phone, RotateCcw, Send } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -204,14 +204,18 @@ export default function LeadForm() {
   const optionClass = (selected: boolean) =>
     cn(
       'group flex w-full items-center gap-4 rounded-lg border p-4 text-left backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ring-offset-background',
-      selected ? 'border-primary/60 bg-primary/15' : 'border-white/10 bg-background/30 hover:border-primary/40 hover:bg-background/45'
+      selected
+        ? 'border-foreground/35 bg-secondary'
+        : 'border-white/10 bg-background/30 hover:border-foreground/25 hover:bg-background/45'
     )
 
   const radioDot = (selected: boolean) => (
     <span
       className={cn(
         'flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors',
-        selected ? 'border-primary bg-primary text-primary-foreground' : 'border-white/20 group-hover:border-primary/50'
+        selected
+          ? 'border-foreground bg-foreground text-background'
+          : 'border-white/20 group-hover:border-foreground/40'
       )}
     >
       {selected ? <Check className="h-3.5 w-3.5" /> : null}
@@ -312,8 +316,7 @@ export default function LeadForm() {
                           <span className="block text-sm text-muted-foreground">{option.description}</span>
                         ) : null}
                       </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
-                    </button>
+</button>
                   )
                 })}
               </div>
@@ -355,11 +358,11 @@ export default function LeadForm() {
                     >
                       <span className="flex items-center gap-3">
                         {radioDot(selected)}
-                        <Icon className="h-4 w-4 text-primary sm:hidden" />
+                        <Icon className="h-4 w-4 text-foreground sm:hidden" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="flex items-center gap-2 font-medium">
-                          <Icon className="hidden h-4 w-4 text-primary sm:inline" />
+                          <Icon className="hidden h-4 w-4 text-foreground sm:inline" />
                           {option.label}
                         </span>
                         <span className="block text-sm text-muted-foreground">{option.description}</span>
@@ -426,8 +429,8 @@ export default function LeadForm() {
                                 className={cn(
                                   'rounded-lg border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                                   selected
-                                    ? 'border-primary/60 bg-primary/15'
-                                    : 'border-white/10 bg-background/30 hover:border-primary/40 hover:bg-background/45'
+                                    ? 'border-foreground/35 bg-secondary'
+                                    : 'border-white/10 bg-background/30 hover:border-foreground/25 hover:bg-background/45'
                                 )}
                               >
                                 <span className="block font-medium">{time.label}</span>
@@ -450,7 +453,6 @@ export default function LeadForm() {
 
               <Button type="submit" size="lg" className="w-full" disabled={!method}>
                 Continue
-                <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </motion.form>
           ) : (

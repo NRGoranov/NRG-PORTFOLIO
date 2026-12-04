@@ -19,13 +19,13 @@ export function InterestCollectionsSection() {
         >
           <div className="mb-4 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1 text-xs uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+              <Sparkles className="h-3.5 w-3.5 text-brand" />
               Community vote
             </span>
           </div>
           <h2 className="text-2xl font-semibold md:text-3xl">
             Vote to bring these{' '}
-            <span className="bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+            <span className="text-foreground">
               to life
             </span>
           </h2>
@@ -51,7 +51,7 @@ export function InterestCollectionsSection() {
                 transition={{ duration: 0.5, delay: collectionIndex * 0.05 }}
               >
                 <div className="mb-8 text-center md:text-left">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-primary/80">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-muted-foreground">
                     Collection {String(collectionIndex + 1).padStart(2, '0')}
                   </p>
                   <h3 className="mt-2 text-xl font-semibold md:text-2xl">{collection.title}</h3>

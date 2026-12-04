@@ -103,14 +103,14 @@ export default function ClothingWishlistAdminPage() {
                 Admin view for {itemTitle} drop notifications.
               </p>
               <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1 text-sm text-muted-foreground">
-                <Users className="h-4 w-4 text-primary" />
+                <Users className="h-4 w-4 text-foreground" />
                 {count} {count === 1 ? 'person' : 'people'} on the list
               </p>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-background/20 p-5">
               <div className="mb-4 flex items-center gap-2">
-                <Lock className="h-4 w-4 text-primary" />
+                <Lock className="h-4 w-4 text-foreground" />
                 <h2 className="text-lg font-semibold">Subscriber list</h2>
               </div>
 

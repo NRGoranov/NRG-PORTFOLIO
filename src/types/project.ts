@@ -11,6 +11,8 @@ export const ProjectSchema = z.object({
   stack: z.array(z.string()).min(1, 'At least one stack item is required'),
   liveUrl: z.string().url().optional(),
   sourceUrl: z.string().url().optional(),
+  /** True for client-shipped production sites; omit/false for demos listed for sale. */
+  shipped: z.boolean().optional(),
   coverImage: z.string().min(1, 'Cover image is required'),
   gallery: z.array(z.string()).optional(),
   featured: z.boolean().default(false),
@@ -23,3 +25,7 @@ export const ProjectSchema = z.object({
 })
 
 export type Project = z.infer<typeof ProjectSchema>
+
+export function projectLiveCtaLabel(project: Pick<Project, 'shipped'>): 'Live Site' | 'Live Demo' {
+  return project.shipped ? 'Live Site' : 'Live Demo'
+}

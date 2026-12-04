@@ -42,16 +42,17 @@ export function BackToTopButton() {
       tabIndex={isVisible ? 0 : -1}
       onClick={handleBackToTop}
       className={[
-        'fixed bottom-6 right-6 z-50 h-11 w-11 rounded-full',
+        // Size/position matched to the NRG chat FAB (widget.js uses right/bottom: 16px).
+        'fixed bottom-4 right-4 z-50 h-11 w-11 rounded-full',
         'border border-white/15 bg-background/60 text-foreground shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-xl',
-        'hover:-translate-y-0.5 hover:border-primary/50 hover:bg-primary/15 hover:text-primary',
+        'hover:-translate-y-0.5 hover:border-foreground/30 hover:bg-secondary hover:text-foreground',
         'transition-[opacity,transform,color,background-color,border-color] duration-200 ease-out',
         isVisible
           ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
           : 'pointer-events-none translate-y-3 scale-95 opacity-0',
       ].join(' ')}
     >
-      <ChevronUp className="h-5 w-5 drop-shadow-[0_0_8px_hsl(var(--primary)/0.35)]" />
+      <ChevronUp className="h-5 w-5" />
     </Button>
   )
 }

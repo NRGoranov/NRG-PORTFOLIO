@@ -22,13 +22,13 @@ export default function ClothingPageClient() {
             >
               <div className="flex justify-center">
                 <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background/40 px-3 py-1 text-xs uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
-                  <Sparkles className="h-3.5 w-3.5 text-primary" />
+                  <Sparkles className="h-3.5 w-3.5 text-brand" />
                   NRG Apparel
                 </span>
               </div>
               <h1 className="relative z-10 overflow-visible font-display text-4xl font-bold leading-[1.2] tracking-tight md:text-5xl">
                 Clothin<span className="font-sans font-bold">g</span>{' '}
-                <span className="bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+                <span className="text-foreground">
                   Lab
                 </span>
               </h1>

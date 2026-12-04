@@ -128,7 +128,7 @@ export function MobileNavWheel({
                 'group flex min-h-12 w-full items-center justify-between rounded-2xl border px-4 py-3.5 transition-[color,background-color,border-color] duration-200 ease-out',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
                 selected
-                  ? 'border-primary/25 bg-primary/[0.07] text-primary'
+                  ? 'border-foreground/20 bg-secondary/60 text-foreground'
                   : 'border-transparent text-foreground/90 hover:border-white/10 hover:bg-white/[0.03]',
               )}
             >
@@ -142,7 +142,7 @@ export function MobileNavWheel({
                 className={cn(
                   'h-4 w-4 shrink-0 transition-transform duration-200 ease-out',
                   selected
-                    ? 'text-primary/80'
+                    ? 'text-muted-foreground'
                     : 'text-muted-foreground/40 group-hover:translate-x-0.5 group-hover:text-muted-foreground',
                 )}
               />

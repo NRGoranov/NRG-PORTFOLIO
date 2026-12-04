@@ -19,6 +19,7 @@ export function generateMetadata({ params }: ClothingDetailPageProps) {
     title: item.name,
     description: item.teaser,
     path: `/clothing/${item.slug}`,
+    index: false,
   })
 }
 

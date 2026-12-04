@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Check, Code2, Globe, LayoutTemplate, RefreshCw, ShoppingBag, Wrench } from 'lucide-react'
+import { Check, Code2, Globe, Hammer, LayoutTemplate, RefreshCw, ShoppingBag, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { JsonLd } from '@/components/site/JsonLd'
 import { FaqList } from '@/components/services/FaqList'
@@ -52,7 +52,7 @@ const serviceJsonLd = {
         itemOffered: {
           '@type': 'Service',
           name: `${t.name} maintenance`,
-          description: `${t.summary} Monthly maintenance for business websites, online stores and web apps.`,
+          description: `${t.summary} Monthly maintenance available for every project.`,
         },
         priceCurrency: 'EUR',
         ...(t.priceFrom != null
@@ -86,18 +86,11 @@ export default function ServicesPage() {
 
       <section className="py-20 lg:py-28">
         <div className="container">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Services &amp; pricing</p>
-            <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-6xl" style={{ lineHeight: 1.1 }}>
-              What I build,{' '}
-              <span className="bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
-                what I fix
-              </span>
-              .
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
-              Pricing follows the scope: landing pages start at €2,000, business websites run €2,000–€3,500+, online stores start at €3,500, and web apps and CRMs start at €10,000. You get a written quote before work starts.
-            </p>
+          <div className="mx-auto max-w-6xl">
+            <div className="flex items-center gap-3 text-brand">
+              <Hammer className="h-5 w-5" aria-hidden="true" />
+              <h1 className="text-sm font-semibold uppercase tracking-[0.2em]">What I build</h1>
+            </div>
           </div>
 
           <ul className="mx-auto mt-14 grid max-w-6xl gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -105,7 +98,7 @@ export default function ServicesPage() {
               const Icon = ICONS[s.id] ?? Globe
               return (
                 <li key={s.id} id={s.id} className="glass-panel flex scroll-mt-28 flex-col p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/25">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-foreground ring-1 ring-brand/20">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
                   <h2 className="mt-6 text-2xl font-bold">{s.name}</h2>
@@ -114,23 +107,20 @@ export default function ServicesPage() {
                     <PriceTag price={s.price} unit={s.unit} />
                   </div>
                   {s.maintained ? (
-                    <a href="#maintenance" className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/20">
+                    <a href="#maintenance" className="mt-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-foreground/20 bg-secondary px-3 py-1 text-xs font-medium text-foreground hover:bg-secondary">
                       Maintenance plans available
                     </a>
                   ) : null}
                   <ul className="mt-6 flex-1 space-y-3 text-sm">
                     {s.includes.map((item) => (
                       <li key={item} className="flex gap-3">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-foreground" aria-hidden="true" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                   <Button asChild className="mt-8 w-full sm:w-auto" size="lg">
-                    <Link href={contactHref(s.leadProject, s.leadStage)}>
-                      Get a quote
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
+                    <Link href={contactHref(s.leadProject, s.leadStage)}>Get a quote</Link>
                   </Button>
                 </li>
               )
@@ -146,7 +136,7 @@ export default function ServicesPage() {
           <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
             <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <div className="flex items-center gap-3 text-primary">
+                <div className="flex items-center gap-3 text-brand">
                   <Wrench className="h-5 w-5" aria-hidden="true" />
                   <p className="text-sm font-semibold uppercase tracking-[0.2em]">What I fix</p>
                 </div>
@@ -164,11 +154,8 @@ export default function ServicesPage() {
                 </li>
               ))}
             </ul>
-            <Button asChild variant="outline" size="lg" className="mt-10">
-              <Link href={contactHref(undefined, 'improve')}>
-                Tell me what is broken
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+            <Button asChild size="lg" className="mt-10">
+              <Link href={contactHref(undefined, 'improve')}>Tell me what is broken</Link>
             </Button>
           </div>
         </div>
@@ -176,20 +163,19 @@ export default function ServicesPage() {
 
       <section className="py-16 lg:py-24" aria-labelledby="crm-heading">
         <div className="container">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl border border-primary/30 bg-primary/[0.07] p-8 backdrop-blur-xl md:flex-row md:items-center md:justify-between md:p-12">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 rounded-3xl border border-foreground/20 bg-secondary/60 p-8 backdrop-blur-xl md:flex-row md:items-center md:justify-between md:p-12">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">For restaurants &amp; service businesses</p>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">{crmOffer.eyebrow}</p>
               <h2 id="crm-heading" className="mt-3 text-3xl font-bold">{crmOffer.name}</h2>
-              <p className="mt-3 text-muted-foreground">{crmOffer.summary}</p>
               <p className="mt-4 font-semibold">
-                From €{crmOffer.priceFrom.toLocaleString('en-GB')} <span className="font-normal text-muted-foreground">{crmOffer.unit}</span>
+                From €{crmOffer.priceFrom.toLocaleString('en-GB')}{' '}
+                <span className="font-normal text-muted-foreground">{crmOffer.unit}</span>
               </p>
             </div>
             <Button asChild size="lg">
               <a href={crmOffer.url} target="_blank" rel="noopener noreferrer">
                 See CRM plans
                 <span className="sr-only"> (opens in a new tab)</span>
-                <ArrowRight className="ml-2 h-4 w-4" />
               </a>
             </Button>
           </div>
@@ -203,8 +189,8 @@ export default function ServicesPage() {
             <div className="mt-8">
               <FaqList items={faqs.slice(0, 4)} />
             </div>
-            <Link href="/faq" className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-primary hover:underline">
-              All questions <ArrowRight className="h-4 w-4" />
+            <Link href="/faq" className="mt-6 inline-flex min-h-11 items-center gap-2 font-medium text-foreground hover:underline">
+              All questions
             </Link>
           </div>
         </div>

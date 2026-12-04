@@ -1,6 +1,6 @@
 /**
  * Content-Security-Policy for the portfolio.
- * Scripts: nonce + 'strict-dynamic' (Next chunks, the favicon theme script, next-themes, and scripts
+ * Scripts: nonce + 'strict-dynamic' (Next chunks, the favicon theme script, chat widget, and scripts
  * they load such as Vercel Analytics and Cloudflare Turnstile). Styles keep 'unsafe-inline' because
  * framer-motion and next/font write inline styles.
  */

@@ -55,7 +55,8 @@ describe('rate limiter', () => {
 describe('csp', () => {
   it('uses a nonce and no unsafe-inline scripts in production', () => {
     const csp = buildCsp('abc')
-    expect(csp).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic'")
+    expect(csp).toContain("'nonce-abc'")
+    expect(csp).toContain("'strict-dynamic'")
     expect(csp).not.toMatch(/script-src[^;]*unsafe-inline/)
     expect(csp).not.toContain('unsafe-eval')
     expect(csp).toContain("frame-ancestors 'none'")

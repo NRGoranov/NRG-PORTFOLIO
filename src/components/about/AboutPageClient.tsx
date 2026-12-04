@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Sigil } from '@/components/site/Sigil'
-import { ArrowRight, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, Download } from 'lucide-react'
+import { Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, Download } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
@@ -13,7 +13,7 @@ export default function AboutPageClient() {
       year: '2024',
       title: 'Full-Stack Developer',
       company: 'Freelance & Personal Projects',
-      description: 'Building modern web applications and exploring cutting-edge technologies through personal projects.',
+      description: 'Building modern web applications and learning through personal projects and client work.',
       technologies: ['Next.js', 'TypeScript', 'React', 'Node.js']
     },
     {
@@ -68,8 +68,8 @@ export default function AboutPageClient() {
               className="text-center space-y-10 relative z-10"
             >
               <div className="flex justify-center relative z-0">
-                <div className="h-32 w-32 rounded-full bg-gradient-to-r from-primary to-primary/70 flex items-center justify-center relative z-0">
-                  <Sigil className="h-24 text-primary-foreground" />
+                <div className="h-32 w-32 rounded-full bg-secondary flex items-center justify-center relative z-0">
+                  <Sigil className="h-24 text-foreground" />
                   <span className="sr-only">NRG</span>
                 </div>
               </div>
@@ -78,7 +78,7 @@ export default function AboutPageClient() {
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight relative z-30" style={{ lineHeight: "1.1" }}>
                   About<br/>
                   <span
-                    className="block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent relative z-30"
+                    className="block text-foreground relative z-30"
                     style={{ position: "relative", zIndex: 30, lineHeight: "1.1", paddingBottom: "0.1em", display: "inline-block" }}
                   >
                     Nikolay Goranov
@@ -105,11 +105,8 @@ export default function AboutPageClient() {
                     Let's Connect
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg" className="text-base">
-                  <Link href="/projects">
-                    View My Work
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
+                <Button asChild size="lg" className="text-base">
+                  <Link href="/projects">View My Work</Link>
                 </Button>
               </div>
             </motion.div>
@@ -137,9 +134,8 @@ export default function AboutPageClient() {
                 </p>
                 
                 <p>
-                  I specialize in creating modern, scalable web applications using cutting-edge technologies 
-                  like Next.js, TypeScript, and React. My approach combines technical excellence with 
-                  user-centered design to deliver solutions that not only meet requirements but exceed expectations.
+                  I specialize in modern, scalable web applications with Next.js, TypeScript, and React.
+                  The work focuses on clear requirements, maintainable code, and a result that holds up in use.
                 </p>
                 
                 <p>
@@ -201,7 +197,7 @@ export default function AboutPageClient() {
                         <h3 className="text-xl font-semibold">{job.title}</h3>
                         <span className="text-sm text-foreground/90">{job.year}</span>
                       </div>
-                      <p className="text-primary font-medium">{job.company}</p>
+                      <p className="text-foreground font-medium">{job.company}</p>
                       <p className="text-muted-foreground">{job.description}</p>
                       
                       <div className="flex flex-wrap gap-2 mt-3">
@@ -255,8 +251,8 @@ export default function AboutPageClient() {
                 viewport={{ once: true }}
                 className="text-center space-y-4"
               >
-                <div className="h-16 w-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                  <value.icon className="h-8 w-8 text-primary" />
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand/15">
+                  <value.icon className="h-8 w-8 text-brand" />
                 </div>
                 <h3 className="text-xl font-semibold">{value.title}</h3>
                 <p className="text-muted-foreground">{value.description}</p>
@@ -292,11 +288,8 @@ export default function AboutPageClient() {
                   Get In Touch
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="text-base">
-                <Link href="/projects">
-                  View My Work
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+              <Button asChild size="lg" className="text-base">
+                <Link href="/projects">View My Work</Link>
               </Button>
             </div>
           </motion.div>

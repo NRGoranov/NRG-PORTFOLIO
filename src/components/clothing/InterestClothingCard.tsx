@@ -50,7 +50,7 @@ export function InterestClothingCard({ item, index = 0 }: InterestClothingCardPr
         className={cn(
           'relative cursor-pointer overflow-hidden rounded-2xl border border-white/10',
           'bg-background/30 shadow-xl backdrop-blur-xl transition-all duration-300',
-          'hover:border-white/20 hover:bg-background/40 hover:shadow-2xl hover:shadow-primary/5',
+          'hover:border-white/20 hover:bg-background/40 hover:shadow-2xl hover:shadow-foreground/5',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         )}
       >
@@ -104,7 +104,7 @@ export function InterestClothingCard({ item, index = 0 }: InterestClothingCardPr
                   }}
                   className={cn(
                     'h-6 w-6 rounded-full border-2 transition-transform duration-200 hover:scale-110',
-                    colorIndex === selectedColorIndex ? 'border-primary scale-110' : 'border-white/20',
+                    colorIndex === selectedColorIndex ? 'border-foreground scale-110' : 'border-white/20',
                     clothingSwatchNeedsLightBorder(color.name) &&
                       colorIndex !== selectedColorIndex &&
                       'border-white/35',
@@ -121,7 +121,7 @@ export function InterestClothingCard({ item, index = 0 }: InterestClothingCardPr
             <Link
               href={`/clothing/${item.slug}`}
               onClick={(e) => e.stopPropagation()}
-              className="text-xs text-primary hover:underline"
+              className="text-xs text-foreground hover:underline"
             >
               View details
             </Link>

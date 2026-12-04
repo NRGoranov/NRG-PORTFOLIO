@@ -101,7 +101,7 @@ export function ClothingDetailView({ item }: ClothingDetailViewProps) {
               </div>
 
               <h1 className="text-3xl font-bold tracking-tight md:text-4xl">{item.name}</h1>
-              <p className="mt-2 text-lg font-medium text-primary">{item.priceLabel}</p>
+              <p className="mt-2 text-lg font-medium text-foreground">{item.priceLabel}</p>
               <p className="mt-4 text-muted-foreground">{item.description}</p>
 
               <div className="mt-8 space-y-6">
@@ -117,7 +117,7 @@ export function ClothingDetailView({ item }: ClothingDetailViewProps) {
                         className={cn(
                           'flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs transition-all',
                           index === selectedColorIndex
-                            ? 'border-primary bg-primary/10 text-foreground'
+                            ? 'border-foreground bg-secondary text-foreground'
                             : 'border-white/15 bg-background/30 text-muted-foreground hover:border-white/25',
                         )}
                       >
@@ -148,7 +148,7 @@ export function ClothingDetailView({ item }: ClothingDetailViewProps) {
                         className={cn(
                           'min-w-[3rem] rounded-xl border px-4 py-2 text-sm font-medium transition-all',
                           selectedSize === size
-                            ? 'border-primary bg-primary/10'
+                            ? 'border-foreground bg-secondary'
                             : 'border-white/15 bg-background/30 text-muted-foreground hover:border-white/25 hover:text-foreground',
                         )}
                       >

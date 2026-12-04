@@ -13,6 +13,7 @@ import type { Project } from '../types/project'
   stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
   liveUrl: 'https://project-demo.vercel.app',
   sourceUrl: 'https://github.com/username/project',
+  shipped: false, // true → "Live Site"; false/omit → "Live Demo" (for-sale demos)
   coverImage: '/covers/project-cover.jpg',
   gallery: ['/covers/project-1.jpg', '/covers/project-2.jpg'],
   featured: true,
@@ -61,6 +62,7 @@ An inquiry-first catalogue in Bulgarian, with category browsing, product detail 
     year: 2026,
     role: 'Full Stack Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Zod', 'Framer Motion', 'Nodemailer'],
+    shipped: true,
     coverImage: '/covers/clever-solution-cover.png',
     gallery: [
       '/covers/clever-solution-kitchen.png',
@@ -100,6 +102,7 @@ A minimal, elegant presentation focused on craftsmanship, model storytelling, an
     role: 'Frontend Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
     liveUrl: 'https://www.gola-handcrafted.eu',
+    shipped: true,
     coverImage: '/covers/gola-handcrafted4K4-3.jpeg',
     gallery: [
       '/covers/gola-handcrafted-gallery-1.png',

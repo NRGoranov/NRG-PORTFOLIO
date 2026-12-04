@@ -4,9 +4,7 @@ export function ContactPageSkeleton() {
   return (
     <SkeletonPage label="Loading contact">
       <section className="pb-20 pt-24 lg:pb-28 lg:pt-32">
-        <div className="container space-y-8">
-          <Skeleton className="mx-auto h-24 w-full max-w-3xl rounded-[2rem]" />
-
+        <div className="container">
           <SkeletonGlass className="mx-auto max-w-6xl p-8 md:p-12">
             <div className="grid gap-8 lg:grid-cols-2 lg:gap-10">
               <div className="space-y-5">

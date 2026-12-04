@@ -5,8 +5,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { ExternalLink, Github, Star, Users, Zap } from 'lucide-react'
-import { Project } from '@/types/project'
+import { ExternalLink, Star, Users, Zap } from 'lucide-react'
+import { Project, projectLiveCtaLabel } from '@/types/project'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
@@ -44,7 +44,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       whileHover={{ y: -4 }}
-      className="group"
+      className="group h-full"
     >
       <Card
         role="link"
@@ -52,11 +52,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
         aria-label={`Open ${project.title} project details`}
         onClick={handleCardClick}
         onKeyDown={handleCardKeyDown}
-        className="cursor-pointer overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-primary/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="flex h-full cursor-pointer flex-col overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
           {!imageLoaded && (
-            <div className="absolute inset-0 bg-muted animate-pulse" />
+            <div className="absolute inset-0 animate-pulse bg-muted" />
           )}
           <Image
             src={project.coverImage}
@@ -69,96 +69,80 @@ export function ProjectCard({ project }: ProjectCardProps) {
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
           {project.featured && (
-            <div className="absolute top-3 left-3">
-              <Badge variant="secondary" className="bg-primary/90 text-primary-foreground">
+            <div className="absolute left-3 top-3">
+              <Badge className="border-transparent bg-brand text-brand-foreground hover:bg-brand/90">
                 Featured
               </Badge>
             </div>
           )}
           {project.metrics?.lighthousePerf && (
-            <div className="absolute top-3 right-3">
+            <div className="absolute right-3 top-3">
               <Badge variant="outline" className="bg-background/90">
-                <Zap className="w-3 h-3 mr-1" />
+                <Zap className="mr-1 h-3 w-3" />
                 {project.metrics.lighthousePerf}
               </Badge>
             </div>
           )}
         </div>
 
-        <CardContent className="p-6">
-          <div className="space-y-3">
-            <div className="flex items-start justify-between">
-              <h3 className="text-xl font-semibold leading-tight group-hover:text-primary transition-colors">
-                {project.title}
-              </h3>
-              <span className="text-sm text-foreground/90 font-mono">
-                {project.year}
-              </span>
-            </div>
+        <CardContent className="flex flex-1 flex-col p-6">
+          <div className="flex min-h-[1.75rem] items-start justify-between gap-3">
+            <h3 className="line-clamp-1 text-xl font-semibold leading-tight transition-colors group-hover:text-foreground">
+              {project.title}
+            </h3>
+            <span className="shrink-0 font-mono text-sm text-foreground/90">
+              {project.year}
+            </span>
+          </div>
 
-            <p className="text-sm text-foreground/90 line-clamp-2">
-              {project.shortDescription}
-            </p>
+          <p className="mt-3 min-h-[2.5rem] text-sm text-foreground/90 line-clamp-2">
+            {project.shortDescription}
+          </p>
 
-            <div className="flex flex-wrap gap-1.5">
-              {project.tags.slice(0, 3).map((tag) => (
-                <Badge
-                  key={tag}
-                  variant="secondary"
-                  className="text-xs bg-secondary/50 hover:bg-secondary/70 transition-colors"
-                >
-                  {tag}
-                </Badge>
-              ))}
-              {project.tags.length > 3 && (
-                <Badge variant="outline" className="text-xs">
-                  +{project.tags.length - 3}
-                </Badge>
-              )}
-            </div>
+          <div
+            className="project-card-tags mt-3 flex gap-1.5 overflow-x-auto overscroll-x-contain"
+            onClick={(event) => event.stopPropagation()}
+            onKeyDown={(event) => event.stopPropagation()}
+          >
+            {project.tags.map((tag) => (
+              <Badge
+                key={tag}
+                variant="secondary"
+                className="shrink-0 whitespace-nowrap bg-secondary/50 text-xs transition-colors hover:bg-secondary/70"
+              >
+                {tag}
+              </Badge>
+            ))}
+          </div>
 
-            {project.metrics && (
-              <div className="flex items-center gap-4 text-xs text-foreground/90">
-                {project.metrics.users && (
-                  <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
-                    <Users className="w-3 h-3" />
-                    {project.metrics.users}
-                  </div>
-                )}
-                {project.metrics.stars && (
-                  <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
-                    <Star className="w-3 h-3" />
-                    {project.metrics.stars}
-                  </div>
-                )}
+          <div className="mt-3 flex min-h-[1rem] items-center gap-4 text-xs text-foreground/90">
+            {project.metrics?.users ? (
+              <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
+                <Users className="h-3 w-3" />
+                {project.metrics.users}
               </div>
-            )}
+            ) : null}
+            {project.metrics?.stars ? (
+              <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
+                <Star className="h-3 w-3" />
+                {project.metrics.stars}
+              </div>
+            ) : null}
           </div>
         </CardContent>
 
-        <CardFooter className="p-6 pt-0">
+        <CardFooter className="mt-auto p-6 pt-0">
           <div className="flex w-full gap-2">
-            {project.liveUrl && (
-              <Button asChild variant="default" size="sm" className="flex-1">
+            {project.liveUrl ? (
+              <Button asChild variant="default" size="sm" className="w-full">
                 <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Live Demo
+                  <ExternalLink className="mr-2 h-4 w-4" />
+                  {projectLiveCtaLabel(project)}
                 </Link>
               </Button>
-            )}
-            {project.sourceUrl && (
-              <Button asChild variant="outline" size="sm" className="flex-1">
-                <Link href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  <Github className="w-4 h-4 mr-2" />
-                  Code
-                </Link>
-              </Button>
-            )}
-            {!project.liveUrl && !project.sourceUrl && (
+            ) : (
               <Button asChild variant="outline" size="sm" className="w-full">
-                <Link href={`/projects/${project.slug}`}>
-                  View Details
-                </Link>
+                <Link href={`/projects/${project.slug}`}>View Details</Link>
               </Button>
             )}
           </div>

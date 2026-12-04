@@ -39,14 +39,14 @@ const PAGES = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: 'Start a project in four taps.',
-    subtitle: 'Answer a few quick questions, leave an email or phone, and get a copy of your answers.',
+    title: 'Send a project request.',
+    subtitle: 'Short contact form with your request details — I reply promptly.',
     chips: ['info@nrgtrw.com'],
   },
   crm: {
-    eyebrow: 'NRG CRM',
-    title: 'CRM and AI assistant for restaurants.',
-    subtitle: crmOffer.summary,
+    eyebrow: crmOffer.eyebrow,
+    title: 'NRG CRM for restaurants.',
+    subtitle: `From €${crmOffer.priceFrom} ${crmOffer.unit}.`,
     chips: [`From €${crmOffer.priceFrom}/month`],
   },
 } as const

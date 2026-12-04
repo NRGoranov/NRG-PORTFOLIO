@@ -13,7 +13,6 @@ import {
   useScroll,
   useSpring,
   useTransform,
-  useMotionValue,
 } from 'framer-motion'
 import { Button } from '@/components/ui/button'
 import { BackgroundSettingsPanel } from '@/components/BackgroundSettingsPanel'
@@ -27,7 +26,6 @@ const navigation = [
   { name: 'Projects', href: '/projects' },
   { name: 'Services', href: '/services' },
   { name: 'FAQ', href: '/faq' },
-  { name: 'Clothing', href: '/clothing' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ]
@@ -40,9 +38,9 @@ function desktopNavLinkClass(isActive: boolean) {
   return cn(
     'relative inline-flex min-h-11 cursor-pointer items-center rounded-md px-2.5 text-sm font-medium transition-[color,background-color] duration-200 ease-out',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background',
-    'after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0.5 after:h-px after:rounded-full after:bg-primary after:transition-[transform,opacity] after:duration-200 after:ease-out after:origin-left',
+    'after:pointer-events-none after:absolute after:inset-x-2 after:bottom-0.5 after:h-px after:rounded-full after:bg-brand after:transition-[transform,opacity] after:duration-200 after:ease-out after:origin-left',
     isActive
-      ? 'text-primary after:scale-x-100 after:opacity-90'
+      ? 'text-foreground after:scale-x-100 after:opacity-90'
       : 'text-muted-foreground after:scale-x-0 after:opacity-0 hover:bg-foreground/[0.04] hover:text-foreground hover:after:scale-x-100 hover:after:opacity-80',
   )
 }
@@ -208,11 +206,11 @@ function BackgroundSettingsTrigger({
         className={cn(
           'h-11 gap-1.5 rounded-full border px-3 text-xs font-medium transition-[color,background-color,border-color] duration-200 ease-out',
           open
-            ? 'border-primary/35 bg-primary/10 text-primary'
-            : 'border-white/10 bg-background/30 text-muted-foreground hover:border-primary/25 hover:bg-primary/5 hover:text-foreground',
+            ? 'border-foreground/25 bg-secondary text-foreground'
+            : 'border-white/10 bg-background/30 text-muted-foreground hover:border-foreground/20 hover:bg-secondary/80 hover:text-foreground',
         )}
       >
-        <Sparkles className="h-3.5 w-3.5" />
+        <Sparkles className="h-3.5 w-3.5 text-brand" />
         <span className="hidden lg:inline">Background</span>
       </Button>
       {overlay}
@@ -250,23 +248,16 @@ export function Header() {
   const wrapPaddingX = useTransform(progress, [0, 1], [0, 16])
   const headerScale = useTransform(progress, [0, 1], [1, 0.94])
   const headerMaxWidth = useTransform(progress, [0, 1], ['100%', '60rem'])
-  const menuOpen = useMotionValue(0)
 
-  const borderRadius = useTransform([progress, menuOpen], ([value, menu]) => {
-    const p = Number(value)
-    const isMenuOpen = Number(menu) > 0.5
-    if (isMenuOpen && p > 0.35) return 16
-    return p * 9999
-  })
+  // Compact pill only when the menu is closed. Open menu must stay full-bleed
+  // at the viewport top — otherwise sticky + body lock + scroll shrink reads as an oval bug.
+  const borderRadius = useTransform(progress, (p) => (mobileMenuOpen ? 0 : p * 9999))
   const rowHeight = useTransform(progress, [0, 1], [72, 44])
   const rowPaddingX = useTransform(progress, [0, 1], [40, 20])
   const shadowBlur = useTransform(progress, [0, 1], [0, 16])
   const shadowAlpha = useTransform(progress, [0, 1], [0, 0.12])
   const headerShadow = useMotionTemplate`0 4px ${shadowBlur}px rgba(0, 0, 0, ${shadowAlpha})`
-
-  useEffect(() => {
-    menuOpen.set(mobileMenuOpen ? 1 : 0)
-  }, [mobileMenuOpen, menuOpen])
+  const scrollLockY = useRef(0)
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)')
@@ -285,9 +276,32 @@ export function Header() {
   }, [])
 
   useEffect(() => {
-    document.body.style.overflow = mobileMenuOpen ? 'hidden' : ''
+    const body = document.body
+    if (mobileMenuOpen) {
+      scrollLockY.current = window.scrollY
+      body.style.position = 'fixed'
+      body.style.top = `-${scrollLockY.current}px`
+      body.style.left = '0'
+      body.style.right = '0'
+      body.style.width = '100%'
+      body.style.overflow = 'hidden'
+    } else {
+      const y = scrollLockY.current
+      body.style.position = ''
+      body.style.top = ''
+      body.style.left = ''
+      body.style.right = ''
+      body.style.width = ''
+      body.style.overflow = ''
+      if (y) window.scrollTo(0, y)
+    }
     return () => {
-      document.body.style.overflow = ''
+      body.style.position = ''
+      body.style.top = ''
+      body.style.left = ''
+      body.style.right = ''
+      body.style.width = ''
+      body.style.overflow = ''
     }
   }, [mobileMenuOpen])
 
@@ -318,29 +332,55 @@ export function Header() {
   const closeMobileMenu = () => setMobileMenuOpen(false)
 
   return (
-    <motion.div
-      className="sticky top-0 z-50 w-full"
-      style={{
-        paddingTop: wrapPaddingTop,
-        paddingLeft: wrapPaddingX,
-        paddingRight: wrapPaddingX,
-      }}
-    >
+    <>
+      {/* Keeps document flow height while the open menu is fixed to the viewport. */}
+      {mobileMenuOpen ? <div className="h-[72px] md:hidden" aria-hidden /> : null}
+      <motion.div
+        className={cn(
+          'z-50 w-full',
+          mobileMenuOpen ? 'fixed inset-x-0 top-0' : 'sticky top-0 mb-1',
+        )}
+        style={
+          mobileMenuOpen
+            ? { paddingTop: 0, paddingLeft: 0, paddingRight: 0 }
+            : {
+                paddingTop: wrapPaddingTop,
+                paddingLeft: wrapPaddingX,
+                paddingRight: wrapPaddingX,
+              }
+        }
+      >
       <motion.header
         ref={headerRef}
         onPointerMove={onHeaderPointerMove}
         onPointerEnter={onHeaderPointerEnter}
         className={cn(
-          'group/header relative mx-auto w-full border-0 border-b border-b-white/10 bg-background/45 backdrop-blur-xl supports-[backdrop-filter]:bg-background/35',
-          mobileMenuOpen ? 'overflow-visible' : 'overflow-hidden',
+          'group/header relative mx-auto w-full border-0 border-b border-b-white/10',
+          mobileMenuOpen
+            ? 'overflow-visible rounded-none bg-background/45'
+            : 'overflow-hidden bg-background/45 supports-[backdrop-filter]:bg-background/35',
         )}
-        style={{
-          maxWidth: headerMaxWidth,
-          borderRadius,
-          scale: headerScale,
-          transformOrigin: 'top center',
-          boxShadow: headerShadow,
-        }}
+        style={
+          mobileMenuOpen
+            ? {
+                maxWidth: '100%',
+                borderRadius: 0,
+                scale: 1,
+                transformOrigin: 'top center',
+                boxShadow: 'none',
+                WebkitBackdropFilter: 'blur(16px) saturate(1.55) contrast(1.06) brightness(1.04)',
+                backdropFilter: 'blur(16px) saturate(1.55) contrast(1.06) brightness(1.04)',
+              }
+            : {
+                maxWidth: headerMaxWidth,
+                borderRadius,
+                scale: headerScale,
+                transformOrigin: 'top center',
+                boxShadow: headerShadow,
+                WebkitBackdropFilter: 'blur(16px) saturate(1.55) contrast(1.06) brightness(1.04)',
+                backdropFilter: 'blur(16px) saturate(1.55) contrast(1.06) brightness(1.04)',
+              }
+        }
       >
         {allowCursorSheen ? (
           <div
@@ -348,7 +388,7 @@ export function Header() {
             className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 ease-out group-hover/header:opacity-100"
             style={{
               background:
-                'radial-gradient(360px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 35%), hsl(var(--primary) / 0.08), transparent 50%)',
+                'radial-gradient(360px circle at var(--nav-glow-x, 50%) var(--nav-glow-y, 35%), hsl(var(--foreground) / 0.06), transparent 50%)',
             }}
           />
         ) : null}
@@ -388,7 +428,7 @@ export function Header() {
         {/* Mobile */}
         <motion.div
           className="relative z-[1] container flex items-center justify-between md:hidden"
-          style={{ height: rowHeight }}
+          style={{ height: mobileMenuOpen ? 72 : rowHeight }}
         >
           <LogoLink onClick={closeMobileMenu} />
 
@@ -401,8 +441,8 @@ export function Header() {
             className={cn(
               'h-11 w-11 rounded-full border transition-[color,background-color,border-color] duration-200 ease-out',
               mobileMenuOpen
-                ? 'border-primary/35 bg-primary/10 text-primary'
-                : 'border-white/10 bg-background/30 text-muted-foreground hover:border-primary/25 hover:text-foreground',
+                ? 'border-foreground/25 bg-secondary text-foreground'
+                : 'border-white/10 bg-background/30 text-muted-foreground hover:border-foreground/20 hover:text-foreground',
             )}
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -437,7 +477,7 @@ export function Header() {
                   className="glass-panel shrink-0 rounded-2xl p-4"
                 >
                   <div className="mb-3 flex items-center gap-2">
-                    <Sparkles className="h-3.5 w-3.5 text-primary" />
+                    <Sparkles className="h-3.5 w-3.5 text-brand" />
                     <p className="font-display text-sm font-semibold tracking-tight">Background</p>
                   </div>
                   <BackgroundSettingsPanel
@@ -455,6 +495,7 @@ export function Header() {
           ) : null}
         </AnimatePresence>
       </motion.header>
-    </motion.div>
+      </motion.div>
+    </>
   )
 }

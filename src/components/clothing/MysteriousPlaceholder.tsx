@@ -44,7 +44,7 @@ export function MysteriousPlaceholder({
         aria-hidden
         className={cn(
           'pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-background/30',
-          isHover && 'from-primary/20 via-transparent to-background/40',
+          isHover && 'from-secondary via-transparent to-background/40',
         )}
       />
       <div
@@ -62,7 +62,7 @@ export function MysteriousPlaceholder({
         <span
           className={cn(
             'text-5xl font-bold tracking-widest text-foreground/20',
-            isHover && 'text-primary/30',
+            isHover && 'text-muted-foreground/50',
           )}
         >
           ???
@@ -75,7 +75,7 @@ export function MysteriousPlaceholder({
       </div>
       <div
         aria-hidden
-        className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/10 blur-3xl"
+        className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-secondary blur-3xl"
       />
     </div>
   )

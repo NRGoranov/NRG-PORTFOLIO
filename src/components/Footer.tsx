@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { LogoStacked } from '@/components/site/Sigil'
-import { Github, Linkedin, Instagram, Mail, Twitter } from 'lucide-react'
+import { Github, Linkedin, Instagram, Mail } from 'lucide-react'
 
 const socialLinks = [
   { name: 'GitHub', href: 'https://github.com/NRGoranov', icon: Github },
@@ -30,7 +30,7 @@ export function Footer() {
               <LogoStacked className="h-32 text-foreground" />
             </Link>
             <p className="text-sm text-muted-foreground max-w-sm">
-              Building modern web experiences with Next.js, TypeScript, and cutting-edge technologies.
+              Websites, stores, and web apps built with Next.js, TypeScript, and related tools.
             </p>
           </div>
 
@@ -42,7 +42,7 @@ export function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {link.name}
                   </Link>
@@ -59,7 +59,7 @@ export function Footer() {
                 <Link
                   key={social.name}
                   href={social.href}
-                  className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -73,7 +73,7 @@ export function Footer() {
 
         <div className="mt-8 pt-8 border-t">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-muted-foreground" suppressHydrationWarning>
               © {new Date().getFullYear()} NRG Portfolio. All rights reserved.
             </p>
             <p className="text-sm text-muted-foreground">

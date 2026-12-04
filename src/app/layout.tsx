@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
 import { Suspense } from 'react'
 import { headers } from 'next/headers'
-import { ThemeProvider } from '@/components/ThemeProvider'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { GlobalPillarBackground } from '@/components/GlobalPillarBackground'
@@ -106,55 +105,66 @@ export const viewport: Viewport = {
 
 const portfolioWidgetId = '3325a8b31de643bfbbba9300a8a5f3c7'
 
+// Always resolve headers()/nonce per request so the SSR HTML and the hydrated tree share one value.
+export const dynamic = 'force-dynamic'
+
+function readRequestNonce(): string | undefined {
+  const headerStore = headers()
+  const direct = headerStore.get('x-nonce')
+  if (direct) return direct
+  // Fallback: middleware also puts the nonce on the request CSP Next forwards.
+  const csp = headerStore.get('content-security-policy') ?? ''
+  return csp.match(/'nonce-([^']+)'/)?.[1]
+}
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  // Set by middleware per request; also makes pages render per request so the nonce is fresh.
-  const nonce = headers().get('x-nonce') ?? undefined
+  const nonce = readRequestNonce()
+  // Only set nonce when present — `nonce=""` hydrates as Server "" vs Client "<value>".
+  const nonceProps = nonce ? { nonce } : {}
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_FAVICON_JS }} />
-      </head>
+    // Theme is dark-only; class on <html> avoids next-themes' inline script (CSP nonce mismatch → React #418).
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body className={`${plusJakartaSans.variable} ${syne.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        {/* Keep out of <head>: Next can hoist/dedupe head scripts and drop the nonce attribute. */}
+        <script
+          {...nonceProps}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: THEME_FAVICON_JS }}
+        />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
         >
           Skip to content
         </a>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-          nonce={nonce}
-        >
-          <Suspense fallback={null}>
-            <NavigationProgress />
-          </Suspense>
-          <LightPillarSettingsProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <GlobalPillarBackground />
-              <Header />
-              <main id="content" tabIndex={-1} className="flex-1 outline-none">
-                {children}
-              </main>
-              <Footer />
-            </div>
-            <BackToTopButton />
-          </LightPillarSettingsProvider>
-          <AudienceMeasurement />
-        </ThemeProvider>
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
+        <LightPillarSettingsProvider>
+          <div className="relative flex min-h-screen flex-col">
+            <GlobalPillarBackground />
+            <Header />
+            <main id="content" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
+            <Footer />
+          </div>
+          <BackToTopButton />
+        </LightPillarSettingsProvider>
+        <AudienceMeasurement />
         <WidgetContactPrefill widgetId={portfolioWidgetId} />
         <script
-          nonce={nonce}
+          {...nonceProps}
+          suppressHydrationWarning
           src="https://app.nrgtrw.com/widget.js"
           data-nrg-widget={portfolioWidgetId}
           data-nrg-contact-prefill=""
+          data-nrg-primary="#3B82F6"
+          data-nrg-surface="#0B1220"
           async
         />
       </body>

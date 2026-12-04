@@ -3,7 +3,7 @@
 import { MotionConfig, motion } from 'framer-motion'
 import { formatPrice, services } from '@/config/services'
 import { Sigil } from '@/components/site/Sigil'
-import { ArrowRight, Sparkles, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react'
+import { Sparkles, Code, Zap, Award, Users, Github, Linkedin, Instagram, Mail, ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Button } from '@/components/ui/button'
@@ -47,8 +47,8 @@ export default function HomePageClient() {
     <MotionConfig reducedMotion="user">
     <div className="relative flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="container relative z-10">
+      <section className="relative z-20 flex min-h-screen items-center justify-center overflow-x-clip overflow-y-visible">
+        <div className="container relative z-20">
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* Left Column - Personal Brand */}
@@ -65,11 +65,11 @@ export default function HomePageClient() {
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     className="flex items-center gap-3"
                   >
-                    <div className="h-12 w-12 rounded-full bg-gradient-to-r from-primary to-primary/70 flex items-center justify-center">
-                      <Sigil className="h-9 text-primary-foreground" />
+                    <div className="mt-1 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-[0_0_0_1px_rgba(255,255,255,0.35)]">
+                      <Sigil className="h-11 text-neutral-950" />
                       <span className="sr-only">NRG</span>
                     </div>
-                    <div className="h-px bg-gradient-to-r from-primary/50 to-transparent flex-1" />
+                    <div className="h-px flex-1 bg-gradient-to-r from-white/85 via-white/40 to-transparent" />
                   </motion.div>
 
                   <motion.h1
@@ -79,7 +79,7 @@ export default function HomePageClient() {
                     className="text-5xl lg:text-7xl font-bold tracking-tight relative z-50"
                   >
                     <span className="block">Nikolay</span>
-                    <span className="block bg-gradient-to-r from-primary via-primary/90 to-primary/70 bg-clip-text text-transparent">
+                    <span className="block text-foreground">
                       Goranov
                     </span>
                   </motion.h1>
@@ -90,7 +90,7 @@ export default function HomePageClient() {
                     transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                     className="space-y-2"
                   >
-                  <h2 className="text-2xl lg:text-3xl text-foreground/90 font-light drop-shadow-[0_0_10px_rgba(59,130,246,0.18)]">
+                  <h2 className="text-2xl font-light text-foreground/90 lg:text-3xl">
                     Full-Stack Developer
                   </h2>
                     <p className="text-lg text-foreground/95 leading-relaxed max-w-lg drop-shadow-[0_0_12px_rgba(226,232,240,0.18)]">
@@ -108,11 +108,8 @@ export default function HomePageClient() {
                   transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                   className="flex flex-col sm:flex-row gap-4"
                 >
-                  <Button asChild size="lg" className="text-base group">
-                    <Link href="/projects">
-                      View My Work
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                  <Button asChild size="lg" className="text-base">
+                    <Link href="/projects">View My Work</Link>
                   </Button>
                   <Button asChild variant="outline" size="lg" className="text-base">
                     <Link href="/contact">
@@ -157,12 +154,40 @@ export default function HomePageClient() {
                 transition={{ duration: 0.24 }}
                 className="relative"
               >
-                <div className="relative">
-                  {/* Floating cards */}
+                <div className="relative isolate">
+                  {/* Main visual under the float badges */}
+                  <div className="relative z-0 bg-gradient-to-br from-card to-card/50 rounded-3xl border p-8 shadow-2xl">
+                    <div className="space-y-6">
+                      <div className="flex items-center gap-3">
+                        <div className="h-3 w-3 rounded-full bg-red-500" />
+                        <div className="h-3 w-3 rounded-full bg-yellow-500" />
+                        <div className="h-3 w-3 rounded-full bg-green-500" />
+                      </div>
+
+                      <div className="space-y-3">
+                        <div className="h-4 w-3/4 rounded bg-secondary" />
+                        <div className="h-4 w-1/2 rounded bg-muted" />
+                        <div className="h-4 w-5/6 rounded bg-secondary" />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <div className="h-3 w-full rounded bg-secondary" />
+                          <div className="h-3 w-2/3 rounded bg-muted/50" />
+                        </div>
+                        <div className="space-y-2">
+                          <div className="h-3 w-full rounded bg-secondary" />
+                          <div className="h-3 w-3/4 rounded bg-muted/30" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* After the card in DOM + higher z-index so they paint on top */}
                   <motion.div
                     animate={{ y: [0, -8, 0] }}
-                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -top-4 -right-4 bg-card border rounded-2xl p-4 shadow-xl"
+                    transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute -right-4 -top-4 z-20 rounded-2xl border bg-card p-4 shadow-xl"
                   >
                     <div className="flex items-center gap-2">
                       <Code className="h-5 w-5 text-primary" />
@@ -172,42 +197,14 @@ export default function HomePageClient() {
 
                   <motion.div
                     animate={{ y: [0, 8, 0] }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-                    className="absolute -bottom-4 -left-4 bg-card border rounded-2xl p-4 shadow-xl"
+                    transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+                    className="absolute -bottom-4 -left-4 z-30 rounded-2xl border bg-card p-4 shadow-xl"
                   >
                     <div className="flex items-center gap-2">
                       <Zap className="h-5 w-5 text-yellow-500" />
                       <span className="font-semibold">Fast & Modern</span>
                     </div>
                   </motion.div>
-
-                  {/* Main visual */}
-                  <div className="relative bg-gradient-to-br from-card to-card/50 rounded-3xl p-8 border shadow-2xl">
-                    <div className="space-y-6">
-                      <div className="flex items-center gap-3">
-                        <div className="h-3 w-3 bg-red-500 rounded-full" />
-                        <div className="h-3 w-3 bg-yellow-500 rounded-full" />
-                        <div className="h-3 w-3 bg-green-500 rounded-full" />
-                      </div>
-                      
-                      <div className="space-y-3">
-                        <div className="h-4 bg-primary/20 rounded w-3/4" />
-                        <div className="h-4 bg-muted rounded w-1/2" />
-                        <div className="h-4 bg-primary/10 rounded w-5/6" />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2">
-                          <div className="h-3 bg-primary/30 rounded w-full" />
-                          <div className="h-3 bg-muted/50 rounded w-2/3" />
-                        </div>
-                        <div className="space-y-2">
-                          <div className="h-3 bg-primary/20 rounded w-full" />
-                          <div className="h-3 bg-muted/30 rounded w-3/4" />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </motion.div>
             </div>
@@ -215,10 +212,10 @@ export default function HomePageClient() {
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-20">
+      {/* Stats below hero in the stack so float badges can overlap this card */}
+      <section className="relative z-[-1] py-20">
         <div className="container">
-          <div className="rounded-3xl border border-white/10 bg-background/35 p-8 shadow-2xl backdrop-blur-xl md:p-12">
+          <div className="glass-panel relative z-0 p-8 md:p-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -251,7 +248,7 @@ export default function HomePageClient() {
       {/* Skills Section */}
       <section className="py-20">
         <div className="container">
-          <div className="rounded-3xl border border-white/10 bg-background/30 p-8 shadow-2xl backdrop-blur-xl md:p-12">
+          <div className="glass-panel p-8 md:p-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -297,7 +294,7 @@ export default function HomePageClient() {
                         whileInView={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
                         viewport={{ once: true }}
-                        className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium hover:bg-primary/20 transition-colors"
+                        className="px-3 py-1 bg-secondary text-foreground rounded-full text-sm font-medium hover:bg-secondary transition-colors"
                       >
                         {skill}
                       </motion.span>
@@ -314,7 +311,7 @@ export default function HomePageClient() {
       {/* Featured Projects */}
       <section className="py-20">
         <div className="container">
-          <div className="rounded-3xl border border-white/10 bg-background/35 p-8 shadow-2xl backdrop-blur-xl md:p-12">
+          <div className="glass-panel p-8 md:p-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -347,7 +344,7 @@ export default function HomePageClient() {
                 whileHover={{ y: -4 }}
                 className="group"
               >
-                <div className="relative overflow-hidden rounded-2xl border bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-2xl hover:shadow-primary/10 h-full">
+                <div className="relative overflow-hidden rounded-2xl border bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-2xl hover:shadow-foreground/5 h-full">
                   <Link href={`/projects/${project.slug}`}>
                     <div className="aspect-[4/3] relative overflow-hidden">
                       <Image
@@ -395,11 +392,8 @@ export default function HomePageClient() {
             viewport={{ once: true }}
             className="text-center mt-12"
           >
-            <Button asChild size="lg" variant="outline">
-              <Link href="/projects">
-                View All Projects
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
+            <Button asChild size="lg">
+              <Link href="/projects">View All Projects</Link>
             </Button>
           </motion.div>
           </div>
@@ -412,17 +406,14 @@ export default function HomePageClient() {
           <div className="glass-panel p-8 md:p-12">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-primary">Services</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Services</p>
                 <h2 id="home-services" className="mt-3 text-3xl font-bold md:text-4xl">What I build, what I fix</h2>
                 <p className="mt-3 text-muted-foreground">
                   Websites, online stores, web apps and redesigns, plus fixes for slow pages, broken forms and poor Google visibility.
                 </p>
               </div>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/services">
-                  Services &amp; pricing
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+              <Button asChild size="lg">
+                <Link href="/services">Services &amp; pricing</Link>
               </Button>
             </div>
             <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -430,11 +421,11 @@ export default function HomePageClient() {
                 <li key={s.id}>
                   <Link
                     href={`/services#${s.id}`}
-                    className="flex h-full flex-col rounded-2xl border border-white/10 bg-background/40 p-6 transition-colors hover:border-primary/50"
+                    className="flex h-full flex-col rounded-2xl border border-white/10 bg-background/40 p-6 transition-colors hover:border-foreground/30"
                   >
                     <h3 className="text-lg font-semibold">{s.name}</h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{s.summary}</p>
-                    <p className="mt-4 text-sm font-medium text-primary">
+                    <p className="mt-4 text-sm font-medium text-foreground">
                       {formatPrice(s.price)}
                     </p>
                   </Link>
@@ -448,7 +439,7 @@ export default function HomePageClient() {
       {/* CTA Section */}
       <section className="py-20">
         <div className="container">
-          <div className="rounded-3xl border border-white/10 bg-background/30 p-8 shadow-2xl backdrop-blur-xl md:p-12">
+          <div className="glass-panel p-8 md:p-12">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -457,17 +448,14 @@ export default function HomePageClient() {
             className="text-center max-w-3xl mx-auto"
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Ready to Build Something Amazing?
+              Have a project in mind?
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
               If you have a site or product to build, tell me what you need and we can plan the work.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" className="text-base">
-                <Link href="/contact">
-                  Start a Project
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
+                <Link href="/contact">Send a project request</Link>
               </Button>
               <Button asChild variant="outline" size="lg" className="text-base">
                 <Link href="/about">
