@@ -129,8 +129,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <MaintenancePlans />
-
       <section className="py-16 lg:py-24" aria-labelledby="fixes-heading">
         <div className="container">
           <div className="glass-panel mx-auto max-w-6xl p-8 md:p-12">
@@ -160,6 +158,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <MaintenancePlans />
 
       <section className="py-16 lg:py-24" aria-labelledby="crm-heading">
         <div className="container">
