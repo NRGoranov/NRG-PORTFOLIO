@@ -11,7 +11,7 @@ import { pageMetadata } from '@/lib/seo'
 import { person, SITE_URL } from '@/lib/site'
 
 export const metadata = pageMetadata({
-  title: 'Services and pricing',
+  title: 'Website Design, Redesign & Web App Development in Sofia',
   description:
     'Landing pages from €2,000, business websites €2,000–€3,500+, online stores from €3,500, web apps and CRMs from €10,000, and monthly maintenance from €349. By Nikolay Goranov in Sofia.',
   path: '/services',
@@ -152,6 +152,10 @@ export default function ServicesPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-6 max-w-3xl leading-relaxed text-muted-foreground">
+              If an existing web app or CRM is slowing your team down, I can review the code, data and integrations before you decide whether to fix one workflow, upgrade in stages or rebuild.
+              {' '}<Link href={contactHref('web-app', 'improve')} className="font-medium text-foreground underline underline-offset-4">Discuss an existing web app</Link>.
+            </p>
             <Button asChild size="lg" className="mt-10">
               <Link href={contactHref(undefined, 'improve')}>Tell me what is broken</Link>
             </Button>

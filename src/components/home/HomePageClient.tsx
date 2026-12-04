@@ -52,12 +52,7 @@ export default function HomePageClient() {
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* Left Column - Personal Brand */}
-              <motion.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.24 }}
-                className="space-y-8"
-              >
+              <div className="space-y-8">
                 <div className="space-y-4">
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
@@ -72,33 +67,19 @@ export default function HomePageClient() {
                     <div className="h-px flex-1 bg-gradient-to-r from-white/85 via-white/40 to-transparent" />
                   </motion.div>
 
-                  <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-5xl lg:text-7xl font-bold tracking-tight relative z-50"
-                  >
-                    <span className="block">Nikolay</span>
-                    <span className="block text-foreground">
-                      Goranov
-                    </span>
-                  </motion.h1>
+                  <h1 className="text-5xl lg:text-7xl font-bold tracking-tight relative z-50">
+                    <span className="block">Business websites</span>
+                    <span className="block text-foreground">and web apps</span>
+                  </h1>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                    className="space-y-2"
-                  >
-                  <h2 className="text-2xl font-light text-foreground/90 lg:text-3xl">
-                    Full-Stack Developer
-                  </h2>
+                  <div className="space-y-2">
+                  <p className="text-2xl font-light text-foreground/90 lg:text-3xl">
+                    Nikolay Goranov · Full-stack developer in Sofia
+                  </p>
                     <p className="text-lg text-foreground/95 leading-relaxed max-w-lg drop-shadow-[0_0_12px_rgba(226,232,240,0.18)]">
-                      Building digital products with modern web technologies. Through 4 hackathons
-                      and {totalProjects} shipped builds (all showcased on the Projects page), I turn complex ideas
-                      into clear, maintainable solutions.
+                      I build professional websites and custom software, redesign existing sites, and fix issues that cost you enquiries, from slow pages to broken contact forms.
                     </p>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* CTA Buttons */}
@@ -145,7 +126,7 @@ export default function HomePageClient() {
                     </Button>
                   </div>
                 </motion.div>
-              </motion.div>
+              </div>
 
               {/* Right Column - Visual Element */}
               <motion.div
@@ -409,7 +390,7 @@ export default function HomePageClient() {
                 <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand">Services</p>
                 <h2 id="home-services" className="mt-3 text-3xl font-bold md:text-4xl">What I build, what I fix</h2>
                 <p className="mt-3 text-muted-foreground">
-                  Websites, online stores, web apps and redesigns, plus fixes for slow pages, broken forms and poor Google visibility.
+                  See starting prices for business websites, online stores, custom software and redesigns. If your website or web app already works, I can review what needs fixing and what can stay.
                 </p>
               </div>
               <Button asChild size="lg">
@@ -432,6 +413,11 @@ export default function HomePageClient() {
                 </li>
               ))}
             </ul>
+            <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+              <Link href="/services#fixes-heading" className="underline underline-offset-4">Fix an existing website</Link>
+              <Link href="/services#maintenance" className="underline underline-offset-4">Website maintenance plans</Link>
+              <Link href="/faq" className="underline underline-offset-4">Website pricing and redesign questions</Link>
+            </div>
           </div>
         </div>
       </section>
