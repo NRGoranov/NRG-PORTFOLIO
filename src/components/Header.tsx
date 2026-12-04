@@ -221,6 +221,9 @@ function BackgroundSettingsTrigger({
 export function Header() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [mobileMenuSpacer, setMobileMenuSpacer] = useState<number | null>(null)
+  const mobileMenuOverlay = mobileMenuSpacer !== null
+  const wrapperRef = useRef<HTMLDivElement>(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const headerRef = useRef<HTMLElement>(null)
   const [allowCursorSheen, setAllowCursorSheen] = useState(false)
@@ -251,13 +254,12 @@ export function Header() {
 
   // Compact pill only when the menu is closed. Open menu must stay full-bleed
   // at the viewport top — otherwise sticky + body lock + scroll shrink reads as an oval bug.
-  const borderRadius = useTransform(progress, (p) => (mobileMenuOpen ? 0 : p * 9999))
+  const borderRadius = useTransform(progress, (p) => (p * 9999))
   const rowHeight = useTransform(progress, [0, 1], [72, 44])
   const rowPaddingX = useTransform(progress, [0, 1], [40, 20])
   const shadowBlur = useTransform(progress, [0, 1], [0, 16])
   const shadowAlpha = useTransform(progress, [0, 1], [0, 0.12])
   const headerShadow = useMotionTemplate`0 4px ${shadowBlur}px rgba(0, 0, 0, ${shadowAlpha})`
-  const scrollLockY = useRef(0)
 
   useEffect(() => {
     const fine = window.matchMedia('(pointer: fine)')
@@ -275,35 +277,16 @@ export function Header() {
     }
   }, [])
 
-  useEffect(() => {
-    const body = document.body
-    if (mobileMenuOpen) {
-      scrollLockY.current = window.scrollY
-      body.style.position = 'fixed'
-      body.style.top = `-${scrollLockY.current}px`
-      body.style.left = '0'
-      body.style.right = '0'
-      body.style.width = '100%'
-      body.style.overflow = 'hidden'
-    } else {
-      const y = scrollLockY.current
-      body.style.position = ''
-      body.style.top = ''
-      body.style.left = ''
-      body.style.right = ''
-      body.style.width = ''
-      body.style.overflow = ''
-      if (y) window.scrollTo(0, y)
-    }
+  useLayoutEffect(() => {
+    if (!mobileMenuOverlay) return
+
+    const root = document.documentElement
+    const previousOverflow = root.style.overflow
+    root.style.overflow = 'hidden'
     return () => {
-      body.style.position = ''
-      body.style.top = ''
-      body.style.left = ''
-      body.style.right = ''
-      body.style.width = ''
-      body.style.overflow = ''
+      root.style.overflow = previousOverflow
     }
-  }, [mobileMenuOpen])
+  }, [mobileMenuOverlay])
 
   useEffect(() => {
     setMobileMenuOpen(false)
@@ -330,18 +313,32 @@ export function Header() {
   }
 
   const closeMobileMenu = () => setMobileMenuOpen(false)
+  const toggleMobileMenu = () => {
+    if (mobileMenuOpen) {
+      closeMobileMenu()
+      return
+    }
+
+    // Reserve the header's current in-flow height until the overlay has finished closing.
+    const wrapper = wrapperRef.current
+    if (!mobileMenuOverlay && wrapper) {
+      setMobileMenuSpacer(wrapper.offsetHeight + parseFloat(getComputedStyle(wrapper).marginBottom))
+    }
+    setMobileMenuOpen(true)
+  }
 
   return (
     <>
       {/* Keeps document flow height while the open menu is fixed to the viewport. */}
-      {mobileMenuOpen ? <div className="h-[72px] md:hidden" aria-hidden /> : null}
+      {mobileMenuOverlay ? <div className="shrink-0 md:hidden" style={{ height: mobileMenuSpacer }} aria-hidden /> : null}
       <motion.div
+        ref={wrapperRef}
         className={cn(
           'z-50 w-full',
-          mobileMenuOpen ? 'fixed inset-x-0 top-0' : 'sticky top-0 mb-1',
+          mobileMenuOverlay ? 'fixed inset-x-0 top-0' : 'sticky top-0 mb-1',
         )}
         style={
-          mobileMenuOpen
+          mobileMenuOverlay
             ? { paddingTop: 0, paddingLeft: 0, paddingRight: 0 }
             : {
                 paddingTop: wrapPaddingTop,
@@ -356,12 +353,12 @@ export function Header() {
         onPointerEnter={onHeaderPointerEnter}
         className={cn(
           'group/header relative mx-auto w-full border-0 border-b border-b-white/10',
-          mobileMenuOpen
+          mobileMenuOverlay
             ? 'overflow-visible rounded-none bg-background/45'
             : 'overflow-hidden bg-background/45 supports-[backdrop-filter]:bg-background/35',
         )}
         style={
-          mobileMenuOpen
+          mobileMenuOverlay
             ? {
                 maxWidth: '100%',
                 borderRadius: 0,
@@ -428,14 +425,14 @@ export function Header() {
         {/* Mobile */}
         <motion.div
           className="relative z-[1] container flex items-center justify-between md:hidden"
-          style={{ height: mobileMenuOpen ? 72 : rowHeight }}
+          style={{ height: mobileMenuOverlay ? 72 : rowHeight }}
         >
           <LogoLink onClick={closeMobileMenu} />
 
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={toggleMobileMenu}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             className={cn(
@@ -449,7 +446,9 @@ export function Header() {
           </Button>
         </motion.div>
 
-        <AnimatePresence initial={false}>
+        <AnimatePresence initial={false} onExitComplete={() => {
+          if (!mobileMenuOpen) setMobileMenuSpacer(null)
+        }}>
           {mobileMenuOpen ? (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
