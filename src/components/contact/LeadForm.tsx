@@ -1,6 +1,6 @@
 'use client'
 
-import { clearWidgetContact, readWidgetContact } from './WidgetContactPrefill'
+import { clearWidgetContact, readWidgetContact, widgetContactEvent } from './WidgetContactPrefill'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Script from 'next/script'
@@ -92,13 +92,19 @@ export default function LeadForm() {
 
   useEffect(() => {
     startedAt.current = Date.now()
-    const prefill = readWidgetContact()
-    if (prefill) {
+    function applyPrefill() {
+      const prefill = readWidgetContact()
+      if (!prefill) return
       setMethod((current) => current || prefill.channel)
       setContact((current) => ({ ...current, [prefill.channel]: current[prefill.channel] || prefill.value }))
     }
+    applyPrefill()
+    window.addEventListener(widgetContactEvent, applyPrefill)
     renderTurnstile()
-    return () => clearTimeout(advanceTimer.current)
+    return () => {
+      clearTimeout(advanceTimer.current)
+      window.removeEventListener(widgetContactEvent, applyPrefill)
+    }
   }, [renderTurnstile])
 
   useEffect(() => {
@@ -223,7 +229,7 @@ export default function LeadForm() {
   )
 
   return (
-    <div className="space-y-6">
+    <div id="contact-questions" className="scroll-mt-24 space-y-6">
       {SITE_KEY ? (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"

@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { isValidEmail, isValidPhone } from '@/lib/lead-form/rules'
 
 const widgetOrigin = 'https://app.nrgtrw.com'
+export const widgetContactEvent = 'nrg-contact-prefill'
 const storageKey = 'nrg-portfolio-contact-prefill'
 const lifetime = 30 * 60 * 1000
 
@@ -51,7 +52,12 @@ export function WidgetContactPrefill({ widgetId }: { widgetId: string }) {
       } catch {
         // Open the contact form even when its fields cannot be prefilled.
       }
-      window.location.assign('/contact')
+      if (window.location.pathname.replace(/\/$/, '') === '/contact') {
+        window.dispatchEvent(new Event(widgetContactEvent))
+        document.getElementById('contact-questions')?.scrollIntoView({ block: 'start' })
+      } else {
+        window.location.assign('/contact')
+      }
     }
     window.addEventListener('message', receive)
     return () => window.removeEventListener('message', receive)
