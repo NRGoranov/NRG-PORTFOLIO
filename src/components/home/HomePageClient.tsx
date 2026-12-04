@@ -72,13 +72,15 @@ export default function HomePageClient() {
                     <span className="block text-foreground">and web apps</span>
                   </h1>
 
-                  <div className="space-y-2">
-                  <p className="text-2xl font-light text-foreground/90 lg:text-3xl">
-                    Nikolay Goranov · Full-stack developer in Sofia
-                  </p>
-                    <p className="text-lg text-foreground/95 leading-relaxed max-w-lg drop-shadow-[0_0_12px_rgba(226,232,240,0.18)]">
-                      I build professional websites and custom software, redesign existing sites, and fix issues that cost you enquiries, from slow pages to broken contact forms.
+                  <div className="space-y-3">
+                    <p className="text-2xl font-light text-foreground/90 lg:text-3xl">
+                      Nikolay Goranov · Full-stack developer in Sofia
                     </p>
+                    <ul className="max-w-lg list-disc space-y-1 pl-5 text-lg leading-relaxed text-foreground/95">
+                      <li>Professional websites customers can trust</li>
+                      <li>Custom software for your workflow</li>
+                      <li>Website redesigns, speed fixes, and contact form repairs</li>
+                    </ul>
                   </div>
                 </div>
 
