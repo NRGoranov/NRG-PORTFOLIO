@@ -236,6 +236,27 @@ export default function AboutPageClient({ locale = 'en' }: { locale?: SiteLocale
         </div>
       </section>
 
+      <section className="py-20" aria-labelledby="nrg-heading">
+        <div className="container">
+          <div className="glass-panel p-8 md:p-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-center max-w-3xl mx-auto"
+            >
+              <h2 id="nrg-heading" className="text-3xl md:text-4xl font-bold mb-6">{t("Building the future of restaurant technology")}</h2>
+              <p className="text-lg text-muted-foreground mb-4">{t("As the founder of NRG, I lead its product development and strategic direction, building an intelligent ecosystem designed to help restaurants grow, strengthen customer relationships and simplify daily operations.")}</p>
+              <p className="text-lg text-muted-foreground mb-8">{t("NRG brings together customer management, digital loyalty, marketing automation, artificial intelligence, reservations and restaurant operations within a connected platform.")}</p>
+              <Button asChild size="lg" className="text-base">
+                <a href="https://app.nrgtrw.com">{t("Explore the NRG platform")}</a>
+              </Button>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20">
         <div className="container">

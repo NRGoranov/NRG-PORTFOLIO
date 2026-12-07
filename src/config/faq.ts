@@ -84,9 +84,9 @@ export const faqs: FaqItem[] = [
     ],
   },
   {
-    question: 'I run a restaurant. What is NRG CRM?',
+    question: 'I run a restaurant. What is NRG?',
     answer:
-      'NRG CRM is a premium guest CRM for restaurants — one inbox for guest messages, AI help with routine questions, and a guest list that remembers regulars.',
+      'The intelligent ecosystem for restaurant growth and operations. NRG brings together guest CRM, digital loyalty, marketing automation, AI, reservations and restaurant operations.',
     bullets: [
       'Full details: app.nrgtrw.com',
       `Plans: ${crmOffer.url.replace('https://', '')}`,
