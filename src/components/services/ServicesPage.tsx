@@ -174,7 +174,7 @@ export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale })
               </p>
             </div>
             <Button asChild size="lg">
-              <a href={locale === 'bg' ? 'https://app.nrgtrw.com/bg/pricing' : crmOffer.url} target="_blank" rel="noopener noreferrer">{t("See CRM plans")}<span className="sr-only">{t("(opens in a new tab)")}</span>
+              <a href={locale === 'bg' ? 'https://app.nrgtrw.com/bg/pricing' : crmOffer.url} target="_blank" rel="noopener noreferrer">{t("See NRG plans")}<span className="sr-only">{t("(opens in a new tab)")}</span>
               </a>
             </Button>
           </div>

@@ -34,7 +34,7 @@ const PAGES = {
   about: {
     eyebrow: 'About',
     title: 'Nikolay Rumenov Goranov.',
-    subtitle: 'Full-stack developer in Sofia, building modern web products and NRG CRM.',
+    subtitle: 'Full-stack developer in Sofia and founder of NRG.',
     chips: ['Sofia, Bulgaria', 'nrgtrw.com'],
   },
   contact: {
@@ -44,9 +44,9 @@ const PAGES = {
     chips: ['info@nrgtrw.com'],
   },
   crm: {
-    eyebrow: crmOffer.eyebrow,
-    title: 'NRG CRM for restaurants.',
-    subtitle: `From €${crmOffer.priceFrom} ${crmOffer.unit}.`,
+    eyebrow: 'Restaurant technology',
+    title: crmOffer.name,
+    subtitle: crmOffer.eyebrow,
     chips: [`From €${crmOffer.priceFrom}/month`],
   },
 } as const

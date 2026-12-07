@@ -49,15 +49,21 @@ export default function AboutPageClient({ locale = 'en' }: { locale?: SiteLocale
         </section>
 
         <section className="glass-panel space-y-3 p-6 sm:p-8">
-          <h2 className="text-2xl font-semibold">{t('I also build NRG CRM', 'Разработвам и NRG CRM')}</h2>
+          <h2 className="text-2xl font-semibold">{t('Building the future of restaurant technology', 'Изграждам бъдещето на ресторантските технологии')}</h2>
           <p className="leading-relaxed text-muted-foreground">
             {t(
-              'NRG CRM brings guest messages, records and loyalty into one place for restaurants. Restaurants can keep their existing booking tool or manage reservations in the CRM with the Autonomous plan.',
-              'NRG CRM обединява съобщенията от гости, клиентските профили и програмата за лоялност на ресторанта. Ресторантите могат да запазят сегашната си система за резервации или да управляват резервациите в CRM с плана Autonomous.',
+              'As the founder of NRG, I lead its product development and strategic direction, building an intelligent ecosystem designed to help restaurants grow, strengthen customer relationships and simplify daily operations.',
+              'Като основател на NRG ръководя продуктовото развитие и стратегическата посока. Изграждам интелигентна екосистема, която помага на ресторантите да растат, да укрепват отношенията си с клиентите и да улесняват ежедневната си работа.',
             )}
           </p>
-          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href={locale === 'bg' ? 'https://app.nrgtrw.com/bg/solutions' : 'https://app.nrgtrw.com/solutions'}>
-            {t('Explore NRG CRM', 'Разгледайте NRG CRM')}
+          <p className="leading-relaxed text-muted-foreground">
+            {t(
+              'NRG brings together customer management, digital loyalty, marketing automation, artificial intelligence, reservations and restaurant operations within a connected platform.',
+              'NRG обединява управлението на клиентите, дигиталната лоялност, автоматизацията на маркетинга, изкуствения интелект, резервациите и управлението на ресторанта в една свързана платформа.',
+            )}
+          </p>
+          <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://app.nrgtrw.com">
+            {t('Explore the NRG platform', 'Разгледайте платформата NRG')}
           </a>
         </section>
       </div>
