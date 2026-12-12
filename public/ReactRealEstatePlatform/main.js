@@ -754,7 +754,7 @@ function initializeMapPage() {
 }
 
 function initializeMap() {
-    if (typeof L === 'undefined') return;
+    if (typeof L === 'undefined' || map) return;
     
     // Initialize Leaflet map
     map = L.map('property-map').setView([34.0522, -118.2437], 10);
@@ -911,7 +911,7 @@ function initializeAgentProfiles() {
             title: "Senior Real Estate Agent",
             phone: "(555) 123-4567",
             email: "sarah@luxuryrealty.com",
-            image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face",
+            image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face",
             specialties: ["Luxury Homes", "Waterfront Properties"]
         },
         {

@@ -163,7 +163,6 @@ function initializeReservationPage() {
     if (!document.getElementById('calendar')) return;
     
     initializeCalendar();
-    initializeTimeSlots();
     initializeReservationForm();
 }
 

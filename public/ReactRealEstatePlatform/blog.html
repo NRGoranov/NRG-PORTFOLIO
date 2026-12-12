@@ -997,7 +997,7 @@
             renderBlogArticles(filteredArticles);
         }
         
-        function renderBlogArticles(articles) {
+        function renderBlogArticles(articles = blogArticles) {
             const articlesContainer = document.getElementById('blog-articles');
             if (!articlesContainer) return;
             
