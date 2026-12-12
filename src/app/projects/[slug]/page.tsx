@@ -17,8 +17,8 @@ const caseStudyMetadata: Record<string, { title: string; description: string }> 
     description: 'See how the Event Management Hub handles ticket sales, scheduling, QR check-in and attendee reporting in one web app.',
   },
   'matcha-shop-sofia': {
-    title: 'Matcha Shop Sofia Website Concept',
-    description: 'A Sofia website design concept: a single-page brand site with product storytelling and mobile-first actions.',
+    title: 'Matcha Website Design Demo',
+    description: 'A fictional canned-matcha brand page by NRG: a single-page design demo with product storytelling and a phone layout.',
   },
 }
 

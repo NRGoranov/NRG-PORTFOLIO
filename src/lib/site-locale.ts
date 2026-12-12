@@ -9,8 +9,6 @@ const bulgarianPaths: Record<string, string> = {
   '/about': '/bg/za-men',
   '/faq': '/bg/vaprosi',
   '/contact': '/bg/kontakt',
-  '/privacy': '/bg/poveritelnost',
-  '/legal': '/bg/pravna-informatsiya',
   '/restaurant-websites': '/bg/sait-za-restoranti',
   '/case-studies/gola-server-response-time': '/bg/kazusi/gola-vreme-za-otgovor',
 }

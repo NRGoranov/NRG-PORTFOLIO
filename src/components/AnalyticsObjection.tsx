@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ANALYTICS_OBJECTION_EVENT, ANALYTICS_OBJECTION_KEY } from "@/lib/legal";
-import { siteText, type SiteLocale } from "@/lib/site-locale";
 
-export function AnalyticsObjection({ locale = "en" }: { locale?: SiteLocale }) {
-  const t = (en: string, bg: string) => siteText(locale, en, bg);
+export function AnalyticsObjection() {
   const [objected, setObjected] = useState(false);
 
   useEffect(() => {
@@ -26,12 +24,12 @@ export function AnalyticsObjection({ locale = "en" }: { locale?: SiteLocale }) {
         onClick={() => setObjection(!objected)}
         className="rounded-md border border-white/15 px-3 py-2 text-sm text-foreground hover:bg-white/5"
       >
-        {objected ? t("Allow audience measurement again", "Разрешете измерването отново") : t("Object on this browser", "Възразете за този браузър")}
+        {objected ? "Allow audience measurement again" : "Object on this browser"}
       </button>
       <p className="text-sm text-muted-foreground">
         {objected
-          ? t("Audience measurement is off in this browser.", "Измерването е изключено в този браузър.")
-          : t("Audience measurement is on in this browser.", "Измерването е включено в този браузър.")}
+          ? "Audience measurement is off in this browser."
+          : "Audience measurement is on in this browser."}
       </p>
     </div>
   );
