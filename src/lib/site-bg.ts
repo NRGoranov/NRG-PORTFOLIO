@@ -26,7 +26,7 @@ export const siteBg: Record<string, string> = {
   "Learn More About Me": "Повече за мен",
   "Selected": "Избрани",
   "Projects": "проекти",
-  "Catalogues, brand sites, stores, and other builds — open any project for details.": "Каталози, бранд сайтове, магазини и приложения. Подробните описания са на английски.",
+  "Catalogues, brand sites, stores, and other builds — open any project for details.": "Клиентски проекти, демонстрации и концепции. Отворете всеки, за да го разгледате на компютър и телефон.",
   "Interested in Working Together?": "Искате да работим заедно?",
   "If you have a site or product in mind, use the contact form and tell me what you need.": "Ако имате идея за сайт или приложение, опишете я във формата за контакт.",
   "Back to Home": "Към началото",
