@@ -79,14 +79,17 @@ A refined brand website for handcrafted wooden and leather handbags, designed to
 Handcrafted ateliers need a digital presence that communicates premium quality and individuality without feeling like mass-market e-commerce.
 
 ## Solution
-A minimal, elegant presentation focused on craftsmanship, model storytelling, and bespoke requests, with clear direct-contact paths while the web form remains inactive.
+A minimal, elegant presentation focused on craftsmanship, model storytelling, and bespoke requests, with an inquiry form that emails the founders and confirms the request to the customer, plus WhatsApp contact.
 
 ## Key Features
 - Premium product presentation for multiple handbag models
 - Artisan-focused brand storytelling and craftsmanship highlights
 - Inquiry-first conversion flow for custom orders
-- WhatsApp-first contact options for faster direct communication
-- Clear messaging around custom sizing, personalization, and bespoke requests`,
+- Inquiry form with customer confirmation email, plus WhatsApp contact
+- Clear messaging around custom sizing, personalization, and bespoke requests
+
+## Performance
+See the [server response-time case study](/case-studies/gola-server-response-time).`,
     tags: ['Luxury', 'Handcrafted', 'Fashion', 'Brand Website', 'E-commerce'],
     year: 2026,
     role: 'Frontend Developer',
@@ -136,34 +139,21 @@ This is an NRG concept project, not a client engagement. It is shown to demonstr
   },
   {
     slug: 'bnp-paribas-esg',
-    title: 'BNP Paribas ESG Risk Integration',
-    shortDescription: 'Comprehensive ESG risk assessment platform for insurance products with quantitative scoring framework.',
-    longDescription: `# BNP Paribas ESG Risk Integration
+    title: 'ESG Risk Integration: competition presentation',
+    shortDescription: 'Presentation website for a competition case on BNP Paribas ESG risk integration. Placed second.',
+    longDescription: `# ESG Risk Integration: competition presentation
 
-An innovative ESG risk assessment platform designed for BNP Paribas Cardif to evaluate insurance product alignment with environmental, social, and governance criteria.
+A website created to present a proposal for a competition on integrating ESG criteria into insurance product assessment, using BNP Paribas Cardif as the case. The entry achieved second place.
 
-## Problem
-BNP Paribas needed to integrate ESG criteria to manage risks, meet investor expectations, comply with regulations (SFDR, EU Taxonomy), and create long-term value.
-
-## Solution
-Comprehensive ESG framework with 4 core criteria and 12 risk indicators that provide quantitative scoring for insurance product compliance.
-
-## Key Features
-- ESG Risk Compilation Survey with quantitative framework
-- Four core criteria evaluation (Environmental, Social, Governance, Shared Value)
-- Weighted alignment scoring system
-- Compliance rating with pre-defined risk thresholds
-- Stakeholder-specific impact tracking
-
-## Implementation
-- 5-phase rollout over 8 weeks
-- Integration with existing underwriting processes
-- Training and change management
-- Ongoing monitoring and improvement
+## The proposal presented
+- A survey-based framework for assessing ESG risk
+- Four criteria: Environmental, Social, Governance and Shared Value
+- A weighted alignment scoring model with compliance thresholds
+- A phased rollout plan
 
 ## Status
-This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
-    tags: ['ESG', 'Risk Assessment', 'Insurance', 'Financial Services', 'Dashboard'],
+This was a competition presentation, not a commercial engagement. It was not commissioned by or delivered to BNP Paribas. BNP Paribas is a trademark of its owner.`,
+    tags: ['Competition', 'ESG', 'Risk Assessment', 'Insurance', 'Presentation'],
     year: 2024,
     role: 'Full Stack Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Data Visualization', 'Vercel'],
@@ -284,7 +274,7 @@ This is an NRG concept project, not a client engagement. It is shown to demonstr
   {
     slug: 'nonprofit-donation',
     title: 'Hope Foundation - Nonprofit Website',
-    shortDescription: 'Comprehensive nonprofit organization website with donation system, volunteer registration, and program showcase.',
+    shortDescription: 'Demonstration website for a fictional nonprofit: donation, volunteer sign-up and programme pages.',
     longDescription: `# Hope Foundation - Nonprofit Website
 
 A comprehensive nonprofit organization website designed to drive donations, volunteer engagement, and community awareness. Built with modern web technologies to maximize impact and user engagement.
@@ -301,7 +291,7 @@ A purpose-driven website that combines compelling storytelling with functional d
 - **Program Showcase**: Detailed program pages highlighting impact and outcomes with compelling imagery
 - **Event Management**: Event listings with registration, calendar integration, and RSVP functionality
 - **Contact Forms**: Multiple inquiry forms for donations, partnerships, and general contact
-- **Impact Stories**: Testimonials and success stories to build trust and demonstrate impact
+- **Impact Stories**: Illustrative, fictional stories showing the layout
 
 ## Tech Stack
 - Next.js 14 with App Router for optimal performance and SEO
@@ -318,7 +308,7 @@ A purpose-driven website that combines compelling storytelling with functional d
 - **Mobile-First**: Responsive design ensuring accessibility on all devices
 
 ## Status
-This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
+Hope Foundation is a fictional organisation. This is an NRG demonstration project, not a client engagement; no donations are collected and no impact figures or results are real.`,
     tags: ['Nonprofit', 'Donations', 'Volunteers', 'Community'],
     year: 2024,
     role: 'Full Stack Developer',

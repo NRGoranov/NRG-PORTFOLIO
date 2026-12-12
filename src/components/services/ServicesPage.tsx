@@ -1,4 +1,5 @@
 import { localizedPath, translate, type SiteLocale } from '@/lib/site-locale'
+import { landingLinks } from '@/config/landing'
 import Link from 'next/link'
 import { Check, Code2, Globe, Hammer, LayoutTemplate, RefreshCw, ShoppingBag, Wrench } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -180,6 +181,14 @@ export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale })
           </div>
         </div>
       </section>
+
+      <nav aria-label={t("Services")} className="container">
+        <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2">
+          {landingLinks(locale).map((p) => (
+            <li key={p.id}><Link href={p.href} className="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4">{p.label}</Link></li>
+          ))}
+        </ul>
+      </nav>
 
       <section className="py-16 lg:py-24" aria-labelledby="services-faq">
         <div className="container">

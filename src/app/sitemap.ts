@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { landingIds, landingPaths } from '@/config/landing'
 import { projects } from '@/data/projects'
 import { SITE_URL } from '@/lib/site'
 import { alternatePaths } from '@/lib/site-locale'
@@ -26,6 +27,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...page('/legal', { changeFrequency: 'yearly', priority: 0.3 }),
   ]
 
+  // Paired pages are emitted once with both languages; Bulgarian-only pages stand alone.
+  const landingPages = landingIds.flatMap((id) => page(landingPaths[id].en ?? landingPaths[id].bg!, { changeFrequency: 'monthly', priority: 0.8 }))
+
   const projectPages = projects.map((project) => ({
     url: `${SITE_URL}/projects/${project.slug}`,
     changeFrequency: 'monthly' as const,
@@ -33,5 +37,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   // Clothing stays off the public sitemap / nav; routes remain reachable by direct URL.
-  return [...staticPages, ...projectPages]
+  return [...staticPages, ...landingPages, ...projectPages]
 }

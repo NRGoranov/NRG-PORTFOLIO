@@ -1,3 +1,4 @@
+import { landingLinks } from '@/config/landing'
 import { crmOffer, formatPrice, maintenance, services } from '@/config/services'
 import { projects } from '@/data/projects'
 import { emails, SITE_URL } from '@/lib/site'
@@ -34,6 +35,9 @@ ${line('en')}
 ## Основни страници (български)
 - [Начало](${SITE_URL}/bg) | [Услуги и цени](${SITE_URL}/bg/uslugi) | [Проекти](${SITE_URL}/bg/proekti) | [Въпроси](${SITE_URL}/bg/vaprosi) | [За мен](${SITE_URL}/bg/za-men) | [Контакт](${SITE_URL}/bg/kontakt)
 ${services.map((s) => `- ${translate('bg', s.name)}: ${formatPrice(s.price, 'bg')}`).join('\n')}
+
+## Guides and case study
+${[...landingLinks('en'), ...landingLinks('bg')].map((p) => `- [${p.label}](${SITE_URL}${p.href})`).join('\n')}
 
 ## Client sites delivered
 ${shipped.map(item).join('\n') || '- (none listed)'}
