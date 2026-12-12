@@ -77,6 +77,7 @@ function contactHref(locale: SiteLocale, project?: string, stage?: string) {
 
 export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale }) {
   const t = (text: string) => translate(locale, text)
+  const guides = landingLinks(locale)
   return (
     <div className="min-h-screen">
       <JsonLd data={locale === 'bg' ? { ...serviceJsonLd, url: `${SITE_URL}/bg/uslugi`, hasOfferCatalog: { ...serviceJsonLd.hasOfferCatalog, name: 'Услуги за уеб разработка', itemListElement: serviceJsonLd.hasOfferCatalog.itemListElement.map((offer) => ({ ...offer, itemOffered: { ...offer.itemOffered, name: t(offer.itemOffered.name), description: t(offer.itemOffered.description) } })) } } : serviceJsonLd} />
@@ -92,6 +93,9 @@ export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale })
             <p className="mt-4 max-w-2xl text-muted-foreground">
               {t('Compare starting prices for business websites, online stores, redesigns and custom web apps.')}{' '}
               {t('See the')} <Link href={localizedPath("/projects", locale)} className="underline">{t("project portfolio")}</Link>{' '}{t('for examples of what I build.')}
+              {guides.filter(p => p.id === 'pricing').map(p => (
+                <Link key={p.id} href={p.href} className="mt-2 block w-fit font-medium text-foreground underline underline-offset-4">{p.label}</Link>
+              ))}
             </p>
           </div>
 
@@ -119,6 +123,9 @@ export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale })
                       </li>
                     ))}
                   </ul>
+                  {guides.filter(p => p.id === (s.id === 'website' ? 'restaurant' : s.id)).map(p => (
+                    <Link key={p.id} href={p.href} className="mt-4 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4">{p.label}</Link>
+                  ))}
                   <Button asChild className="mt-8 w-full sm:w-auto" size="lg">
                     <Link href={contactHref(locale, s.leadProject, s.leadStage)}>{t("Get a quote")}</Link>
                   </Button>
@@ -182,13 +189,11 @@ export default function ServicesPage({ locale = 'en' }: { locale?: SiteLocale })
         </div>
       </section>
 
-      <nav aria-label={t("Services")} className="container">
-        <ul className="mx-auto flex max-w-6xl flex-wrap gap-x-6 gap-y-2">
-          {landingLinks(locale).map((p) => (
-            <li key={p.id}><Link href={p.href} className="inline-flex min-h-11 items-center font-medium text-foreground underline underline-offset-4">{p.label}</Link></li>
-          ))}
-        </ul>
-      </nav>
+      {guides.filter(p => p.id === 'golaSpeed').map(p => (
+        <p key={p.id} className="container text-sm">
+          GoLa Handcrafted · <Link href={p.href} className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">{p.label}</Link>
+        </p>
+      ))}
 
       <section className="py-16 lg:py-24" aria-labelledby="services-faq">
         <div className="container">

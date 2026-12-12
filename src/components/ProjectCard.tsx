@@ -33,14 +33,6 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
     handleCardOpen()
   }
 
-  const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return
-    const target = event.target as HTMLElement
-    if (target.closest('a, button')) return
-    event.preventDefault()
-    handleCardOpen()
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -50,11 +42,7 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
       className="group h-full"
     >
       <Card
-        role="link"
-        tabIndex={0}
-        aria-label={locale === 'bg' ? `Отворете проекта ${project.title}` : `Open ${project.title} project details`}
         onClick={handleCardClick}
-        onKeyDown={handleCardKeyDown}
         className="flex h-full cursor-pointer flex-col overflow-hidden border-0 bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-xl hover:shadow-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
@@ -63,6 +51,7 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
           )}
           <Image
             src={project.coverImage}
+            style={project.slug === 'praline-and-fig' ? { objectPosition: '12% center' } : undefined}
             alt={locale === 'bg' ? `Изображение за ${project.title}` : `Cover for ${project.title}`}
             fill
             className={`object-cover transition-transform duration-200 ease-out group-hover:scale-105 ${
@@ -89,7 +78,7 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
         <CardContent className="flex flex-1 flex-col p-6">
           <div className="flex min-h-[1.75rem] items-start justify-between gap-3">
             <h3 className="line-clamp-1 text-xl font-semibold leading-tight transition-colors group-hover:text-foreground">
-              {project.title}
+              <Link href={`/projects/${project.slug}`} className="hover:underline underline-offset-4">{project.title}</Link>
             </h3>
             <span className="shrink-0 font-mono text-sm text-foreground/90">
               {project.year}

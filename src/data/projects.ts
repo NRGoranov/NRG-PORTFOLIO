@@ -106,12 +106,32 @@ See the [server response-time case study](/case-studies/gola-server-response-tim
     highlightColor: '#7c3aed',
   },
   {
+    slug: 'praline-and-fig',
+    title: 'Praline & Fig',
+    shortDescription: 'A fictional bakery demo with a dessert catalogue, a shopping cart and simulated ordering. No real orders or payments.',
+    longDescription: `# Praline & Fig
+
+This fictional bakery demonstrates how a customer can browse desserts, compare options and build a basket on a phone. The Bulgarian storefront uses sample products and a simulated checkout.
+
+## Try the demonstration
+Explore the menu, open a dessert and adjust the quantity in your cart. The demo accepts no real orders or payments. Use fictional details only.`,
+    tags: ['Bakery', 'Concept', 'E-commerce'],
+    year: 2026,
+    role: 'Demonstration project',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    liveUrl: 'https://praline-and-fig.vercel.app',
+    coverImage: '/covers/praline-fig.webp',
+    featured: false,
+  },
+  {
     slug: 'restaurant-website',
     title: 'Juniper Kitchen (restaurant concept)',
     shortDescription: 'Fictional restaurant concept by NRG: menu, gallery, contact and a guided reservation request, in English and Bulgarian.',
     longDescription: `# Juniper Kitchen
 
 Juniper Kitchen is a fictional restaurant concept created by NRG to demonstrate restaurant website design. The menu and photography are illustrative; there is no real venue and no real bookings.
+
+Explore [restaurant website design](/restaurant-websites) for menus and reservation enquiries.
 
 ## What it demonstrates
 - A menu page with seasonal dishes and short descriptions
