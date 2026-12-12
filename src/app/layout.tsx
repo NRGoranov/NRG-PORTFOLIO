@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'Nikolay Goranov — Full-Stack Developer | NRG',
-    template: '%s | NRG · Nikolay Goranov',
+    template: '%s | NRG',
   },
   description:
     'Nikolay Goranov (NRG), full-stack developer in Sofia: websites, online stores, web apps and fixes for existing sites, built with Next.js and TypeScript.',

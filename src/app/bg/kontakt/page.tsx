@@ -1,4 +1,6 @@
 import ContactPageClient from '@/components/contact/ContactPageClient'
+import { JsonLd } from '@/components/site/JsonLd'
+import { personSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -9,5 +11,10 @@ export const metadata = pageMetadata({
 })
 
 export default function BulgarianContactPage() {
-  return <ContactPageClient locale="bg" />
+  return (
+    <>
+      <JsonLd data={personSchema} />
+      <ContactPageClient locale="bg" />
+    </>
+  )
 }

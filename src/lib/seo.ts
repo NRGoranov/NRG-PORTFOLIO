@@ -3,6 +3,7 @@ import { SITE_URL } from '@/lib/site'
 import { alternatePaths } from '@/lib/site-locale'
 
 const SITE_NAME = 'NRG · Nikolay Goranov'
+const TITLE_SUFFIX = 'NRG' // short on purpose: the long form pushed titles past Google's ~60 characters
 
 type PageMetadataInput = {
   title: string
@@ -25,7 +26,7 @@ export function pageMetadata({
 }: PageMetadataInput): Metadata {
   const url = path === '/' ? SITE_URL : `${SITE_URL}${path}`
   const alternates = alternatePaths(path)
-  const fullTitle = absolute ? title : `${title} | ${SITE_NAME}`
+  const fullTitle = absolute ? title : `${title} | ${TITLE_SUFFIX}`
   const ogImage = image
     ? image.startsWith('http')
       ? image

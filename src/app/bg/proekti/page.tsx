@@ -1,4 +1,6 @@
 import ProjectsPageClient from '@/components/projects/ProjectsPageClient'
+import { JsonLd } from '@/components/site/JsonLd'
+import { projectsCollectionSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -9,5 +11,10 @@ export const metadata = pageMetadata({
 })
 
 export default function Page() {
-  return <ProjectsPageClient locale="bg" />
+  return (
+    <>
+      <JsonLd data={projectsCollectionSchema('bg')} />
+      <ProjectsPageClient locale="bg" />
+    </>
+  )
 }

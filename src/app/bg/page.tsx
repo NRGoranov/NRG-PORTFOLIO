@@ -1,4 +1,6 @@
 import HomePageClient from '@/components/home/HomePageClient'
+import { JsonLd } from '@/components/site/JsonLd'
+import { personSchema, websiteSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
@@ -9,5 +11,10 @@ export const metadata = pageMetadata({
 })
 
 export default function Page() {
-  return <HomePageClient locale="bg" />
+  return (
+    <>
+      <JsonLd data={[websiteSchema('bg'), personSchema]} />
+      <HomePageClient locale="bg" />
+    </>
+  )
 }
