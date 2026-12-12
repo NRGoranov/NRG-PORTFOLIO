@@ -52,12 +52,7 @@ An inquiry-first catalogue in Bulgarian, with category browsing, product detail 
 - Next.js 16 with the App Router and React 19
 - TypeScript and Zod for product records
 - Tailwind CSS and Framer Motion
-- Nodemailer for inquiry email
-
-## Results
-- Clear path from category to product to quote request
-- Catalogue content that can be published without a code redesign
-- A brand presentation aimed at professional kitchens and events in Bulgaria`,
+- Nodemailer for inquiry email`,
     tags: ['Product Catalogue', 'B2B', 'Next.js', 'Hospitality', 'Bulgaria'],
     year: 2026,
     role: 'Full Stack Developer',
@@ -91,12 +86,7 @@ A minimal, elegant presentation focused on craftsmanship, model storytelling, an
 - Artisan-focused brand storytelling and craftsmanship highlights
 - Inquiry-first conversion flow for custom orders
 - WhatsApp-first contact options for faster direct communication
-- Clear messaging around custom sizing, personalization, and bespoke requests
-
-## Results
-- Stronger premium brand perception
-- Better clarity around bespoke ordering flow
-- Improved direct inquiry intent from visitors`,
+- Clear messaging around custom sizing, personalization, and bespoke requests`,
     tags: ['Luxury', 'Handcrafted', 'Fashion', 'Brand Website', 'E-commerce'],
     year: 2026,
     role: 'Frontend Developer',
@@ -111,56 +101,25 @@ A minimal, elegant presentation focused on craftsmanship, model storytelling, an
     ],
     featured: true,
     highlightColor: '#7c3aed',
-    metrics: {
-      users: 'New',
-      stars: 1,
-      lighthousePerf: 96,
-    },
   },
   {
     slug: 'restaurant-website',
-    title: 'La Belle Cuisine - Fine Dining',
-    shortDescription: 'Elegant fine dining restaurant website with reservation system, menu showcase, and gallery.',
-    longDescription: `# La Belle Cuisine - Fine Dining Restaurant
+    title: 'Juniper Kitchen (restaurant concept)',
+    shortDescription: 'Fictional restaurant concept by NRG: menu, gallery, contact and a guided reservation request, in English and Bulgarian.',
+    longDescription: `# Juniper Kitchen
 
-A sophisticated restaurant website that captures the essence of fine dining through elegant design and seamless user experience. Built to showcase culinary excellence while making reservations effortless.
+Juniper Kitchen is a fictional restaurant concept created by NRG to demonstrate restaurant website design. The menu and photography are illustrative; there is no real venue and no real bookings.
 
-## Problem
-Fine dining restaurants need an online presence that reflects their elegance and sophistication while providing essential functionality like reservations and menu browsing. Traditional restaurant websites often lack the polish and user experience that matches the dining experience.
+## What it demonstrates
+- A menu page with seasonal dishes and short descriptions
+- A gallery page that sets the atmosphere
+- A guided reservation request that starts with party size
+- A contact page with enquiry types (private dining, menu and dietary questions, other)
+- English and Bulgarian versions
 
-## Solution
-A beautifully crafted website that combines elegant aesthetics with practical features, creating a digital experience that mirrors the restaurant's commitment to excellence.
-
-## Key Features
-- **Online Reservation System**: Seamless booking experience with date/time selection and guest count management
-- **Dynamic Menu Display**: Organized menu sections with categories, descriptions, and pricing
-- **Image Gallery**: Stunning photography showcasing dishes, ambiance, and special events
-- **Customer Reviews System**: Social proof with authentic reviews and ratings
-- **Chef's Story**: Dedicated section highlighting culinary expertise and philosophy
-- **Location & Hours**: Clear contact information with interactive map integration
-- **Special Events**: Showcase private dining options and special occasions
-
-## Tech Stack
-- Next.js 14 with App Router for optimal performance
-- TypeScript for type safety and maintainability
-- Tailwind CSS for elegant, responsive styling
-- Next.js Image component for optimized photography
-- Form handling for reservations and inquiries
-
-## Design Highlights
-- **Elegant Aesthetic**: Sophisticated color palette and typography that reflects fine dining
-- **Smooth Animations**: Subtle transitions and hover effects that enhance user experience
-- **Mobile-First Design**: Responsive layout that works beautifully on all devices
-- **SEO Optimized**: Local SEO strategies for restaurant discovery
-- **Performance**: Optimized images and code splitting for fast load times
-
-## Results
-- Increased reservation bookings
-- Improved user engagement
-- Better mobile experience
-- Enhanced local search visibility
-- Professional online presence`,
-    tags: ['Restaurant', 'Fine Dining', 'Next.js', 'Reservation System'],
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
+    tags: ['Restaurant', 'Concept', 'Next.js', 'Reservation Request'],
     year: 2024,
     role: 'Full Stack Developer',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Vercel'],
@@ -174,11 +133,6 @@ A beautifully crafted website that combines elegant aesthetics with practical fe
     ],
     featured: true,
     highlightColor: '#d97706',
-    metrics: {
-      users: '1.5K+',
-      stars: 12,
-      lighthousePerf: 96,
-    },
   },
   {
     slug: 'bnp-paribas-esg',
@@ -207,11 +161,8 @@ Comprehensive ESG framework with 4 core criteria and 12 risk indicators that pro
 - Training and change management
 - Ongoing monitoring and improvement
 
-## Results
-- Reduced approval time by 5-10 hours per product
-- Standardized compliance assessment
-- Risk mitigation and regulatory trust
-- Competitive advantage with SFDR-aligned products`,
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['ESG', 'Risk Assessment', 'Insurance', 'Financial Services', 'Dashboard'],
     year: 2024,
     role: 'Full Stack Developer',
@@ -226,11 +177,6 @@ Comprehensive ESG framework with 4 core criteria and 12 risk indicators that pro
     ],
     featured: true,
     highlightColor: '#059669',
-    metrics: {
-      users: '500+',
-      stars: 7,
-      lighthousePerf: 95,
-    },
   },
   {
     slug: 'matcha-shop-sofia',
@@ -256,10 +202,8 @@ Traditional tea packaging creates waste and doesn't preserve freshness. Customer
 - Tailwind CSS for rapid styling
 - Vercel for deployment and edge functions
 
-## Results
-- 40% increase in subscription sign-ups
-- 95+ Lighthouse performance score
-- 60% reduction in packaging waste`,
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['E-commerce', 'Next.js', 'Sustainability', 'matcha in a can', 'Sofia'],
     year: 2025,
     role: 'Full Stack Developer',
@@ -273,11 +217,6 @@ Traditional tea packaging creates waste and doesn't preserve freshness. Customer
     ],
     featured: true,
     highlightColor: '#10b981',
-    metrics: {
-      users: '2.5K+',
-      stars: 28,
-      lighthousePerf: 97,
-    },
   },
   {
     slug: 'react-real-estate-platform',
@@ -324,7 +263,10 @@ A feature-rich platform with advanced search capabilities, interactive maps, pro
 - Property detail modals
 - Favorites and recently viewed tracking
 - Multi-step contact forms with validation
-- Blog section with article filtering`,
+- Blog section with article filtering
+
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['Real Estate', 'React', 'Interactive', 'Maps', 'Property Search'],
     year: 2024,
     role: 'Full Stack Developer',
@@ -338,11 +280,6 @@ A feature-rich platform with advanced search capabilities, interactive maps, pro
     ],
     featured: false,
     highlightColor: '#8b5cf6',
-    metrics: {
-      users: '8K+',
-      stars: 23,
-      lighthousePerf: 92,
-    },
   },
   {
     slug: 'nonprofit-donation',
@@ -380,12 +317,8 @@ A purpose-driven website that combines compelling storytelling with functional d
 - **SEO Optimized**: Structured data, meta tags, and semantic HTML for better discoverability
 - **Mobile-First**: Responsive design ensuring accessibility on all devices
 
-## Results
-- Increased donation conversion rates
-- Higher volunteer sign-ups
-- Improved user engagement
-- Better mobile experience
-- Enhanced SEO visibility`,
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['Nonprofit', 'Donations', 'Volunteers', 'Community'],
     year: 2024,
     role: 'Full Stack Developer',
@@ -400,11 +333,6 @@ A purpose-driven website that combines compelling storytelling with functional d
     ],
     featured: false,
     highlightColor: '#10b981',
-    metrics: {
-      users: '3K+',
-      stars: 12,
-      lighthousePerf: 95,
-    },
   },
   {
     slug: 'responsive-restaurant-website',
@@ -449,7 +377,10 @@ A beautifully designed, responsive website that combines elegant aesthetics with
 - Image carousel for testimonials
 - Multi-step reservation form
 - Hover effects on menu cards
-- Mobile-responsive navigation`,
+- Mobile-responsive navigation
+
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['Restaurant', 'HTML', 'CSS', 'JavaScript', 'Fine Dining'],
     year: 2024,
     role: 'Frontend Developer',
@@ -463,11 +394,6 @@ A beautifully designed, responsive website that combines elegant aesthetics with
     ],
     featured: false,
     highlightColor: '#d97706',
-    metrics: {
-      users: '1.5K+',
-      stars: 12,
-      lighthousePerf: 96,
-    },
   },
   {
     slug: 'event-hub',
@@ -486,7 +412,10 @@ An interactive prototype for organisers who want to see event setup, ticketing a
 A Higgsfield-generated film follows the page scroll into the organiser workspace. The demo uses a static poster when reduced motion is enabled.
 
 ## Demo scope
-This prototype stores its data in your browser. Checkout is simulated, and the same browser holds the issued tickets and check-ins. Shared storage, real payments, email and attendee accounts are outside this demo.`,
+This prototype stores its data in your browser. Checkout is simulated, and the same browser holds the issued tickets and check-ins. Shared storage, real payments, email and attendee accounts are outside this demo.
+
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['Events', 'Ticketing', 'Management', 'Mobile'],
     year: 2023,
     role: 'Full Stack Developer',
@@ -526,7 +455,10 @@ A modern blogging platform built for technical content with advanced theme switc
 - Smooth theme transitions
 - Matrix-style green color scheme
 - Professional and modern aesthetic
-- Optimized for performance`,
+- Optimized for performance
+
+## Status
+This is an NRG concept project, not a client engagement. It is shown to demonstrate approach and craft; no usage figures or business results are claimed.`,
     tags: ['Blog', 'Theme Switching', 'Dark Mode', 'Matrix', 'Technical'],
     year: 2024,
     role: 'Full Stack Developer',
@@ -541,11 +473,6 @@ A modern blogging platform built for technical content with advanced theme switc
     ],
     featured: true,
     highlightColor: '#10b981',
-    metrics: {
-      users: '4K+',
-      stars: 31,
-      lighthousePerf: 98,
-    },
   },
 ]
 
