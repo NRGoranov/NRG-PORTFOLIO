@@ -14,9 +14,20 @@ export const controller = {
    * Commerce Act / Directive 2000/31/EC Art. 5). Empty until you put the real one.
    */
   postalAddress: "",
+  /** Commercial / public register entry (legal name and number). Empty until the owner confirms it. */
+  registration: "",
+  /** VAT registration statement. Empty until the owner confirms it. */
+  vat: "",
 } as const;
 
-export const privacyUpdated = "18 November 2026";
+/**
+ * Months that business-outreach records are kept after the last contact.
+ * null keeps the "Business contacts" section off the public notice: publishing it is a commitment,
+ * so the owner has to choose the period (and keep to it) first.
+ */
+export const outreachRetentionMonths: number | null = null;
+
+export const privacyUpdated = { en: "12 December 2026", bg: "12 декември 2026 г." };
 
 /** Shown next to the checkbox and required by the API. Not a mailing list. */
 export const WISHLIST_CONSENT_TEXT =

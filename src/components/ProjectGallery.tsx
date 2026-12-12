@@ -5,7 +5,8 @@ import { Project } from '@/types/project'
 import { siteText, type SiteLocale } from '@/lib/site-locale'
 import { ProjectCard } from './ProjectCard'
 
-const pinnedTopSlugs = ['clever-solution', 'gola-handcrafted', 'matcha-shop-sofia']
+// Client work first, then the strongest demonstrations.
+const pinnedTopSlugs = ['gola-handcrafted', 'clever-solution', 'restaurant-website', 'praline-and-fig', 'event-hub']
 
 interface ProjectGalleryProps {
   projects: Project[]

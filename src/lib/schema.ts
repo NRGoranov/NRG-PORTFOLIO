@@ -1,4 +1,6 @@
 import { projects } from '@/data/projects'
+import { projectsBg } from '@/data/projects-bg'
+import { localizedPath } from '@/lib/site-locale'
 import { person, SITE_URL } from '@/lib/site'
 
 const WEBSITE_DESCRIPTION = {
@@ -39,11 +41,11 @@ export function projectsCollectionSchema(locale: 'en' | 'bg') {
     inLanguage: locale,
     mainEntity: {
       '@type': 'ItemList',
-      itemListElement: projects.map((p, i) => ({
+      itemListElement: (locale === 'bg' ? projectsBg : projects).map((p, i) => ({
         '@type': 'ListItem',
         position: i + 1,
         name: p.title,
-        url: `${SITE_URL}/projects/${p.slug}`,
+        url: `${SITE_URL}${localizedPath(`/projects/${p.slug}`, locale)}`,
       })),
     },
   }

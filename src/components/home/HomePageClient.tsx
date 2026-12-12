@@ -196,7 +196,7 @@ export default function HomePageClient({ locale = 'en' }: { locale?: SiteLocale 
                 className="group"
               >
                 <div className="relative overflow-hidden rounded-2xl border bg-card/50 backdrop-blur-sm transition-[box-shadow,transform] duration-200 ease-out hover:shadow-2xl hover:shadow-foreground/5 h-full">
-                  <Link href={`/projects/${project.slug}`}>
+                  <Link href={localizedPath(`/projects/${project.slug}`, locale)}>
                     <div className="aspect-[4/3] relative overflow-hidden">
                       <Image
                         src={project.coverImage}

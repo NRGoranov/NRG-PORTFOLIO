@@ -1,6 +1,6 @@
 'use client'
 
-import { translate, type SiteLocale } from '@/lib/site-locale'
+import { translate, type SiteLocale, localizedPath } from '@/lib/site-locale'
 import { clearWidgetContact, readWidgetContact, widgetContactEvent } from './WidgetContactPrefill'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -525,7 +525,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
                 {locale === 'bg'
                   ? `Отговорите и данните ви за контакт се изпращат на Николай Горанов, за да може да ви отговори${wantsEmail ? ', а копие получавате на своя имейл' : ''}. Данните ви не се добавят към пощенски списък.`
                   : `Your answers and contact details are emailed to Nikolay Goranov so he can reply${wantsEmail ? ', and a copy is sent to your email' : ''}. They are not added to a mailing list.`}{' '}
-                <Link href="/privacy" className="underline">{t("Privacy notice")}</Link>
+                <Link href={localizedPath("/privacy", locale)} className="underline">{t("Privacy notice")}</Link>
                 .
               </p>
 

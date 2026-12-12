@@ -1,10 +1,10 @@
 import { Skeleton, SkeletonGlass, SkeletonPage } from '@/components/skeletons/SkeletonPrimitives'
 
-export function ProjectDetailSkeleton() {
+export function ProjectDetailSkeleton({ label = 'Loading project' }: { label?: string }) {
   return (
-    <SkeletonPage label="Loading project">
+    <SkeletonPage label={label}>
       <div className="py-20">
-        <div className="container max-w-4xl">
+        <div className="container max-w-6xl">
           <SkeletonGlass className="space-y-8 p-6 md:p-10">
             <Skeleton className="h-9 w-36 rounded-full" />
             <Skeleton className="aspect-[16/9] w-full rounded-2xl" />

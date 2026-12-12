@@ -30,11 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Paired pages are emitted once with both languages; Bulgarian-only pages stand alone.
   const landingPages = landingIds.flatMap((id) => page(landingPaths[id].en ?? landingPaths[id].bg!, { changeFrequency: 'monthly', priority: 0.8 }))
 
-  const projectPages = projects.map((project) => ({
-    url: `${SITE_URL}/projects/${project.slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
+  const projectPages = projects.flatMap((project) => page(`/projects/${project.slug}`, { changeFrequency: 'monthly', priority: 0.7 }))
 
   // Clothing stays off the public sitemap / nav; routes remain reachable by direct URL.
   return [...staticPages, ...landingPages, ...projectPages]

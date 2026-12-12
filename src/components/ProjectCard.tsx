@@ -1,13 +1,14 @@
 'use client'
 
-import { translate, type SiteLocale } from '@/lib/site-locale'
+import { localizedPath, translate, type SiteLocale } from '@/lib/site-locale'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion } from 'framer-motion'
-import { ExternalLink, Star, Users, Zap } from 'lucide-react'
+import { ArrowRight, ExternalLink } from 'lucide-react'
 import { Project, projectLiveCtaLabel } from '@/types/project'
+import { kindLabels, showcases } from '@/data/showcase'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter } from '@/components/ui/card'
@@ -22,9 +23,11 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
   const t = (text: string) => translate(locale, text)
   const [imageLoaded, setImageLoaded] = useState(false)
   const router = useRouter()
+  const showcase = showcases[project.slug]
+  const detailPath = localizedPath(`/projects/${project.slug}`, locale)
 
   const handleCardOpen = () => {
-    router.push(`/projects/${project.slug}`)
+    router.push(detailPath)
   }
 
   const handleCardClick = (event: React.MouseEvent<HTMLElement>) => {
@@ -51,34 +54,30 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
           )}
           <Image
             src={project.coverImage}
-            style={project.slug === 'praline-and-fig' ? { objectPosition: '12% center' } : undefined}
             alt={locale === 'bg' ? `Изображение за ${project.title}` : `Cover for ${project.title}`}
             fill
-            className={`object-cover transition-transform duration-200 ease-out group-hover:scale-105 ${
+            className={`object-cover object-top transition-transform duration-200 ease-out group-hover:scale-105 ${
               imageLoaded ? 'opacity-100' : 'opacity-0'
             }`}
             onLoad={() => setImageLoaded(true)}
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          {project.featured && (
-            <div className="absolute left-3 top-3">
-              <Badge className="border-transparent bg-brand text-brand-foreground hover:bg-brand/90">{t("Featured")}</Badge>
-            </div>
-          )}
-          {project.metrics?.lighthousePerf && (
-            <div className="absolute right-3 top-3">
-              <Badge variant="outline" className="bg-background/90">
-                <Zap className="mr-1 h-3 w-3" />
-                {project.metrics.lighthousePerf}
-              </Badge>
-            </div>
+          {showcase && (
+            <>
+              <div className="absolute left-3 top-3">
+                <Badge className="border-transparent bg-background/90 text-foreground hover:bg-background/90">{kindLabels[showcase.kind][locale]}</Badge>
+              </div>
+              <div className="absolute bottom-3 right-3 w-[22%] overflow-hidden rounded-xl border-4 border-zinc-800 shadow-xl">
+                <Image src={`/showcase/${project.slug}/${showcase.screens[0][0]}-m.jpg`} alt="" width={780} height={1560} sizes="90px" className="h-auto w-full" />
+              </div>
+            </>
           )}
         </div>
 
         <CardContent className="flex flex-1 flex-col p-6">
           <div className="flex min-h-[1.75rem] items-start justify-between gap-3">
             <h3 className="line-clamp-1 text-xl font-semibold leading-tight transition-colors group-hover:text-foreground">
-              <Link href={`/projects/${project.slug}`} className="hover:underline underline-offset-4">{project.title}</Link>
+              <Link href={detailPath} className="hover:underline underline-offset-4">{project.title}</Link>
             </h3>
             <span className="shrink-0 font-mono text-sm text-foreground/90">
               {project.year}
@@ -89,12 +88,8 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
             {project.shortDescription}
           </p>
 
-          <div
-            className="project-card-tags mt-3 flex gap-1.5 overflow-x-auto overscroll-x-contain"
-            onClick={(event) => event.stopPropagation()}
-            onKeyDown={(event) => event.stopPropagation()}
-          >
-            {project.tags.map((tag) => (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {project.tags.slice(0, 3).map((tag) => (
               <Badge
                 key={tag}
                 variant="secondary"
@@ -105,34 +100,21 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
             ))}
           </div>
 
-          <div className="mt-3 flex min-h-[1rem] items-center gap-4 text-xs text-foreground/90">
-            {project.metrics?.users ? (
-              <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
-                <Users className="h-3 w-3" />
-                {project.metrics.users}
-              </div>
-            ) : null}
-            {project.metrics?.stars ? (
-              <div className="flex items-center gap-1 drop-shadow-[0_0_8px_rgba(226,232,240,0.2)]">
-                <Star className="h-3 w-3" />
-                {project.metrics.stars}
-              </div>
-            ) : null}
-          </div>
         </CardContent>
 
         <CardFooter className="mt-auto p-6 pt-0">
           <div className="flex w-full gap-2">
-            {project.liveUrl ? (
-              <Button asChild variant="default" size="sm" className="w-full">
-                <Link href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  {locale === 'bg' ? t('Open project') : projectLiveCtaLabel(project)}
-                </Link>
-              </Button>
-            ) : (
-              <Button asChild variant="outline" size="sm" className="w-full">
-                <Link href={`/projects/${project.slug}`}>View Details</Link>
+            <Button asChild size="sm" className="flex-1">
+              <Link href={detailPath}>
+                {locale === 'bg' ? 'Разгледайте' : 'Explore project'}
+                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            {project.liveUrl && (
+              <Button asChild variant="outline" size="sm">
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title}: ${locale === 'bg' ? t('Open project') : projectLiveCtaLabel(project)}`}>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
               </Button>
             )}
           </div>
@@ -141,18 +123,3 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
     </motion.div>
   )
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

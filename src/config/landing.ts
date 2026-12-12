@@ -59,11 +59,11 @@ export function getLanding(id: LandingId, l: SiteLocale): Landing {
           heading: 'Свързана работа',
           paragraphs: ['Клиентски проекти (не са онлайн магазини с плащане, но показват как изглежда каталог и път към запитване):'],
           links: [
-            { label: 'Clever Solution: каталог за професионални кухни и материали със запитване', href: '/projects/clever-solution' },
-            { label: 'GoLa Handcrafted: сайт с лични запитвания за ръчно изработени чанти', href: '/projects/gola-handcrafted' },
+            { label: 'Clever Solution: каталог за професионални кухни и материали със запитване', href: '/bg/proekti/clever-solution' },
+            { label: 'GoLa Handcrafted: сайт с лични запитвания за ръчно изработени чанти', href: '/bg/proekti/gola-handcrafted' },
           ],
         },
-        { heading: 'Демонстрационна концепция (не е клиентски проект)', links: [{ label: 'Matcha Shop Sofia: концепция за онлайн магазин с абонаменти', href: '/projects/matcha-shop-sofia' }] },
+        { heading: 'Демонстрационна концепция (не е клиентски проект)', links: [{ label: 'Praline & Fig: измислена сладкарница с каталог, количка и симулирана поръчка', href: '/bg/proekti/praline-and-fig' }] },
       ],
       cta: { label: 'Изпратете запитване за магазин', href: '/bg/kontakt?project=online-store' },
     }
