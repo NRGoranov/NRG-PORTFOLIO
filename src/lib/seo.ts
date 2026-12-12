@@ -41,6 +41,7 @@ export function pageMetadata({
         languages: {
           en: alternates.en === '/' ? SITE_URL : `${SITE_URL}${alternates.en}`,
           bg: `${SITE_URL}${alternates.bg}`,
+          'x-default': alternates.en === '/' ? SITE_URL : `${SITE_URL}${alternates.en}`,
         },
       }),
     },

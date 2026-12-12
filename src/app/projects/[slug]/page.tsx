@@ -10,6 +10,8 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { pageMetadata } from '@/lib/seo'
+import { JsonLd } from '@/components/site/JsonLd'
+import { SITE_URL } from '@/lib/site'
 
 // Rendered per request so each response carries a fresh CSP nonce (see src/middleware.ts).
 export const dynamic = 'force-dynamic'
@@ -62,6 +64,17 @@ export default function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="py-20">
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${SITE_URL}/projects` },
+            { '@type': 'ListItem', position: 3, name: project.title, item: `${SITE_URL}/projects/${project.slug}` },
+          ],
+        }}
+      />
       <div className="container max-w-4xl glass-panel p-6 md:p-10">
         {/* Back Button */}
         <div className="mb-8">
@@ -151,7 +164,7 @@ export default function ProjectPage({ params }: ProjectPageProps) {
                 </CardHeader>
                 <CardContent>
                   <div className="prose prose-gray dark:prose-invert max-w-none prose-headings:font-bold prose-headings:text-foreground prose-h1:text-3xl prose-h2:text-2xl prose-h3:text-xl prose-p:text-muted-foreground prose-strong:text-foreground prose-ul:list-disc prose-ol:list-decimal prose-li:my-2">
-                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ h1: ({ node: _node, ...props }) => <h2 {...props} className="text-3xl" /> }}>
                       {project.longDescription}
                     </ReactMarkdown>
                   </div>
