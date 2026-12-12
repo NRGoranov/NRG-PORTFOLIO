@@ -76,7 +76,7 @@ export function ProjectCard({ project, locale = 'en' }: ProjectCardProps) {
 
         <CardContent className="flex flex-1 flex-col p-6">
           <div className="flex min-h-[1.75rem] items-start justify-between gap-3">
-            <h3 className="line-clamp-2 text-xl font-semibold leading-tight transition-colors group-hover:text-foreground">
+            <h3 className="text-xl font-semibold leading-tight transition-colors group-hover:text-foreground">
               <Link href={detailPath} className="hover:underline underline-offset-4">{project.title}</Link>
             </h3>
             <span className="shrink-0 font-mono text-sm text-foreground/90">
