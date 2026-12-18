@@ -38,7 +38,7 @@ export const faqs: FaqItem[] = [
     question: 'Do you offer maintenance after launch?',
     answer: 'Yes — available for every project. Three monthly plans:',
     bullets: [
-      'Essential — from €349/month',
+      'Care — from €349/month',
       'Business and Business Plus — priced by project size',
       'Included: technical care, uptime monitoring, security updates, backups where applicable, monthly checks',
       'Higher plans add content updates, faster support, improvements and reports',

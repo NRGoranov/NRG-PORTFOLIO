@@ -22,7 +22,7 @@ export function GET() {
 
 ## Services and published starting prices (final price depends on scope)
 ${line('en')}
-- Monthly maintenance (optional, every project type): ${essential.priceLabel} for the Essential plan; larger plans are priced by project size.
+- Monthly maintenance (optional, every project type): ${essential.priceLabel} for the Care plan; larger plans are priced by project size.
 
 ## Main pages (English)
 - [Home](${SITE_URL}): overview and project request

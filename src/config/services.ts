@@ -137,7 +137,7 @@ export function formatPrice(price: Price, locale: SiteLocale = 'en'): string {
 
 /**
  * Monthly maintenance — offered for every project type.
- * Only Essential has a published starting price; higher tiers are sized to the project.
+ * Only Care has a published starting price; higher tiers are sized to the project.
  */
 export type MaintenanceTierId = 'essential' | 'business' | 'business-plus'
 
@@ -154,7 +154,7 @@ export const maintenance = {
   tiers: [
     {
       id: 'essential',
-      name: 'Essential',
+      name: 'Care',
       priceFrom: 349 as number | null,
       priceLabel: 'From €349/month',
       summary: 'Keeps the site secure, backed up and running.',

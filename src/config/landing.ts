@@ -106,7 +106,7 @@ export function getLanding(id: LandingId, l: SiteLocale): Landing {
             ],
           },
         },
-        { heading: 'Месечна поддръжка (по избор)', paragraphs: [`Налична за всеки проект. План Essential е ${careBg} и поддържа сайта сигурен, архивиран и работещ. По-големите планове се определят според размера на проекта.`] },
+        { heading: 'Месечна поддръжка (по избор)', paragraphs: [`Налична за всеки проект. План Care е ${careBg} и поддържа сайта сигурен, архивиран и работещ. По-големите планове се определят според размера на проекта.`] },
         {
           heading: 'От какво зависи цената',
           items: ['брой страници и функции;', 'размер на каталога и необходими интеграции;', 'сложност на дизайна и обхват на проекта;', 'дали сайтът е нов или е редизайн на съществуващ.'],
@@ -151,6 +151,14 @@ export function getLanding(id: LandingId, l: SiteLocale): Landing {
             bg
               ? `Сайт за ресторант със сходен обхват попада в публикуваните цени на NRG за фирмен сайт: ${price('website', l)}. Допълнителна функционалност се оферира според изискванията. Срокът се определя в писмена оферта. Месечната поддръжка (${careBg}) е по избор.`
               : `A restaurant website of comparable scope falls within NRG's published business website pricing: ${price('website', l)}. Additional functionality is quoted according to your requirements. Timelines are set in a written quote. Monthly maintenance (${care.priceLabel.toLowerCase()}) is optional.`,
+          ],
+        },
+        {
+          heading: bg ? 'Дигитално меню' : 'Digital menus',
+          paragraphs: [
+            bg
+              ? 'Ако менюто ви е PDF файл, NRG може да го превърне в страница, която гостите четат лесно от телефона. Изработваме и ново дигитално меню. Цената се определя според обема и се посочва в писмена оферта.'
+              : 'If your menu is a PDF, NRG can turn it into a page guests read easily on a phone. We also build new digital menus. The price depends on the size of the menu and is set in a written quote.',
           ],
         },
         {
