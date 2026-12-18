@@ -9,6 +9,7 @@ import { GlobalPillarBackground } from '@/components/GlobalPillarBackground'
 import { LightPillarSettingsProvider } from '@/components/LightPillarSettings'
 import { BackToTopButton } from '@/components/BackToTopButton'
 import { AudienceMeasurement } from '@/components/AudienceMeasurement'
+import { CampaignConsent } from '@/components/site/CampaignConsent'
 import { NavigationProgress } from '@/components/NavigationProgress'
 import { SITE_URL } from '@/lib/site'
 import { THEME_FAVICON_JS } from '@/lib/theme-favicon'
@@ -36,15 +37,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Nikolay Goranov — Full-Stack Developer | NRG',
+    default: 'NRG — Websites, Online Stores and Web Apps',
     template: '%s | NRG',
   },
   description:
-    'Nikolay Goranov (NRG), full-stack developer in Sofia: websites, online stores, web apps and fixes for existing sites, built with Next.js and TypeScript.',
+    'NRG builds websites, online stores, web apps and fixes for existing sites in Sofia, with Next.js and TypeScript.',
   applicationName: 'NRG',
-  keywords: ['web developer Sofia', 'website development', 'online store', 'web app', 'website redesign', 'portfolio', 'web development', 'Next.js', 'TypeScript', 'React', 'Tailwind CSS', 'Nikolay Goranov'],
-  authors: [{ name: 'Nikolay Goranov', url: `${SITE_URL}/about` }],
-  creator: 'Nikolay Goranov',
+  keywords: ['web developer Sofia', 'website development', 'online store', 'web app', 'website redesign', 'portfolio', 'web development', 'Next.js', 'TypeScript', 'React', 'Tailwind CSS'],
+  authors: [{ name: 'NRG', url: `${SITE_URL}/about` }],
+  creator: 'NRG',
   icons: {
     // SVG first (adapts to light/dark tabs); the ICO is the fallback. sizes="32x32" on the ICO
     // stops Chromium from preferring it over the SVG.
@@ -61,25 +62,25 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: SITE_URL,
-    title: 'Nikolay Goranov — Full-Stack Developer | NRG',
+    title: 'NRG — Websites, Online Stores and Web Apps',
     description:
-      'Websites, online stores, web apps and fixes for existing sites. Built with Next.js and TypeScript by Nikolay Goranov in Sofia.',
-    siteName: 'NRG · Nikolay Goranov',
+      'Websites, online stores, web apps and fixes for existing sites. Built with Next.js and TypeScript by NRG in Sofia.',
+    siteName: 'NRG',
     images: [
       {
         url: '/og-image?page=home',
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: 'NRG — Nikolay Goranov, full-stack developer',
+        alt: 'NRG — websites, online stores and web apps',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Nikolay Goranov — Full-Stack Developer | NRG',
+    title: 'NRG — Websites, Online Stores and Web Apps',
     description:
-      'Websites, online stores, web apps and fixes for existing sites. Built with Next.js and TypeScript by Nikolay Goranov in Sofia.',
+      'Websites, online stores, web apps and fixes for existing sites. Built with Next.js and TypeScript by NRG in Sofia.',
     images: ['/og-image?page=home'],
   },
   robots: {
@@ -157,6 +158,7 @@ export default function RootLayout({
           <BackToTopButton label={locale === 'bg' ? 'Нагоре' : 'Back to top'} />
         </LightPillarSettingsProvider>
         <AudienceMeasurement />
+        <CampaignConsent locale={locale} />
         <WidgetContactPrefill widgetId={portfolioWidgetId} />
         <script
           {...nonceProps}

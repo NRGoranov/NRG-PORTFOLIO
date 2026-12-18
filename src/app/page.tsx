@@ -6,7 +6,7 @@ import { person, SITE_URL } from '@/lib/site'
 export const metadata = pageMetadata({
   title: 'Business Websites & Custom Software | NRG',
   description:
-    'Custom business websites, online stores, web apps and website redesigns by Nikolay Goranov in Sofia. Browse projects, starting prices and ongoing support.',
+    'Custom business websites, online stores, web apps and website redesigns by NRG in Sofia. Browse projects, starting prices and ongoing support.',
   path: '/',
   absolute: true,
 })
@@ -19,10 +19,10 @@ export default function HomePage() {
           {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            name: 'NRG · Nikolay Goranov',
+            name: 'NRG',
             url: SITE_URL,
             description:
-              'Custom websites, web apps and redesign work by full-stack developer Nikolay Goranov in Sofia.',
+              'Custom websites, web apps and redesign work by NRG in Sofia.',
           },
           {
             '@context': 'https://schema.org',

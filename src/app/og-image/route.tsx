@@ -8,9 +8,9 @@ export const runtime = 'nodejs'
 /** Link-preview copy per page. Only these keys are accepted, so the image cannot be abused with arbitrary text. */
 const PAGES = {
   home: {
-    eyebrow: 'Full-stack developer · Sofia',
+    eyebrow: 'Web studio · Sofia',
     title: 'Websites and web apps that win clients.',
-    subtitle: 'Next.js, TypeScript and React. Designed, built and shipped by Nikolay Goranov.',
+    subtitle: 'Next.js, TypeScript and React. Designed, built and shipped by NRG.',
     chips: ['Websites', 'Online stores', 'Web apps & CRM'],
   },
   services: {
@@ -33,8 +33,8 @@ const PAGES = {
   },
   about: {
     eyebrow: 'About',
-    title: 'Nikolay Rumenov Goranov.',
-    subtitle: 'Full-stack developer in Sofia and founder of NRG.',
+    title: 'NRG.',
+    subtitle: 'Websites, online stores, web apps and restaurant software, built in Sofia.',
     chips: ['Sofia, Bulgaria', 'nrgtrw.com'],
   },
   contact: {
@@ -42,6 +42,12 @@ const PAGES = {
     title: 'Send a project request.',
     subtitle: 'Short contact form with your request details — I reply promptly.',
     chips: ['info@nrgtrw.com'],
+  },
+  restaurant: {
+    eyebrow: 'Restaurant websites',
+    title: 'Restaurant websites that fill tables.',
+    subtitle: 'Menus, bookings and a path to your guests, built to match your restaurant.',
+    chips: ['Digital menus', 'Bookings', 'Bilingual'],
   },
   crm: {
     eyebrow: 'Restaurant technology',

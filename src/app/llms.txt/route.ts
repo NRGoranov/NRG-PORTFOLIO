@@ -16,9 +16,9 @@ export function GET() {
   const demos = projects.filter((p) => !p.shipped)
   const item = (p: (typeof projects)[number]) => `- [${p.title}](${SITE_URL}/projects/${p.slug}): ${p.shortDescription}`
 
-  const body = `# NRG · Nikolay Goranov
+  const body = `# NRG
 
-> Nikolay Goranov is a full-stack web developer in Sofia, Bulgaria. He builds business websites, online stores, web apps and CRMs with Next.js and TypeScript, redesigns existing sites, and offers monthly maintenance. The site is published in English and Bulgarian.
+> NRG is a web studio in Sofia, Bulgaria. It builds business websites, online stores, web apps and CRMs with Next.js and TypeScript, redesigns existing sites, and offers monthly maintenance. The site is published in English and Bulgarian.
 
 ## Services and published starting prices (final price depends on scope)
 ${line('en')}

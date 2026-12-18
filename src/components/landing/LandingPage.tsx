@@ -7,7 +7,7 @@ import { localizedPath, type SiteLocale } from '@/lib/site-locale'
 
 export function landingMetadata(id: LandingId, locale: SiteLocale) {
   const p = getLanding(id, locale)
-  return pageMetadata({ title: p.title, description: p.description, path: p.path, absolute: true, locale: locale === 'bg' ? 'bg_BG' : 'en_US' })
+  return pageMetadata({ title: p.title, description: p.description, path: p.path, absolute: true, locale: locale === 'bg' ? 'bg_BG' : 'en_US', ...(id === 'restaurant' ? { image: '/og-image?page=restaurant' } : {}) })
 }
 
 function A({ href, children }: { href: string; children: React.ReactNode }) {

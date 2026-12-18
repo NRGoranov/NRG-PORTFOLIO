@@ -4,9 +4,9 @@ import { personSchema } from '@/lib/schema'
 import { pageMetadata } from '@/lib/seo'
 
 export const metadata = pageMetadata({
-  title: 'Nikolay Goranov — Web Developer in Sofia',
+  title: 'About NRG — Web Developer in Sofia',
   description:
-    'Nikolay Goranov builds business websites, online stores, custom web apps and NRG CRM from Sofia. See how he scopes and delivers website projects.',
+    'NRG builds business websites, online stores, custom web apps and the NRG restaurant platform from Sofia. See how projects are scoped and delivered.',
   path: '/about',
   image: '/og-image?page=about',
 })

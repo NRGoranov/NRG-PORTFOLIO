@@ -87,10 +87,10 @@ export const leadBrand = {
   siteUrl: 'https://www.nrgtrw.com',
   ownerName: 'Nikolay Goranov',
   /** Name shown as the sender of the confirmation email. */
-  senderName: 'Nikolay Goranov',
-  receiptGreeting: 'Thanks for getting in touch! Here is a copy of what you sent me.',
-  receiptPromise: 'I typically respond within 24 hours.',
-  signOff: 'Nikolay',
+  senderName: 'NRG',
+  receiptGreeting: 'Thanks for getting in touch! Here is a copy of what you sent us.',
+  receiptPromise: 'We typically respond within 24 hours.',
+  signOff: 'NRG',
   accent: '#3b82f6',
   timeZoneNote: 'Sofia time (EET)',
 } as const

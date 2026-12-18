@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/site'
 import { alternatePaths } from '@/lib/site-locale'
 
-const SITE_NAME = 'NRG · Nikolay Goranov'
+const SITE_NAME = 'NRG'
 const TITLE_SUFFIX = 'NRG' // short on purpose: the long form pushed titles past Google's ~60 characters
 
 type PageMetadataInput = {

@@ -45,7 +45,7 @@ export default function HomePageClient({ locale = 'en' }: { locale?: SiteLocale 
                   </h1>
 
                   <div className="space-y-3">
-                    <p className="text-2xl font-light text-foreground/90 lg:text-3xl">{t("Nikolay Goranov · Full-stack developer in Sofia")}</p>
+                    <p className="text-2xl font-light text-foreground/90 lg:text-3xl">{t("NRG · Web studio in Sofia")}</p>
                     <ul className="max-w-lg list-disc space-y-1 pl-5 text-lg leading-relaxed text-foreground/95">
                       <li>{t("Professional websites customers can trust")}</li>
                       <li>{t("Custom software for your workflow")}</li>

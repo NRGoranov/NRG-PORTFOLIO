@@ -14,6 +14,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { callTimes, contactMethodQuestion, leadQuestions, type ContactMethod } from '@/config/lead-form'
 import { isValidEmail, isValidPhone } from '@/lib/lead-form/rules'
 import { cn } from '@/lib/utils'
+import { readStoredCampaign } from '@/lib/campaign-source'
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -179,6 +180,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
           website: contact.website,
           startedAt: startedAt.current,
           turnstileToken,
+          source: readStoredCampaign() ?? undefined,
         }),
       })
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; receiptSent?: boolean }

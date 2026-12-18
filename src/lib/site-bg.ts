@@ -1,7 +1,7 @@
 export const siteBg: Record<string, string> = {
   "Business websites": "Фирмени сайтове",
   "and web apps": "и уеб приложения",
-  "Nikolay Goranov · Full-stack developer in Sofia": "Николай Горанов · Уеб разработчик в София",
+  "NRG · Web studio in Sofia": "NRG · Уеб студио в София",
   "Professional websites customers can trust": "Професионални сайтове, които вдъхват доверие",
   "Custom software for your workflow": "Софтуер по поръчка за вашата работа",
   "Website redesigns, speed fixes, and contact form repairs": "Редизайн, ускоряване на сайтове и поправка на контактни форми",

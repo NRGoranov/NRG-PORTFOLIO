@@ -7,6 +7,7 @@ import {
   type ContactMethod,
 } from '@/config/lead-form'
 import { isValidEmail, isValidPhone } from './rules'
+import { parseCampaign, type CampaignSource } from '@/lib/campaign-source'
 
 export type LeadAnswer = { questionId: string; question: string; optionId: string; answer: string }
 
@@ -19,6 +20,8 @@ export type Lead = {
   callTime: string | null
   note: string | null
   answers: LeadAnswer[]
+  /** Present only when the visitor arrived from a registered campaign link and accepted measurement. */
+  source: CampaignSource | null
 }
 
 const schema = z.object({
@@ -32,6 +35,7 @@ const schema = z.object({
   website: z.string().optional().default(''),
   startedAt: z.number(),
   turnstileToken: z.string().max(4096).optional().default(''),
+  source: z.record(z.string(), z.string().max(80)).optional(),
 })
 
 export class LeadValidationError extends Error {}
@@ -86,6 +90,7 @@ export function parseLeadRequest(body: unknown, now = Date.now()): { lead: Lead;
       callTime: callTime ? `${callTime.label} (${callTime.description})` : null,
       note: note || null,
       answers,
+      source: data.source ? parseCampaign(new URLSearchParams(data.source)) : null,
     },
     turnstileToken: data.turnstileToken,
   }

@@ -60,6 +60,14 @@ export default function PrivacyPage() {
           information for cross-context advertising.
         </p>
         <AnalyticsObjection />
+        <p>
+          If you arrive from one of NRG&apos;s own campaign links, a notice asks whether we may remember which
+          post brought you. Only if you agree, that post name (platform, campaign and film) is kept in this
+          browser tab, in session storage under <code>nrg_campaign_source</code>, and is removed when the tab
+          closes. It is added to an enquiry you send, so we know which post led to it, and to links that open
+          the NRG app, so both sites report the same source. The basis is your consent, which you can refuse at
+          the notice. Nothing is stored before you agree, and it is never sent to an ad network.
+        </p>
       </Section>
 
       <Section title="What stays on your device">

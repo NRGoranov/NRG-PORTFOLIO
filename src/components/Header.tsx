@@ -61,7 +61,7 @@ function LogoLink({ href, onClick }: { href: string; onClick?: () => void }) {
       <span className="font-display text-base font-bold tracking-[0.28em] transition-colors duration-200 group-hover/logo:text-foreground">
         NRG
       </span>
-      <span className="sr-only">Nikolay Goranov, home</span>
+      <span className="sr-only">NRG, home</span>
     </Link>
   )
 }
