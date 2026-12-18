@@ -26,7 +26,7 @@ export default function FaqPage({ locale = 'en' }: { locale?: SiteLocale }) {
             <div className="glass-panel mt-12 flex flex-col items-start gap-6 p-8 md:flex-row md:items-center md:justify-between">
               <div>
                 <h2 className="text-2xl font-bold">{t("Still have a question?")}</h2>
-                <p className="mt-2 text-muted-foreground">{t("Send a short contact form with your request details and I'll get back to you promptly.")}</p>
+                <p className="mt-2 text-muted-foreground">{t("Send a short contact form with your request details.")}</p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button asChild size="lg">

@@ -46,7 +46,7 @@ export const faqs: FaqItem[] = [
   },
   {
     question: 'Can you fix or improve the website I already have?',
-    answer: 'Yes. In the contact form, pick "Improving a live site" or "Redesigning".',
+    answer: 'Yes. In the contact form, choose "Redesigning what I have" or "Improving a live site" under "Where are you starting from?".',
     bullets: [
       'Typical fixes: speed, search visibility, contact-form delivery, mobile layout, link previews',
       'Larger problems are often cheaper as a redesign — I will say which makes more sense',
@@ -95,7 +95,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'How do we get started?',
     answer:
-      'Open the contact form → answer a few short questions about your request → leave an email or phone → send. I reply promptly.',
+      'Open the contact form → answer a few short questions about your request → leave an email or phone → send. We reply by email or phone.',
     bullets: [
       'Contact form: www.nrgtrw.com/contact',
       'Or write to info@nrgtrw.com',

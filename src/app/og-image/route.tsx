@@ -40,7 +40,7 @@ const PAGES = {
   contact: {
     eyebrow: 'Contact',
     title: 'Send a project request.',
-    subtitle: 'Short contact form with your request details — I reply promptly.',
+    subtitle: 'A short contact form with your request details.',
     chips: ['info@nrgtrw.com'],
   },
   restaurant: {

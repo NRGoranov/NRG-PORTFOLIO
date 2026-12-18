@@ -26,7 +26,8 @@ export const leadQuestions: LeadQuestion[] = [
     title: 'What do you want to build?',
     subtitle: 'Pick the closest match. We can fine-tune the details later.',
     options: [
-      { id: 'website', label: 'A website', description: 'Brand, portfolio, restaurant or landing page' },
+      { id: 'website', label: 'A website', description: 'Brand, portfolio or landing page' },
+      { id: 'restaurant-website', label: 'A restaurant website or digital menu', description: 'Menu, bookings and a way to reach your guests' },
       { id: 'online-store', label: 'An online store', description: 'Product catalogue, e-commerce or bookings' },
       { id: 'web-app', label: 'A web app or CRM', description: 'Dashboards, internal tools or customer management' },
     ],
@@ -89,7 +90,7 @@ export const leadBrand = {
   /** Name shown as the sender of the confirmation email. */
   senderName: 'NRG',
   receiptGreeting: 'Thanks for getting in touch! Here is a copy of what you sent us.',
-  receiptPromise: 'We typically respond within 24 hours.',
+  receiptPromise: 'We will reply by email or phone, as you chose.',
   signOff: 'NRG',
   accent: '#3b82f6',
   timeZoneNote: 'Sofia time (EET)',

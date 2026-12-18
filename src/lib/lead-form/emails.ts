@@ -67,6 +67,7 @@ export function buildOwnerEmail(lead: Lead): BuiltEmail {
     'Answers:',
     ...textBlock(answerRows(lead)),
     ...(lead.note ? ['', 'Note:', lead.note] : []),
+    ...(lead.heardFrom ? ['', `How they say they heard of NRG (their own words): ${lead.heardFrom}`] : []),
     ...(lead.source ? ['', `Source (visitor accepted): ${lead.source.source} / ${lead.source.medium} / ${lead.source.campaign}${lead.source.content ? ` / ${lead.source.content}` : ''}`] : []),
     '',
     lead.email ? 'A copy of this request was emailed to the sender.' : 'The sender gave no email, so no copy was sent.',
@@ -77,7 +78,7 @@ export function buildOwnerEmail(lead: Lead): BuiltEmail {
     `Someone filled in the form on ${escapeHtml(leadBrand.site)}.`,
     `<h2 style="font-size:15px;margin:0 0 6px;color:#0f172a">Contact</h2>${htmlTable(contactRows(lead))}
 <h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Answers</h2>${htmlTable(answerRows(lead))}
-${lead.note ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Note</h2><p style="font-size:14px;color:#0f172a;white-space:pre-wrap">${escapeHtml(lead.note)}</p>` : ''}${lead.source ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Source</h2><p style="font-size:14px;color:#0f172a">${escapeHtml([lead.source.source, lead.source.medium, lead.source.campaign, lead.source.content].filter(Boolean).join(' / '))} (the visitor accepted measurement)</p>` : ''}`,
+${lead.note ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Note</h2><p style="font-size:14px;color:#0f172a;white-space:pre-wrap">${escapeHtml(lead.note)}</p>` : ''}${lead.heardFrom ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">How they say they heard of NRG</h2><p style="font-size:14px;color:#0f172a">${escapeHtml(lead.heardFrom)}</p>` : ''}${lead.source ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Source</h2><p style="font-size:14px;color:#0f172a">${escapeHtml([lead.source.source, lead.source.medium, lead.source.campaign, lead.source.content].filter(Boolean).join(' / '))} (the visitor accepted measurement)</p>` : ''}`,
     lead.email ? 'A copy of this request was emailed to the sender. Reply to this email to answer them.' : 'The sender gave no email, so no copy was sent.',
   )
 

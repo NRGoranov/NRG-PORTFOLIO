@@ -55,11 +55,11 @@ export async function POST(req: Request) {
     }
 
     const { receiptSent } = await sendLeadEmails(lead);
-    return NextResponse.json({ ok: true, receiptSent, message: "Thanks! I will get back to you within 24 hours." });
+    return NextResponse.json({ ok: true, receiptSent, message: "Thanks! Your request has been received." });
   } catch (error) {
     if (error instanceof LeadBotError) {
       // Look like success to bots so they do not adapt; nothing is sent.
-      return NextResponse.json({ ok: true, message: "Thanks! I will get back to you within 24 hours." });
+      return NextResponse.json({ ok: true, message: "Thanks! Your request has been received." });
     }
     if (error instanceof LeadValidationError) {
       return fail(error.message, 400);

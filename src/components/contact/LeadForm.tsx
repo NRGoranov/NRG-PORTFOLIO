@@ -47,8 +47,8 @@ const reveal = {
   transition: { duration: 0.25, ease: 'easeOut' },
 }
 
-type Contact = { name: string; email: string; phone: string; callTime: string; note: string; website: string }
-const emptyContact: Contact = { name: '', email: '', phone: '', callTime: '', note: '', website: '' }
+type Contact = { name: string; email: string; phone: string; callTime: string; note: string; website: string; heardFrom: string }
+const emptyContact: Contact = { name: '', email: '', phone: '', callTime: '', note: '', website: '', heardFrom: '' }
 
 export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
   const t = (text: string) => translate(locale, text)
@@ -177,6 +177,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
           phone: wantsPhone ? contact.phone : '',
           callTime: wantsPhone ? contact.callTime : '',
           note: contact.note,
+          heardFrom: contact.heardFrom.trim() || undefined,
           website: contact.website,
           startedAt: startedAt.current,
           turnstileToken,
@@ -283,7 +284,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
                   : t('Your answers are on their way to me.')}{' '}
                 {wantsPhone && contact.callTime
                   ? locale === 'bg' ? 'Ще ви се обадя в избрания час.' : `I will call you in the ${callTimes.find((t) => t.id === contact.callTime)?.label.toLowerCase() ?? ''}.`
-                  : t('I typically respond within 24 hours.')}
+                  : t('We will reply by email or phone.')}
               </p>
               <Button type="button" variant="ghost" className="mt-6" onClick={restart}>
                 <RotateCcw className="mr-2 h-4 w-4" />{t("Start over")}</Button>
@@ -514,6 +515,18 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
                   placeholder={t("A link, an idea, a deadline...")}
                   rows={3}
                   maxLength={1000}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="lead-heard">{t("How did you hear about NRG?")}<span className="font-normal text-muted-foreground">{t("(optional)")}</span>
+                </Label>
+                <Input
+                  id="lead-heard"
+                  name="heardFrom"
+                  value={contact.heardFrom}
+                  onChange={handleChange}
+                  placeholder={t("A post, a search, a recommendation...")}
+                  maxLength={120}
                 />
               </div>
 

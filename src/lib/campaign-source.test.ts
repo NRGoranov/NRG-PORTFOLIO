@@ -25,5 +25,7 @@ describe('campaign source', () => {
     expect(ok.lead.source?.source).toBe('youtube')
     expect(parseLeadRequest({ ...base, source: { utm_source: 'spam', utm_medium: 'x', utm_campaign: 'y' } }).lead.source).toBeNull()
     expect(parseLeadRequest(base).lead.source).toBeNull()
+    expect(parseLeadRequest(base).lead.heardFrom).toBe('')
+    expect(parseLeadRequest({ ...base, heardFrom: '  A reel   on Instagram ' }).lead.heardFrom).toBe('A reel on Instagram')
   })
 })

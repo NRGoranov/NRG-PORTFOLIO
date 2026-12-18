@@ -6,6 +6,7 @@ import { Mail, Phone, MapPin, Github, Linkedin, Instagram, LifeBuoy } from 'luci
 import { emails } from '@/lib/site'
 import { Button } from '@/components/ui/button'
 import LeadForm from '@/components/contact/LeadForm'
+import ContactJourney from '@/components/contact/ContactJourney'
 
 export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLocale }) {
   const t = (text: string) => translate(locale, text)
@@ -116,6 +117,7 @@ export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLoca
                 </div>
 
                 <LeadForm locale={locale} />
+                <ContactJourney locale={locale} />
               </motion.div>
 
               <div

@@ -39,6 +39,27 @@ const nextConfig = {
         destination: '/',
         permanent: true,
       },
+      // Typeable entry path for posts without a clickable link; the channel is part of the path.
+      {
+        source: '/restaurants/:channel(instagram|tiktok|youtube|linkedin|facebook)',
+        destination: '/restaurant-websites?utm_source=:channel&utm_medium=organic_social&utm_campaign=nrg_launch&utm_content=restaurants',
+        permanent: false,
+      },
+      { source: '/restaurants', destination: '/restaurant-websites', permanent: false },
+      // Typeable entry path for posts without a clickable link; the channel is part of the path.
+      {
+        source: '/menus/:channel(instagram|tiktok|youtube|linkedin|facebook)',
+        destination: '/restaurant-websites?utm_source=:channel&utm_medium=organic_social&utm_campaign=nrg_launch&utm_content=menus',
+        permanent: false,
+      },
+      { source: '/menus', destination: '/restaurant-websites', permanent: false },
+      // Typeable entry path for posts without a clickable link; the channel is part of the path.
+      {
+        source: '/tips/:channel(instagram|tiktok|youtube|linkedin|facebook)',
+        destination: '/services?utm_source=:channel&utm_medium=organic_social&utm_campaign=nrg_launch&utm_content=tips',
+        permanent: false,
+      },
+      { source: '/tips', destination: '/services', permanent: false },
       // Temporary: cPanel webmail. Easy to change or replace with a custom hostname later.
       {
         source: '/webmail',
