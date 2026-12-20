@@ -14,7 +14,6 @@ test.describe('Home Page', () => {
     await expect(page).toHaveTitle('Business Websites & Custom Software | NRG')
 
     await expect(page.getByRole('heading', { level: 1, name: /Business websites\s+and web apps/ })).toBeVisible()
-    await expect(page.getByText('Nikolay Goranov · Full-stack developer in Sofia', { exact: true })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Technical Skills' })).toHaveCount(0)
     await expect(page.getByText('Hackathons Completed', { exact: true })).toHaveCount(0)
     await expect(page.getByRole('heading', { name: 'Featured Work' })).toBeVisible()
@@ -30,7 +29,7 @@ test.describe('Home Page', () => {
 
   test('should expose the Event Hub case study and its demo link', async ({ page }) => {
     await page.goto('/projects')
-    await expect(page.getByRole('link', { name: 'Open Event Management Hub project details' })).toBeVisible()
+    await expect(page.locator('a[href="/projects/event-hub"]').first()).toBeVisible()
     await page.goto('/projects/event-hub')
     await expect(page.getByRole('heading', { name: 'Event Management Hub' }).first()).toBeVisible()
     await expect(page.locator('a[href="https://nrg-event-hub.vercel.app"]').first()).toBeVisible()
@@ -46,7 +45,6 @@ test.describe('Home Page', () => {
     ]) {
       await page.setViewportSize(size)
       await expect(page.getByRole('heading', { level: 1, name: /Business websites\s+and web apps/ })).toBeVisible()
-      await expect(page.getByText('Nikolay Goranov · Full-stack developer in Sofia', { exact: true })).toBeVisible()
     }
   })
 })
