@@ -25,9 +25,13 @@ export function AudienceMeasurement() {
   // A contact click counts as a page view of /click/<channel>: no custom events (a paid feature), no personal data.
   useEffect(() => {
     if (!allowed) return;
+    // Once per channel per page load, so repeated taps do not pile up in the page-view total.
+    const seen = new Set<string>();
     const count = (event: Event) => {
       const channel = event.target instanceof Element ? contactChannel(event.target) : null;
-      if (channel) pageview({ route: "/click/[channel]", path: `/click/${channel}` });
+      if (!channel || seen.has(channel)) return;
+      seen.add(channel);
+      pageview({ route: "/click/[channel]", path: `/click/${channel}` });
     };
     document.addEventListener("click", count, true);
     return () => document.removeEventListener("click", count, true);
