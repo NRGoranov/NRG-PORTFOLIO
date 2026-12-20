@@ -1,3 +1,4 @@
+import { chatAvailable } from '@/lib/widget-status'
 import Script from 'next/script'
 import { WidgetContactPrefill } from '@/components/contact/WidgetContactPrefill'
 import type { Metadata, Viewport } from 'next'
@@ -119,13 +120,14 @@ function readRequestNonce(): string | undefined {
   return csp.match(/'nonce-([^']+)'/)?.[1]
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   const nonce = readRequestNonce()
   const locale = headers().get('x-site-locale') === 'bg' ? 'bg' : 'en'
+  const chat = await chatAvailable(portfolioWidgetId)
   // Only set nonce when present — `nonce=""` hydrates as Server "" vs Client "<value>".
   const nonceProps = nonce ? { nonce } : {}
   return (
@@ -160,17 +162,21 @@ export default function RootLayout({
         </LightPillarSettingsProvider>
         <AudienceMeasurement />
         <CampaignConsent locale={locale} />
-        <WidgetContactPrefill widgetId={portfolioWidgetId} />
-        {/* The chat frame is over half of a page's weight, so it waits until the page has loaded. */}
-        <Script
-          {...nonceProps}
-          strategy="lazyOnload"
-          src="https://app.nrgtrw.com/widget.js"
-          data-nrg-widget={portfolioWidgetId}
-          data-nrg-contact-prefill=""
-          data-nrg-primary="#3B82F6"
-          data-nrg-surface="#0B1220"
-        />
+        {chat && (
+          <>
+            <WidgetContactPrefill widgetId={portfolioWidgetId} />
+            {/* The chat frame is over half of a page's weight, so it waits until the page has loaded. */}
+            <Script
+              {...nonceProps}
+              strategy="lazyOnload"
+              src="https://app.nrgtrw.com/widget.js"
+              data-nrg-widget={portfolioWidgetId}
+              data-nrg-contact-prefill=""
+              data-nrg-primary="#3B82F6"
+              data-nrg-surface="#0B1220"
+            />
+          </>
+        )}
       </body>
     </html>
   )
