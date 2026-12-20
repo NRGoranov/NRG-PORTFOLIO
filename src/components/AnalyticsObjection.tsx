@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { ANALYTICS_OBJECTION_EVENT, ANALYTICS_OBJECTION_KEY } from "@/lib/legal";
-import { siteText, type SiteLocale } from "@/lib/site-locale";
+// Type only: importing siteText here ships the whole translation dictionary to the browser.
+import type { SiteLocale } from "@/lib/site-locale";
 
 export function AnalyticsObjection({ locale = "en" }: { locale?: SiteLocale }) {
-  const s = (en: string, bg: string) => siteText(locale, en, bg);
+  const s = (en: string, bg: string) => (locale === "bg" ? bg : en);
   const [objected, setObjected] = useState(false);
 
   useEffect(() => {
