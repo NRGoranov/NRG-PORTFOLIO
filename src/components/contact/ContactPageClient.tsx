@@ -105,12 +105,8 @@ export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLoca
           <div className="glass-panel mx-auto w-full max-w-6xl p-4 max-sm:rounded-none max-sm:border-x-0 sm:p-8 md:p-12">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-10">
               {/* Contact Form */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="min-w-0 space-y-8"
-              >
+              {/* CSS slide only: a script-driven fade kept the whole form invisible until hydration. */}
+              <div className="min-w-0 space-y-8 animate-in slide-in-from-left-5 duration-500 motion-reduce:animate-none">
                 <div>
                   <h1 className="text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{t("Send a")}<span className="mt-1 block text-foreground">{t("project request")}</span>
                   </h1>
@@ -118,7 +114,7 @@ export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLoca
 
                 <LeadForm locale={locale} />
                 <ContactJourney locale={locale} />
-              </motion.div>
+              </div>
 
               <div
                 className="h-px w-full bg-white/10 lg:h-full lg:w-px"
@@ -126,12 +122,7 @@ export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLoca
               />
 
               {/* Contact Info */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.08 }}
-                className="min-w-0 space-y-8"
-              >
+              <div className="min-w-0 space-y-8 animate-in slide-in-from-right-5 duration-500 motion-reduce:animate-none">
                 <div>
                   <h2 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">{t("Get In")}<span className="mt-1 block text-foreground">{t("Touch")}</span>
                   </h2>
@@ -182,7 +173,7 @@ export default function ContactPageClient({ locale = 'en' }: { locale?: SiteLoca
                   </div>
                 </div>
 
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
