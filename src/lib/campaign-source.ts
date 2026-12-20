@@ -29,6 +29,12 @@ export const campaignQuery = (c: CampaignSource) =>
 export const CAMPAIGN_STORE_KEY = 'nrg_campaign_source'
 export const CAMPAIGN_DECISION_KEY = 'nrg_campaign_decision'
 
+/** What a form sends: the same utm_* names the server parses. */
+export function storedCampaignFields(): Record<string, string> | undefined {
+  const stored = readStoredCampaign()
+  return stored ? Object.fromEntries(campaignQuery(stored)) : undefined
+}
+
 export function readStoredCampaign(): CampaignSource | null {
   try {
     const raw = sessionStorage.getItem(CAMPAIGN_STORE_KEY)
