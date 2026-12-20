@@ -65,7 +65,7 @@ export default function ObservationForm({ locale }: { locale: SiteLocale }) {
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => {
-            window.turnstile?.render(check.current!, { sitekey: SITE_KEY, appearance: 'interaction-only' })
+            window.turnstile?.render(check.current!, { sitekey: SITE_KEY, appearance: 'interaction-only', language: locale === 'bg' ? 'bg-bg' : 'en' })
           }}
         />
       ) : null}

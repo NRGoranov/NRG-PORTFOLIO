@@ -24,6 +24,8 @@ export type Lead = {
   source: CampaignSource | null
   /** The visitor's own words, optional and unverified. Never merged with the measured source. */
   heardFrom: string
+  /** Language of the form the visitor used; the confirmation is written in it. */
+  locale: 'en' | 'bg'
 }
 
 const schema = z.object({
@@ -39,6 +41,7 @@ const schema = z.object({
   turnstileToken: z.string().max(4096).optional().default(''),
   source: z.record(z.string(), z.string().max(80)).optional(),
   heardFrom: z.string().trim().max(120).optional(),
+  locale: z.enum(['en', 'bg']).optional().default('en'),
 })
 
 export class LeadValidationError extends Error {}
@@ -95,6 +98,7 @@ export function parseLeadRequest(body: unknown, now = Date.now()): { lead: Lead;
       answers,
       source: data.source ? parseCampaign(new URLSearchParams(data.source)) : null,
       heardFrom: (data.heardFrom ?? '').replace(/\s+/g, ' '),
+      locale: data.locale,
     },
     turnstileToken: data.turnstileToken,
   }

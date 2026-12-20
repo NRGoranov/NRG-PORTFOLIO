@@ -86,12 +86,13 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
     turnstileId.current = window.turnstile.render(turnstileEl.current, {
       sitekey: SITE_KEY,
       appearance: 'interaction-only',
+      language: locale === 'bg' ? 'bg-bg' : 'en',
       'refresh-expired': 'auto',
       callback: (token: string) => setTurnstileToken(token),
       'expired-callback': () => setTurnstileToken(''),
       'error-callback': () => setTurnstileToken(''),
     })
-  }, [])
+  }, [locale])
 
   useEffect(() => {
     startedAt.current = Date.now()
@@ -182,6 +183,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
           startedAt: startedAt.current,
           turnstileToken,
           source: storedCampaignFields(),
+          locale,
         }),
       })
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; receiptSent?: boolean }
@@ -280,7 +282,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
               <h3 className="mb-2 text-2xl font-semibold">{locale === 'bg' ? 'Благодаря' : 'Thanks'}, {contact.name.trim().split(' ')[0]}!</h3>
               <p className="mx-auto max-w-sm text-muted-foreground">
                 {done.receiptSent
-                  ? locale === 'bg' ? `Запитването ви е изпратено. Ще получите копие на ${contact.email.trim()}.` : `Your answers are on their way to me, and a copy is in your inbox at ${contact.email.trim()}.`
+                  ? locale === 'bg' ? `Запитването ви е изпратено. Изпратихме потвърждение на ${contact.email.trim()}.` : `Your answers are on their way to me, and a confirmation is in your inbox at ${contact.email.trim()}.`
                   : t('Your answers are on their way to me.')}{' '}
                 {wantsPhone && contact.callTime
                   ? locale === 'bg' ? 'Ще ви се обадя в избрания час.' : `I will call you in the ${callTimes.find((t) => t.id === contact.callTime)?.label.toLowerCase() ?? ''}.`
@@ -397,7 +399,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
                         placeholder="your@email.com"
                         maxLength={254}
                       />
-                      <p className="text-xs text-muted-foreground">{t("You will get a copy of your answers here.")}</p>
+                      <p className="text-xs text-muted-foreground">{t("We send a short confirmation here.")}</p>
                     </div>
                   </motion.div>
                 ) : null}
@@ -538,8 +540,8 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
 
               <p className="text-xs leading-relaxed text-muted-foreground">
                 {locale === 'bg'
-                  ? `Отговорите и данните ви за контакт се изпращат на Николай Горанов, за да може да ви отговори${wantsEmail ? ', а копие получавате на своя имейл' : ''}. Данните ви не се добавят към пощенски списък.`
-                  : `Your answers and contact details are emailed to Nikolay Goranov so he can reply${wantsEmail ? ', and a copy is sent to your email' : ''}. They are not added to a mailing list.`}{' '}
+                  ? `Отговорите и данните ви за контакт се изпращат на Николай Горанов, за да може да ви отговори${wantsEmail ? ', а на имейла си получавате кратко потвърждение' : ''}. Данните ви не се добавят към пощенски списък.`
+                  : `Your answers and contact details are emailed to Nikolay Goranov so he can reply${wantsEmail ? ', and a short confirmation is sent to your email' : ''}. They are not added to a mailing list.`}{' '}
                 <Link href={localizedPath("/privacy", locale)} className="underline">{t("Privacy notice")}</Link>
                 .
               </p>
