@@ -17,6 +17,7 @@ export const controller = {
 } as const;
 
 export const privacyUpdated = "20 December 2026";
+export const privacyUpdatedBg = "20 декември 2026 г.";
 
 /** Shown next to the checkbox and required by the API. Not a mailing list. */
 export const WISHLIST_CONSENT_TEXT =
