@@ -183,7 +183,7 @@ export default async function RootLayout({
         {!chat && (
           <Link
             href={localizedPath('/contact', locale)}
-            className="fixed bottom-4 left-4 z-40 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-[#0B1220] px-4 text-sm text-white shadow-lg hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="fixed bottom-4 right-16 z-40 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-[#0B1220] px-4 text-sm text-white shadow-lg hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {siteText(locale, 'Message us', 'Пишете ни')}
           </Link>
