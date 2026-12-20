@@ -1,3 +1,4 @@
+import Script from 'next/script'
 import { WidgetContactPrefill } from '@/components/contact/WidgetContactPrefill'
 import type { Metadata, Viewport } from 'next'
 import { Plus_Jakarta_Sans, Syne, JetBrains_Mono } from 'next/font/google'
@@ -160,15 +161,15 @@ export default function RootLayout({
         <AudienceMeasurement />
         <CampaignConsent locale={locale} />
         <WidgetContactPrefill widgetId={portfolioWidgetId} />
-        <script
+        {/* The chat frame is over half of a page's weight, so it waits until the page has loaded. */}
+        <Script
           {...nonceProps}
-          suppressHydrationWarning
+          strategy="lazyOnload"
           src="https://app.nrgtrw.com/widget.js"
           data-nrg-widget={portfolioWidgetId}
           data-nrg-contact-prefill=""
           data-nrg-primary="#3B82F6"
           data-nrg-surface="#0B1220"
-          async
         />
       </body>
     </html>
