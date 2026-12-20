@@ -57,6 +57,22 @@ export function NotesView({ path, locale }: Props) {
               )}
               <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl" style={{ lineHeight: 1.15 }}>{text.rule}</h1>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{text.context}</p>
+              <figure className="mt-10">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {([
+                    [s('Often like this', 'Често е така'), text.demo.before, 'border-white/10 text-muted-foreground'],
+                    [s('Like this instead', 'Вместо това така'), text.demo.after, 'border-brand text-foreground'],
+                  ] as const).map(([label, lines, tone]) => (
+                    <div key={label} className={`rounded-2xl border-2 bg-background/40 p-5 ${tone}`}>
+                      <p className="text-xs font-semibold uppercase tracking-widest">{label}</p>
+                      <ul className="mt-4 space-y-2 leading-relaxed">
+                        {lines.map((line) => <li key={line}>{line}</li>)}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+                <figcaption className="mt-2 text-sm text-muted-foreground">{s('A made-up restaurant, for illustration.', 'Измислен ресторант, за пример.')}</figcaption>
+              </figure>
               <section className="glass-panel mt-10 p-6 md:p-8">
                 <h2 className="text-xl font-semibold">{s('A 30-second check', 'Проверка за 30 секунди')}</h2>
                 <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
