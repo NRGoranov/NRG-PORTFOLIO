@@ -1,4 +1,5 @@
-import { leadBrand } from '@/config/lead-form'
+import { callTimes, leadBrand } from '@/config/lead-form'
+import { siteText, translate } from '@/lib/site-locale'
 import type { Lead } from './validate'
 
 /** Builds the owner notification and the lead's receipt (subject, text, html). */
@@ -23,6 +24,7 @@ function contactRows(lead: Lead): [string, string][] {
   if (lead.email) rows.push(['Email', lead.email])
   if (lead.phone) rows.push(['Phone', lead.phone])
   if (lead.callTime) rows.push(['Best time to call', `${lead.callTime}, ${leadBrand.timeZoneNote}`])
+  if (lead.locale === 'bg') rows.push(['Form language', 'Bulgarian'])
   return rows
 }
 
@@ -70,7 +72,7 @@ export function buildOwnerEmail(lead: Lead): BuiltEmail {
     ...(lead.heardFrom ? ['', `How they say they heard of NRG (their own words): ${lead.heardFrom}`] : []),
     ...(lead.source ? ['', `Source (visitor accepted): ${lead.source.source} / ${lead.source.medium} / ${lead.source.campaign}${lead.source.content ? ` / ${lead.source.content}` : ''}`] : []),
     '',
-    lead.email ? 'A copy of this request was emailed to the sender.' : 'The sender gave no email, so no copy was sent.',
+    lead.email ? 'An automatic confirmation was emailed to the sender.' : 'The sender gave no email, so no confirmation was sent.',
   ].join('\n')
 
   const html = layout(
@@ -79,39 +81,45 @@ export function buildOwnerEmail(lead: Lead): BuiltEmail {
     `<h2 style="font-size:15px;margin:0 0 6px;color:#0f172a">Contact</h2>${htmlTable(contactRows(lead))}
 <h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Answers</h2>${htmlTable(answerRows(lead))}
 ${lead.note ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Note</h2><p style="font-size:14px;color:#0f172a;white-space:pre-wrap">${escapeHtml(lead.note)}</p>` : ''}${lead.heardFrom ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">How they say they heard of NRG</h2><p style="font-size:14px;color:#0f172a">${escapeHtml(lead.heardFrom)}</p>` : ''}${lead.source ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Source</h2><p style="font-size:14px;color:#0f172a">${escapeHtml([lead.source.source, lead.source.medium, lead.source.campaign, lead.source.content].filter(Boolean).join(' / '))} (the visitor accepted measurement)</p>` : ''}`,
-    lead.email ? 'A copy of this request was emailed to the sender. Reply to this email to answer them.' : 'The sender gave no email, so no copy was sent.',
+    lead.email ? 'An automatic confirmation was emailed to the sender. Reply to this email to answer them.' : 'The sender gave no email, so no confirmation was sent.',
   )
 
   return { subject: oneLine(`[${leadBrand.site} lead] ${lead.name} — ${summary}`), text, html }
 }
 
+/**
+ * The automatic confirmation goes to whatever address was typed into a public form, so it must carry
+ * nothing the sender wrote (name, phone, note): only the fixed options they picked, and our own words.
+ */
 export function buildReceiptEmail(lead: Lead, replyTo: string): BuiltEmail {
-  const first = lead.name.split(' ')[0] || lead.name
-  const text = [
-    `Hi ${first},`,
-    '',
-    leadBrand.receiptGreeting,
-    '',
-    ...textBlock(answerRows(lead)),
-    '',
-    ...textBlock(contactRows(lead)),
-    ...(lead.note ? ['', 'Your note:', lead.note] : []),
-    '',
-    `${leadBrand.receiptPromise} If anything changes, just reply to this email (${replyTo}).`,
-    '',
-    leadBrand.signOff,
-    leadBrand.siteUrl,
-  ].join('\n')
+  const { locale } = lead
+  const s = (en: string, bg: string) => siteText(locale, en, bg)
+  const t = (label: string) => translate(locale, label)
 
-  const html = layout(
-    `Thanks, ${first}!`,
-    `${escapeHtml(leadBrand.receiptGreeting)} ${escapeHtml(leadBrand.receiptPromise)}`,
-    `<h2 style="font-size:15px;margin:0 0 6px;color:#0f172a">Your answers</h2>${htmlTable(answerRows(lead))}
-<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">How we'll reach you</h2>${htmlTable(contactRows(lead))}
-${lead.note ? `<h2 style="font-size:15px;margin:20px 0 6px;color:#0f172a">Your note</h2><p style="font-size:14px;color:#0f172a;white-space:pre-wrap">${escapeHtml(lead.note)}</p>` : ''}
-<p style="margin:24px 0 0;font-size:15px;line-height:1.5;color:#334155">If anything changes, just reply to this email.<br/>${escapeHtml(leadBrand.signOff)}</p>`,
-    `You are receiving this because you sent a request on <a href="${leadBrand.siteUrl}" style="color:#64748b">${escapeHtml(leadBrand.site)}</a>. Replies go to ${escapeHtml(replyTo)}. You are not on any mailing list.`,
+  const picked: [string, string][] = lead.answers.map((a) => [t(a.question), t(a.answer)])
+  picked.push([s('Preferred contact', 'Предпочитан контакт'), t(lead.contactMethodLabel)])
+  const callTime = callTimes.find((time) => lead.callTime?.startsWith(`${time.label} (`))
+  if (callTime) picked.push([s('Best time to call', 'Удобно време за обаждане'), `${t(callTime.label)} (${t(callTime.description)}), ${s(leadBrand.timeZoneNote, 'софийско време')}`])
+
+  const title = s('Thank you', 'Благодарим ви')
+  const greeting = s('We received your request. This is what you selected:', 'Получихме запитването ви. Ето какво избрахте:')
+  const next = s(
+    `We will reply by email or phone, as you chose. If anything changes, just reply to this email (${replyTo}).`,
+    `Ще отговорим по имейл или телефон, според избора ви. Ако нещо се промени, просто отговорете на този имейл (${replyTo}).`,
+  )
+  const why = s(
+    'You are receiving this because this address was entered in the form on nrgtrw.com. If that was not you, you can ignore it. You are not on any mailing list.',
+    'Получавате този имейл, защото адресът ви е въведен във формата на nrgtrw.com. Ако не сте били вие, не е нужно да правите нищо. Не сте добавени в пощенски списък.',
   )
 
-  return { subject: oneLine(`We got your request — ${leadBrand.site}`), text, html }
+  const text = [`${title}.`, '', greeting, '', ...textBlock(picked), '', next, '', leadBrand.signOff, leadBrand.siteUrl, '', why].join('\n')
+  const html = layout(
+    title,
+    escapeHtml(greeting),
+    `${htmlTable(picked)}
+<p style="margin:24px 0 0;font-size:15px;line-height:1.5;color:#334155">${escapeHtml(next)}<br/>${escapeHtml(leadBrand.signOff)}</p>`,
+    escapeHtml(why),
+  )
+
+  return { subject: s('We got your request — nrgtrw.com', 'Получихме запитването ви — nrgtrw.com'), text, html }
 }

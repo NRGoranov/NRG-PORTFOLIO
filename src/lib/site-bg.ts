@@ -223,7 +223,7 @@ export const siteBg: Record<string, string> = {
   "Done": "Готово",
   "Start over": "Започнете отначало",
   "Your email": "Вашият имейл",
-  "You will get a copy of your answers here.": "На този адрес ще получите копие от отговорите си.",
+  "We send a short confirmation here.": "На този адрес изпращаме кратко потвърждение.",
   "Your phone number": "Вашият телефон",
   "Best time to call": "Удобно време за обаждане",
   "(Sofia time)": "(софийско време)",

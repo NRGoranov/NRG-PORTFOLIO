@@ -11,6 +11,7 @@ export const metadata = pageMetadata({
 });
 
 export default function PrivacyPage() {
+  const botCheck = Boolean(process.env.TURNSTILE_SECRET_KEY && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
   return (
     <article className="container max-w-3xl py-24">
       <p className="text-sm text-muted-foreground">Updated {privacyUpdated}</p>
@@ -29,12 +30,24 @@ export default function PrivacyPage() {
 
       <Section title="Contact form">
         <p>
-          If you use the form, the server emails me your answers to its questions, your name, the email address and/or phone number you give, your preferred call time, and any optional note. If you give an email address, you also get a copy of what you sent.
+          If you use the form, the server emails me your answers to its questions, your name, the email address and/or phone number you give, your preferred call time, and any optional note. If you give an email address, you also get an automatic confirmation listing the options you selected. It does not repeat your name, phone number or note.
           That copy lives in the mailbox. I use it to answer you, on the basis of steps you asked for before
           a contract, or legitimate interest in replying (GDPR Art. 6(1)(b) or 6(1)(f)). I do not add you to
           a mailing list because you wrote once.
         </p>
       </Section>
+
+      {botCheck && (
+        <Section title="Bot protection">
+          <p>
+            The contact form uses Cloudflare Turnstile to tell people from automated senders. When you open
+            and send the form, Cloudflare receives technical data about your browser and connection, including
+            your IP address, and my server sends the result and your IP address to Cloudflare to verify it.
+            The basis is legitimate interest in preventing abuse (GDPR Art. 6(1)(f)). Cloudflare, Inc.
+            processes that data under its data processing terms and may do so in the United States.
+          </p>
+        </Section>
+      )}
 
       <Section title="Clothing interest list">
         <p>

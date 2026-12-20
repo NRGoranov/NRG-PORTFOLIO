@@ -1,3 +1,4 @@
+import { leadQuestions } from '@/config/lead-form'
 import { describe, expect, it } from 'vitest'
 import { LeadBotError, LeadValidationError, parseLeadRequest } from '@/lib/lead-form/validate'
 import { buildOwnerEmail, buildReceiptEmail } from '@/lib/lead-form/emails'
@@ -57,6 +58,25 @@ describe('emails', () => {
     expect(owner.html).toContain('&lt;b&gt;hi&lt;/b&gt;')
     const receipt = buildReceiptEmail(lead, 'nrgoranov@nrgtrw.com')
     expect(receipt.text).toContain('A website')
-    expect(receipt.text).toContain('maria@example.com')
+    for (const typed of [lead.name, lead.name.split(' ')[0], lead.email, lead.phone, lead.note]) {
+      if (typed) expect(receipt.text + receipt.html + receipt.subject).not.toContain(typed)
+    }
+  })
+})
+
+describe('confirmation email', () => {
+  it('is written in the language of the form and carries nothing the sender typed', () => {
+    const { lead } = parseLeadRequest({
+      answers: Object.fromEntries(leadQuestions.map((q) => [q.id, q.options[0].id])),
+      contactMethod: 'both', name: 'Visit evil.example now', email: 'victim@example.com', phone: '+359 888 000 111',
+      callTime: 'evening', note: 'Buy at http://spam.example', locale: 'bg', startedAt: Date.now() - 60_000,
+    })
+    const receipt = buildReceiptEmail(lead, 'nrgoranov@nrgtrw.com')
+    const all = receipt.subject + receipt.text + receipt.html
+    for (const typed of ['evil.example', 'spam.example', '888 000', 'victim@']) expect(all).not.toContain(typed)
+    expect(receipt.text).toContain('Получихме запитването ви')
+    expect(receipt.text).toContain('Вечер')
+    // Every selected option has a Bulgarian label.
+    expect(receipt.text).not.toMatch(/What do you want|Where are you|When would|What budget|Starting from|A website/)
   })
 })

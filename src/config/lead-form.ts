@@ -89,8 +89,6 @@ export const leadBrand = {
   ownerName: 'Nikolay Goranov',
   /** Name shown as the sender of the confirmation email. */
   senderName: 'NRG',
-  receiptGreeting: 'Thanks for getting in touch! Here is a copy of what you sent us.',
-  receiptPromise: 'We will reply by email or phone, as you chose.',
   signOff: 'NRG',
   accent: '#3b82f6',
   timeZoneNote: 'Sofia time (EET)',
