@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { observationsState, resolveNotePath } from '@/config/notes'
 import { buildCsp } from '@/lib/csp'
 import { localeForPath } from '@/lib/site-locale'
 
@@ -18,7 +19,12 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-site-locale', localeForPath(request.nextUrl.pathname))
   requestHeaders.set('Content-Security-Policy', csp)
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  // The root loading screen sends 200 before a page can refuse, so unknown note paths and the closed
+  // pilot are sent to an unmatched address here to get a real 404.
+  const [section, ...rest] = request.nextUrl.pathname.split('/').filter(Boolean)
+  const missing = (section === 'notes' && !resolveNotePath(rest)) || (section === 'observations' && observationsState() === 'off')
+  const init = { request: { headers: requestHeaders } }
+  const response = missing ? NextResponse.rewrite(new URL('/_missing', request.url), init) : NextResponse.next(init)
   response.headers.set(
     process.env.CSP_REPORT_ONLY === '1' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
     csp,

@@ -47,6 +47,12 @@ function getSenderEmail(): string {
   return usesGmailEnv() ? process.env.EMAIL_USER!.trim() : process.env.SMTP_USER!.trim();
 }
 
+/** A plain message to the owner inbox, nowhere else. */
+export async function sendOwnerEmail(message: { subject: string; text: string; replyTo: string }): Promise<void> {
+  if (!isSmtpConfigured()) throw new Error("Email is not configured on the server.");
+  await createTransporter().sendMail({ from: `"${leadBrand.site} Leads" <${getSenderEmail()}>`, to: leadRecipient(), ...message });
+}
+
 /**
  * Sends the owner notification (must succeed) and, when the lead left an
  * email, a confirmation copy to them (best effort).

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { parseCampaign } from './campaign-source'
+import { describe, expect, it, vi } from 'vitest'
+import { CAMPAIGN_STORE_KEY, parseCampaign, parseCampaignPath, storedCampaignFields } from './campaign-source'
 import { parseLeadRequest } from './lead-form/validate'
 import { leadQuestions, contactMethodQuestion } from '@/config/lead-form'
 
@@ -13,6 +13,19 @@ describe('campaign source', () => {
     expect(parseCampaign(q('utm_source=tiktok&utm_medium=cpc&utm_campaign=nrg_launch'))).toBeNull()
     expect(parseCampaign(q('utm_source=tiktok&utm_medium=organic_social&utm_campaign=other'))).toBeNull()
     expect(parseCampaign(q('utm_source=tiktok&utm_medium=organic_social&utm_campaign=nrg_launch&utm_content=<script>'))).toBeNull()
+  })
+
+  it('reads the film and channel from a typed note path', () => {
+    expect(parseCampaignPath('/notes/hours/tiktok')).toMatchObject({ source: 'tiktok', content: 'hours' })
+    expect(parseCampaignPath('/notes/instagram')).toMatchObject({ source: 'instagram', content: 'notes' })
+    for (const path of ['/notes', '/notes/hours', '/notes/hours/myspace', '/contact/tiktok']) expect(parseCampaignPath(path)).toBeNull()
+  })
+
+  it('sends a stored source in the form the server reads', () => {
+    const stored = { utm_source: 'tiktok', utm_medium: 'organic_social', utm_campaign: 'nrg_launch', utm_content: 'fourq' }
+    vi.stubGlobal('sessionStorage', { getItem: (key: string) => (key === CAMPAIGN_STORE_KEY ? JSON.stringify(stored) : null) })
+    expect(parseCampaign(q(new URLSearchParams(storedCampaignFields()).toString()))).toMatchObject({ source: 'tiktok', content: 'fourq' })
+    vi.unstubAllGlobals()
   })
 
   it('keeps a valid source with an enquiry and drops a forged one', () => {

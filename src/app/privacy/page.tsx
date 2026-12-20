@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnalyticsObjection } from "@/components/AnalyticsObjection";
 import { controller, privacyUpdated, WISHLIST_CONSENT_TEXT } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
+import { observationsState } from "@/config/notes";
 
 export const metadata = pageMetadata({
   title: "Privacy notice",
@@ -11,6 +12,7 @@ export const metadata = pageMetadata({
 });
 
 export default function PrivacyPage() {
+  const observations = observationsState() !== "off";
   return (
     <article className="container max-w-3xl py-24">
       <p className="text-sm text-muted-foreground">Updated {privacyUpdated}</p>
@@ -35,6 +37,17 @@ export default function PrivacyPage() {
           a mailing list because you wrote once.
         </p>
       </Section>
+
+      {observations && (
+        <Section title="Three written observations">
+          <p>
+            If you ask for observations, the server emails me your website address, your email address and any
+            note you add. You agree to receive one email in reply (GDPR Art. 6(1)(a)). I use your address only
+            for that reply and delete the request 90 days after sending it, unless you write back. You are not
+            added to any list.
+          </p>
+        </Section>
+      )}
 
       <Section title="Clothing interest list">
         <p>

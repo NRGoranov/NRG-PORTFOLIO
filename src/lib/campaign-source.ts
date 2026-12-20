@@ -22,12 +22,25 @@ export function parseCampaign(params: Params): CampaignSource | null {
   return { source: source as CampaignSource['source'], medium: 'organic_social', campaign: 'nrg_launch', content }
 }
 
+/** The typed note paths carry the channel (and film) in the path itself: /notes/<film>/<channel>. */
+export function parseCampaignPath(pathname: string): CampaignSource | null {
+  const match = /^\/notes\/(?:([a-z0-9][a-z0-9_-]{0,39})\/)?([a-z]+)\/?$/.exec(pathname)
+  if (!match) return null
+  return parseCampaign(new URLSearchParams({ utm_source: match[2], utm_medium: 'organic_social', utm_campaign: 'nrg_launch', utm_content: match[1] ?? 'notes' }))
+}
+
 export const campaignQuery = (c: CampaignSource) =>
   new URLSearchParams({ utm_source: c.source, utm_medium: c.medium, utm_campaign: c.campaign, ...(c.content ? { utm_content: c.content } : {}) })
 
 /** Session-only browser storage, written only after the visitor accepts. */
 export const CAMPAIGN_STORE_KEY = 'nrg_campaign_source'
 export const CAMPAIGN_DECISION_KEY = 'nrg_campaign_decision'
+
+/** What a form sends: the same utm_* names the server parses. */
+export function storedCampaignFields(): Record<string, string> | undefined {
+  const stored = readStoredCampaign()
+  return stored ? Object.fromEntries(campaignQuery(stored)) : undefined
+}
 
 export function readStoredCampaign(): CampaignSource | null {
   try {

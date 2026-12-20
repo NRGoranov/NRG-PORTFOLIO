@@ -8,6 +8,7 @@ import {
   CAMPAIGN_STORE_KEY,
   campaignQuery,
   parseCampaign,
+  parseCampaignPath,
   readStoredCampaign,
   type CampaignSource,
 } from '@/lib/campaign-source'
@@ -22,7 +23,7 @@ export function CampaignConsent({ locale }: { locale: SiteLocale }) {
 
   useEffect(() => {
     try {
-      const found = parseCampaign(new URLSearchParams(window.location.search))
+      const found = parseCampaign(new URLSearchParams(window.location.search)) ?? parseCampaignPath(window.location.pathname)
       if (found && !sessionStorage.getItem(CAMPAIGN_DECISION_KEY)) setArrival(found)
     } catch {
       // Storage blocked: no measurement, no notice.
