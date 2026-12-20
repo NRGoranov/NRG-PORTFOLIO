@@ -17,6 +17,7 @@ describe('campaign source', () => {
 
   it('reads the film and channel from a typed note path', () => {
     expect(parseCampaignPath('/notes/hours/tiktok')).toMatchObject({ source: 'tiktok', content: 'hours' })
+    expect(parseCampaignPath('/bg/belezhki/door/instagram')).toMatchObject({ source: 'instagram', content: 'door' })
     expect(parseCampaignPath('/notes/instagram')).toMatchObject({ source: 'instagram', content: 'notes' })
     for (const path of ['/notes', '/notes/hours', '/notes/hours/myspace', '/contact/tiktok']) expect(parseCampaignPath(path)).toBeNull()
   })

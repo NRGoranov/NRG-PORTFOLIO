@@ -37,6 +37,7 @@ export async function POST(req: Request) {
       text: [
         `Website: ${request.url}`,
         `Email: ${request.email}`,
+        `Asked in: ${request.locale === 'bg' ? 'Bulgarian' : 'English'}`,
         ...(request.worry ? ['', 'What worries them:', request.worry] : []),
         ...(source ? ['', `Source (visitor accepted): ${source.source} / ${source.medium} / ${source.campaign}${source.content ? ` / ${source.content}` : ''}`] : []),
         '',

@@ -9,6 +9,7 @@ const schema = z.object({
   email: z.string().trim().max(254),
   worry: z.string().max(500).optional().default(''),
   consent: z.boolean(),
+  locale: z.enum(['en', 'bg']).optional().default('en'),
   website: z.string().optional().default(''),
   startedAt: z.number(),
   turnstileToken: z.string().max(4096).optional().default(''),
@@ -40,6 +41,7 @@ export function parseObservationRequest(body: unknown, now = Date.now()) {
   return {
     url,
     email: data.email,
+    locale: data.locale,
     worry: data.worry.replace(/[\u0000-\u0008\u000b-\u001f\u007f]+/g, ' ').trim(),
     source: data.source ? parseCampaign(new URLSearchParams(data.source)) : null,
     turnstileToken: data.turnstileToken,

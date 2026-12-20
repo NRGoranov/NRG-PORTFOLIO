@@ -1,7 +1,7 @@
 # Practical notes, film attribution and the observations pilot
 
 ## Film links
-`nrgtrw.com/notes/<film>/<channel>`, or `/notes/<channel>` for the list. Films: door, hours, unsent, cancel, nephew, twice, fourq, look. Channels: instagram, tiktok, youtube, linkedin, facebook. Put them in captions only after release.
+`nrgtrw.com/notes/<film>/<channel>`, or `/notes/<channel>` for the list. Films: door, hours, unsent, cancel, nephew, twice, fourq, look. Channels: instagram, tiktok, youtube, linkedin, facebook. Bulgarian captions use `nrgtrw.com/bg/belezhki/<film>/<channel>`. Put them in captions only after release.
 
 Publishing a note: set `live: true` in `src/config/notes.ts` once the owner has approved the film and its voice rights are settled. Unlisted notes are `noindex` but open if typed. `/notes` is not yet in the footer or sitemap; add it when three or more notes are listed.
 

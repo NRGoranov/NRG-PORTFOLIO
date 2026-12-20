@@ -24,7 +24,7 @@ export function parseCampaign(params: Params): CampaignSource | null {
 
 /** The typed note paths carry the channel (and film) in the path itself: /notes/<film>/<channel>. */
 export function parseCampaignPath(pathname: string): CampaignSource | null {
-  const match = /^\/notes\/(?:([a-z0-9][a-z0-9_-]{0,39})\/)?([a-z]+)\/?$/.exec(pathname)
+  const match = /^\/(?:notes|bg\/belezhki)\/(?:([a-z0-9][a-z0-9_-]{0,39})\/)?([a-z]+)\/?$/.exec(pathname)
   if (!match) return null
   return parseCampaign(new URLSearchParams({ utm_source: match[2], utm_medium: 'organic_social', utm_campaign: 'nrg_launch', utm_content: match[1] ?? 'notes' }))
 }
