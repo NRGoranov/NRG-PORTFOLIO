@@ -17,17 +17,12 @@ export default function ProjectsPageClient({ locale = 'en' }: { locale?: SiteLoc
 
         <div className="container relative">
           <div className="glass-panel mx-auto mb-8 max-w-4xl p-8 text-center md:p-12 lg:mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-4"
-            >
+            <div className="space-y-4 animate-in slide-in-from-bottom-5 duration-300 motion-reduce:animate-none">
               <h1 className="text-4xl font-bold tracking-tight md:text-6xl lg:text-7xl">{t("Selected")}<span className="block text-foreground">{t("Projects")}</span>
               </h1>
 
               <p className="mx-auto max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">{t("Catalogues, brand sites, stores, and other builds — open any project for details.")}</p>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -35,11 +30,7 @@ export default function ProjectsPageClient({ locale = 'en' }: { locale?: SiteLoc
       <section className="pb-12 pt-0">
         <div className="container">
           <div className="glass-panel p-6 md:p-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            >
+            <div className="animate-in slide-in-from-bottom-5 duration-300 motion-reduce:animate-none">
               <ProjectGallery
                 projects={locale === 'bg' ? projectsBg : projects}
                 locale={locale}
@@ -49,7 +40,7 @@ export default function ProjectsPageClient({ locale = 'en' }: { locale?: SiteLoc
                 sortBy="newest"
                 className="mx-auto max-w-7xl"
               />
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>

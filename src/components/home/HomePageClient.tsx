@@ -80,17 +80,17 @@ export default function HomePageClient({ locale = 'en' }: { locale?: SiteLocale 
                   <span className="text-sm text-muted-foreground">{t("Follow me:")}</span>
                   <div className="flex gap-3">
                     <Button asChild variant="ghost" size="icon" className="h-11 w-11">
-                      <Link href="https://github.com/NRGoranov" target="_blank">
+                      <Link href="https://github.com/NRGoranov" target="_blank" aria-label="GitHub">
                         <Github className="h-5 w-5" />
                       </Link>
                     </Button>
                     <Button asChild variant="ghost" size="icon" className="h-11 w-11">
-                      <Link href="https://www.linkedin.com/in/nikolay-goranov-a5a0411a7" target="_blank">
+                      <Link href="https://www.linkedin.com/in/nikolay-goranov-a5a0411a7" target="_blank" aria-label="LinkedIn">
                         <Linkedin className="h-5 w-5" />
                       </Link>
                     </Button>
                     <Button asChild variant="ghost" size="icon" className="h-11 w-11">
-                      <Link href="https://www.instagram.com/nrgoranov" target="_blank">
+                      <Link href="https://www.instagram.com/nrgoranov" target="_blank" aria-label="Instagram">
                         <Instagram className="h-5 w-5" />
                       </Link>
                     </Button>
@@ -207,8 +207,11 @@ export default function HomePageClient({ locale = 'en' }: { locale?: SiteLocale 
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
                       <div className="absolute top-4 right-4">
-                        <Button size="sm" variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">
-                          <ExternalLink className="h-4 w-4" />
+                        <Button asChild size="sm" variant="secondary" className="opacity-0 group-hover:opacity-100 transition-opacity">
+                          {/* Decoration only: the whole card is already the link. */}
+                          <span aria-hidden="true">
+                            <ExternalLink className="h-4 w-4" />
+                          </span>
                         </Button>
                       </div>
                       <div className="absolute bottom-4 left-4 right-4">
