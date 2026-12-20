@@ -14,6 +14,8 @@ import { AudienceMeasurement } from '@/components/AudienceMeasurement'
 import { CampaignConsent } from '@/components/site/CampaignConsent'
 import { NavigationProgress } from '@/components/NavigationProgress'
 import { SITE_URL } from '@/lib/site'
+import { localizedPath, siteText } from '@/lib/site-locale'
+import Link from 'next/link'
 import { THEME_FAVICON_JS } from '@/lib/theme-favicon'
 import './globals.css'
 
@@ -176,6 +178,15 @@ export default async function RootLayout({
               data-nrg-surface="#0B1220"
             />
           </>
+        )}
+        {/* Chat is refused by the CRM: offer the contact page instead of a dead button. */}
+        {!chat && (
+          <Link
+            href={localizedPath('/contact', locale)}
+            className="fixed bottom-4 left-4 z-40 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-[#0B1220] px-4 text-sm text-white shadow-lg hover:border-white/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {siteText(locale, 'Message us', 'Пишете ни')}
+          </Link>
         )}
       </body>
     </html>
