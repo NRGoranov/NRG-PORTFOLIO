@@ -18,7 +18,3 @@ If a visitor's blocker stops the check, the form will not send; the email and ph
 
 ## Privacy notice
 English: `src/app/privacy/page.tsx`. Bulgarian: `src/app/bg/poveritelnost/page.tsx`. Change the two together. Neither has had legal review.
-
-For the observations pilot (only when released):
-
-**Три писмени наблюдения** (важи само ако услугата е пусната). Ако поискате наблюдения, сървърът ми изпраща по имейл адреса на сайта ви, вашия имейл и бележката, ако добавите такава. Съгласявате се да получите един имейл в отговор (чл. 6, пар. 1, буква „а“ от GDPR). Използвам адреса ви само за този отговор и изтривам заявката 90 дни след изпращането му, освен ако не ми пишете. Не се добавяте в никакъв списък.

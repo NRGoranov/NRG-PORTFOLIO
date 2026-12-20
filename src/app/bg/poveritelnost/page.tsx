@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AnalyticsObjection } from "@/components/AnalyticsObjection";
 import { controller, privacyUpdatedBg, WISHLIST_CONSENT_TEXT } from "@/lib/legal";
 import { pageMetadata } from "@/lib/seo";
+import { observationsState } from "@/config/notes";
 
 // Bulgarian version of /privacy. Change the two together.
 export const metadata = pageMetadata({
@@ -13,6 +14,7 @@ export const metadata = pageMetadata({
 });
 
 export default function PrivacyPageBg() {
+  const observations = observationsState() !== "off";
   const botCheck = Boolean(process.env.TURNSTILE_SECRET_KEY && process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
   return (
     <article className="container max-w-3xl py-24">
@@ -42,10 +44,21 @@ export default function PrivacyPageBg() {
         </p>
       </Section>
 
+      {observations && (
+        <Section title="Три писмени наблюдения">
+          <p>
+            Ако поискате наблюдения, сървърът ми изпраща по имейл адреса на сайта ви, вашия имейл и
+            бележката, ако добавите такава. Съгласявате се да получите един имейл в отговор (чл. 6, пар. 1,
+            буква „а“ от GDPR). Използвам адреса ви само за този отговор и изтривам заявката 90 дни след
+            изпращането му, освен ако не ми пишете. Не се добавяте в никакъв списък.
+          </p>
+        </Section>
+      )}
+
       {botCheck && (
         <Section title="Защита от ботове">
           <p>
-            Формата за контакт използва Cloudflare Turnstile, за да различава хората от автоматичните
+            {observations ? "Формата за контакт и заявката за наблюдения използват" : "Формата за контакт използва"} Cloudflare Turnstile, за да различава хората от автоматичните
             изпращачи. Когато отворите и изпратите формата, Cloudflare получава технически данни за вашия
             браузър и връзка, включително IP адреса ви, а моят сървър изпраща резултата и IP адреса ви на
             Cloudflare за проверка. Основанието е легитимен интерес за предотвратяване на злоупотреби

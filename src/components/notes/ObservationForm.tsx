@@ -91,7 +91,7 @@ export default function ObservationForm({ locale }: { locale: SiteLocale }) {
       </label>
       <p className="text-xs leading-relaxed text-muted-foreground">
         {s('Your address is used to send that reply and is deleted 90 days later unless you write back.', 'Адресът ви се използва само за този отговор и се изтрива 90 дни по-късно, освен ако не ни пишете.')}{' '}
-        <Link href={localizedPath('/privacy', locale)} className="underline">{s('Privacy notice', 'Бележка за поверителност (на английски)')}</Link>.
+        <Link href={localizedPath('/privacy', locale)} className="underline">{s('Privacy notice', 'Бележка за поверителност')}</Link>.
       </p>
       <div ref={check} />
       <Button type="submit" size="lg" className="w-full" disabled={sending}>{sending ? s('Sending...', 'Изпращане...') : s('Ask for three observations', 'Поискайте три наблюдения')}</Button>
