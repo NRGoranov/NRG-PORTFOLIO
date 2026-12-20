@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { buildCsp } from '@/lib/csp'
+import { isMissingPage } from '@/lib/missing-page'
 import { localeForPath } from '@/lib/site-locale'
 
 /**
@@ -18,7 +19,10 @@ export function middleware(request: NextRequest) {
   requestHeaders.set('x-site-locale', localeForPath(request.nextUrl.pathname))
   requestHeaders.set('Content-Security-Policy', csp)
 
-  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  const init = { request: { headers: requestHeaders } }
+  const response = isMissingPage(request.nextUrl.pathname)
+    ? NextResponse.rewrite(new URL('/_missing', request.url), init)
+    : NextResponse.next(init)
   response.headers.set(
     process.env.CSP_REPORT_ONLY === '1' ? 'Content-Security-Policy-Report-Only' : 'Content-Security-Policy',
     csp,
