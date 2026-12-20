@@ -36,6 +36,21 @@ export function ObservationsView({ locale }: { locale: SiteLocale }) {
               'Това не е одит, оценка или поредица от търговски писма и нищо не се публикува. Гледаме само публичните страници. Отговаряме, след като сме разгледали внимателно.',
             )}
           </p>
+          <figure className="glass-panel mb-10 p-6">
+            <figcaption className="text-sm text-muted-foreground">{s('One observation might read like this (made-up restaurant)', 'Едно наблюдение може да изглежда така (измислен ресторант)')}</figcaption>
+            <dl className="mt-4 space-y-3 leading-relaxed">
+              {([
+                [s('What we saw', 'Какво видяхме'), s('Opening hours appear only inside a photo of the menu.', 'Работното време го има само в снимка на менюто.')],
+                [s('Why it matters', 'Защо е важно'), s('A guest on a phone has to zoom to learn whether you are open tonight.', 'Гост с телефон трябва да увеличава, за да разбере дали тази вечер сте отворени.')],
+                [s('One fix', 'Една поправка'), s('Write the hours as text near the top of the home page.', 'Напишете работното време като текст в горната част на началната страница.')],
+              ] as const).map(([term, value]) => (
+                <div key={term}>
+                  <dt className="font-medium">{term}</dt>
+                  <dd className="text-muted-foreground">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </figure>
           {state === 'full' ? (
             <p className="glass-panel p-6 font-medium">{s('This week\u2019s places are taken. Try again Monday.', 'Местата за тази седмица са заети. Опитайте отново в понеделник.')}</p>
           ) : (

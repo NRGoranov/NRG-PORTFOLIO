@@ -49,6 +49,12 @@ export function NotesView({ path, locale }: Props) {
               <p className="text-sm text-muted-foreground">
                 <Link className={link} href={hub}>{title}</Link>
               </p>
+              {text.heard && (
+                <figure className="mt-8">
+                  <blockquote className="glass-panel inline-block px-5 py-3 text-lg">{s('\u201c', '\u201e')}{text.heard}{s('\u201d', '\u201c')}</blockquote>
+                  <figcaption className="mt-2 text-sm text-muted-foreground">{s('Overheard (a made-up example)', 'Дочуто (измислен пример)')}</figcaption>
+                </figure>
+              )}
               <h1 className="mt-3 text-4xl font-bold tracking-tight md:text-5xl" style={{ lineHeight: 1.15 }}>{text.rule}</h1>
               <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{text.context}</p>
               <section className="glass-panel mt-10 p-6 md:p-8">
