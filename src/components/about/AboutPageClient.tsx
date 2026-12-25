@@ -52,14 +52,14 @@ export default function AboutPageClient({ locale = 'en' }: { locale?: SiteLocale
           <h2 className="text-2xl font-semibold">{t('Building the future of restaurant technology', 'Изграждам бъдещето на ресторантските технологии')}</h2>
           <p className="leading-relaxed text-muted-foreground">
             {t(
-              'As the founder of NRG, I lead its product development and strategic direction, building an intelligent ecosystem designed to help restaurants grow, strengthen customer relationships and simplify daily operations.',
-              'Като основател на NRG ръководя продуктовото развитие и стратегическата посока. Изграждам интелигентна екосистема, която помага на ресторантите да растат, да укрепват отношенията си с клиентите и да улесняват ежедневната си работа.',
+              'As the founder of NRG, I lead its product development and strategic direction, building a platform designed to help restaurants grow, strengthen customer relationships and simplify daily operations.',
+              'Като основател на NRG ръководя продуктовото развитие и стратегическата посока. Изграждам платформа, която помага на ресторантите да растат, да укрепват отношенията си с клиентите и да улесняват ежедневната си работа.',
             )}
           </p>
           <p className="leading-relaxed text-muted-foreground">
             {t(
-              'NRG brings together customer management, digital loyalty, marketing automation, artificial intelligence, reservations and restaurant operations within a connected platform.',
-              'NRG обединява управлението на клиентите, дигиталната лоялност, автоматизацията на маркетинга, изкуствения интелект, резервациите и управлението на ресторанта в една свързана платформа.',
+              'NRG brings together customer records, digital loyalty, marketing, reservations and restaurant operations within a connected platform. AI replies and automated sending are not switched on yet.',
+              'NRG обединява досиетата на гостите, дигиталната лоялност, маркетинга, резервациите и управлението на ресторанта в една свързана платформа. AI отговорите и автоматичното изпращане още не са включени.',
             )}
           </p>
           <a className="inline-flex min-h-11 items-center underline underline-offset-4" href="https://app.nrgtrw.com">

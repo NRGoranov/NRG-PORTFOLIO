@@ -126,7 +126,7 @@ export const siteBg: Record<string, string> = {
   "Overflowing layouts, tiny tap targets and menus that do not open.": "Съдържание извън екрана, малки бутони и менюта, които не се отварят.",
   "Outdated technologies": "Остарели технологии",
   "Old frameworks and dependencies that make every small change risky.": "Стари библиотеки и зависимости, които затрудняват дори малки промени.",
-  "The intelligent ecosystem for restaurant growth and operations.": "Интелигентната екосистема за растеж и управление на ресторанти.",
+  "Restaurant growth and management software.": "Софтуер за растеж и управление на ресторанти.",
   "per month": "на месец",
   "Monthly maintenance": "Месечна поддръжка",
   "Keep it fast, secure and up to date.": "Поддържайте сайта бърз, сигурен и актуален.",
