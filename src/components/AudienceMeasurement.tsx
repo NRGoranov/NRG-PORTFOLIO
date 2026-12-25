@@ -22,23 +22,24 @@ export function AudienceMeasurement() {
     };
   }, []);
 
-  // A contact click, or a sent form, counts as a page view of /click/<channel>/<arrival>: no custom events
-  // (a paid feature), no personal data. <arrival> is the kind of site the visit came from, read from the referrer.
+  // A contact click counts as a page view of /click/<channel>/<arrival>, an enquiry the server accepted as
+  // /enquiry/form/<arrival>: no custom events (a paid feature), no personal data. <arrival> is the kind of site
+  // the visit came from, read from the referrer.
   useEffect(() => {
     if (!allowed) return;
     // Once per channel per page load, so repeated taps do not pile up in the page-view total.
     const seen = new Set<string>();
-    const record = (channel: string) => {
-      if (seen.has(channel)) return;
-      seen.add(channel);
+    const record = (kind: "click" | "enquiry", channel: string) => {
+      if (seen.has(`${kind}/${channel}`)) return;
+      seen.add(`${kind}/${channel}`);
       const arrival = arrivalKind(document.referrer, window.location.hostname);
-      pageview({ route: "/click/[channel]/[arrival]", path: `/click/${channel}/${arrival}` });
+      pageview({ route: `/${kind}/[channel]/[arrival]`, path: `/${kind}/${channel}/${arrival}` });
     };
     const click = (event: Event) => {
       const channel = event.target instanceof Element ? contactChannel(event.target) : null;
-      if (channel) record(channel);
+      if (channel) record("click", channel);
     };
-    const sent = () => record("form");
+    const sent = () => record("enquiry", "form");
     document.addEventListener("click", click, true);
     window.addEventListener(CONTACT_SENT_EVENT, sent);
     return () => {

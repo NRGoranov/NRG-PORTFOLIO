@@ -67,10 +67,11 @@ export default function PrivacyPage() {
         <p>
           Vercel Web Analytics and Speed Insights run without cookies and without writing an identifier on
           your device. Vercel describes a request hash that resets daily and is used for aggregated counts
-          (pages, referrer, browser, country). A click on an email, phone, WhatsApp or chat button, and a sent
-          form, is counted the same way, as a visit to a page named after the channel and the kind of site the
-          visit came from (a search engine, an AI assistant, a social network, another site or none); the address,
-          number and what you wrote are not recorded. The basis is legitimate interest in knowing whether the site
+          (pages, referrer, browser, country). A click on an email, phone, WhatsApp or chat button is counted the
+          same way, as a visit to a page named after the channel; an enquiry sent through the form is counted
+          separately, as a visit to a page named “enquiry”. Both names include the kind of site the visit came from
+          (a search engine, an AI assistant, a social network, another site or none). The address, number and what
+          you wrote are not recorded. The basis is legitimate interest in knowing whether the site
           works (Art. 6(1)(f)). Vercel, Inc. processes that data and may do so in the United States under its
           standard contractual clauses. This is not advertising and I do not sell or share personal
           information for cross-context advertising.
