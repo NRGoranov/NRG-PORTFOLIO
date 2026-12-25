@@ -212,7 +212,7 @@ export const fixes = {
 /** NRG — published starting price (excl. VAT). */
 export const crmOffer = {
   name: 'NRG',
-  eyebrow: 'The intelligent ecosystem for restaurant growth and operations.',
+  eyebrow: 'Restaurant growth and management software.',
   priceFrom: 890,
   unit: 'per month',
   url: 'https://app.nrgtrw.com/pricing',

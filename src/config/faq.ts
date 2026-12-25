@@ -86,7 +86,7 @@ export const faqs: FaqItem[] = [
   {
     question: 'I run a restaurant. What is NRG?',
     answer:
-      'The intelligent ecosystem for restaurant growth and operations. NRG brings together guest CRM, digital loyalty, marketing automation and AI. Standard works alongside your existing booking tool. Autonomous adds built-in reservations and restaurant operations.',
+      'Restaurant growth and management software. NRG brings together guest records, digital loyalty and marketing. Essential works alongside your existing booking tool. Autonomous adds built-in reservations and restaurant operations. AI replies and automated sending are not switched on yet.',
     bullets: [
       'Full details: app.nrgtrw.com',
       `Plans: ${crmOffer.url.replace('https://', '')}`,
