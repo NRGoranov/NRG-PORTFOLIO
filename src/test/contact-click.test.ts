@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it } from 'vitest'
-import { contactChannel } from '@/lib/contact-click'
+import { arrivalKind, contactChannel } from '@/lib/contact-click'
 
 const first = (html: string) => {
   document.body.innerHTML = html
@@ -19,5 +19,25 @@ describe('contactChannel', () => {
     expect(contactChannel(first('<a href="/contact">x</a>'))).toBeNull()
     expect(contactChannel(first('<button aria-label="Menu" aria-expanded="false">x</button>'))).toBeNull()
     expect(contactChannel(first('<button aria-label="Open chat" aria-expanded="true">x</button>'))).toBeNull()
+  })
+})
+
+describe('arrivalKind', () => {
+  const own = 'www.nrgtrw.com'
+  it('sorts referrers into kinds', () => {
+    expect(arrivalKind('', own)).toBe('direct')
+    expect(arrivalKind('https://www.google.com/', own)).toBe('search')
+    expect(arrivalKind('https://www.google.bg/', own)).toBe('search')
+    expect(arrivalKind('android-app://com.google.android.googlequicksearchbox/', own)).toBe('search')
+    expect(arrivalKind('https://duckduckgo.com/', own)).toBe('search')
+    expect(arrivalKind('https://gemini.google.com/', own)).toBe('ai')
+    expect(arrivalKind('https://chatgpt.com/', own)).toBe('ai')
+    expect(arrivalKind('https://l.instagram.com/', own)).toBe('social')
+    expect(arrivalKind('https://t.co/abc', own)).toBe('social')
+    expect(arrivalKind('https://nrgtrw.com/services', own)).toBe('internal')
+    expect(arrivalKind('https://www.nrgtrw.com/', own)).toBe('internal')
+    expect(arrivalKind('https://gola-handcrafted.eu/', own)).toBe('other-site')
+    expect(arrivalKind('https://notgoogle.com/', own)).toBe('other-site')
+    expect(arrivalKind('not a url', own)).toBe('other-site')
   })
 })

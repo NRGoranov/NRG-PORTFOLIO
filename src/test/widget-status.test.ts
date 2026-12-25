@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { chatAvailable } from '@/lib/widget-status'
 
 describe('chatAvailable', () => {
-  afterEach(() => vi.unstubAllGlobals())
+  afterEach(() => { vi.unstubAllGlobals() })
 
   it('hides only on a refusal, remembers it for five minutes, then asks again', async () => {
     const fetchMock = vi.fn().mockResolvedValueOnce({ status: 403 }).mockResolvedValueOnce({ status: 200 }).mockRejectedValueOnce(new Error('offline'))

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { pageview } from "@vercel/analytics";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { contactChannel } from "@/lib/contact-click";
+import { CONTACT_SENT_EVENT, arrivalKind, contactChannel } from "@/lib/contact-click";
 import { ANALYTICS_OBJECTION_EVENT, ANALYTICS_OBJECTION_KEY } from "@/lib/legal";
 
 export function AudienceMeasurement() {
@@ -22,19 +22,29 @@ export function AudienceMeasurement() {
     };
   }, []);
 
-  // A contact click counts as a page view of /click/<channel>: no custom events (a paid feature), no personal data.
+  // A contact click, or a sent form, counts as a page view of /click/<channel>/<arrival>: no custom events
+  // (a paid feature), no personal data. <arrival> is the kind of site the visit came from, read from the referrer.
   useEffect(() => {
     if (!allowed) return;
     // Once per channel per page load, so repeated taps do not pile up in the page-view total.
     const seen = new Set<string>();
-    const count = (event: Event) => {
-      const channel = event.target instanceof Element ? contactChannel(event.target) : null;
-      if (!channel || seen.has(channel)) return;
+    const record = (channel: string) => {
+      if (seen.has(channel)) return;
       seen.add(channel);
-      pageview({ route: "/click/[channel]", path: `/click/${channel}` });
+      const arrival = arrivalKind(document.referrer, window.location.hostname);
+      pageview({ route: "/click/[channel]/[arrival]", path: `/click/${channel}/${arrival}` });
     };
-    document.addEventListener("click", count, true);
-    return () => document.removeEventListener("click", count, true);
+    const click = (event: Event) => {
+      const channel = event.target instanceof Element ? contactChannel(event.target) : null;
+      if (channel) record(channel);
+    };
+    const sent = () => record("form");
+    document.addEventListener("click", click, true);
+    window.addEventListener(CONTACT_SENT_EVENT, sent);
+    return () => {
+      document.removeEventListener("click", click, true);
+      window.removeEventListener(CONTACT_SENT_EVENT, sent);
+    };
   }, [allowed]);
 
   if (!allowed) return null;

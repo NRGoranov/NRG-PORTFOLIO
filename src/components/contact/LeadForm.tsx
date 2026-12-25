@@ -15,6 +15,7 @@ import { callTimes, contactMethodQuestion, leadQuestions, type ContactMethod } f
 import { isValidEmail, isValidPhone } from '@/lib/lead-form/rules'
 import { cn } from '@/lib/utils'
 import { storedCampaignFields } from '@/lib/campaign-source'
+import { CONTACT_SENT_EVENT } from '@/lib/contact-click'
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -189,6 +190,7 @@ export default function LeadForm({ locale = 'en' }: { locale?: SiteLocale }) {
       const result = (await response.json().catch(() => ({}))) as { ok?: boolean; message?: string; receiptSent?: boolean }
       if (!response.ok || !result.ok) throw new Error(result.message || 'The message could not be sent.')
       clearWidgetContact()
+      window.dispatchEvent(new Event(CONTACT_SENT_EVENT))
       setDone({ receiptSent: Boolean(result.receiptSent) })
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
